@@ -1,0 +1,296 @@
+{
+ "montante_01": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 3.5
+ },
+ "montante_02": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 3.5
+ },
+ "montante_03": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 3.5
+ },
+ "montante_04": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 3.5
+ },
+ "montante_05": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 3.5
+ },
+ "travessa_01": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.5
+ },
+ "travessa_02": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.5
+ },
+ "travessa_03": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 0.6
+ },
+ "travessa_04": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 0.6
+ },
+ "longarina_01": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.98
+ },
+ "longarina_02": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.98
+ },
+ "longarina_03": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.98
+ },
+ "longarina_04": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.98
+ },
+ "guardacorpo_01": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.98
+ },
+ "guardacorpo_02": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.98
+ },
+ "longarina_05": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.98
+ },
+ "travessa_05": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 0.6
+ },
+ "guardacorpo_03": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.98
+ },
+ "guardacorpo_04": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.98
+ },
+ "longarina_06": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.98
+ },
+ "guardacorpo_05": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.5
+ },
+ "guardacorpo_06": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.5
+ },
+ "travessa_06": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.5
+ },
+ "montante_06": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 3.5
+ },
+ "montante_07": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 3.5
+ },
+ "longarina_07": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 2.48
+ },
+ "longarina_08": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 2.48
+ },
+ "longarina_09": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 2.48
+ },
+ "longarina_10": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 2.48
+ },
+ "guardacorpo_07": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 2.48
+ },
+ "guardacorpo_08": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 2.48
+ },
+ "guardacorpo_09": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 2.48
+ },
+ "guardacorpo_10": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 2.48
+ },
+ "longarina_11": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 2.48
+ },
+ "longarina_12": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 2.48
+ },
+ "travessa_07": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 0.9
+ },
+ "travessa_08": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 0.9
+ },
+ "guardacorpo_11": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 0.9
+ },
+ "guardacorpo_12": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 0.9
+ },
+ "travessa_09": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 0.9
+ },
+ "travessa_10": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.5
+ },
+ "travessa_11": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.5
+ },
+ "travessa_12": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.5
+ },
+ "travessa_13": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.5
+ },
+ "travessa_14": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.5
+ },
+ "montante_08": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.75
+ },
+ "montante_09": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 1.75
+ },
+ "travessa_15": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 0.5
+ },
+ "travessa_16": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 0.5
+ },
+ "travessa_17": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 0.5
+ },
+ "travessa_18": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 0.5
+ },
+ "travessa_19": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 0.5
+ },
+ "travessa_20": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 0.5
+ },
+ "montante_10": {
+  "perfil": "Tubo Ø48,3 × 3,05 mm, aço galvanizado",
+  "perfil_en": "Tube Ø48.3 × 3.05 mm, galvanized steel",
+  "comprimento_m": 0.7
+ },
+ "prancha": {
+  "perfil": "Piso de madeira — sobrecarga 300 kgf/m² (NBR 6494 / NR-18)",
+  "perfil_en": "Timber deck — live load 300 kgf/m² (≈2.9 kPa)"
+ },
+ "rodape": {
+  "perfil": "Rodapé de 20 cm em volta do piso",
+  "perfil_en": "200 mm toe board around the deck"
+ },
+ "base": {
+  "perfil": "Base ajustável com sapata",
+  "perfil_en": "Adjustable screw jack with base plate"
+ },
+ "bracadeira": {
+  "perfil": "Braçadeira fixa forjada",
+  "perfil_en": "Forged right-angle coupler"
+ },
+ "portinhola": {
+  "perfil": "Portinhola de acesso com fechamento automático",
+  "perfil_en": "Self-closing access gate"
+ },
+ "acessorio": {
+  "perfil": "Acessório da montagem",
+  "perfil_en": "Assembly fitting"
+ }
+}
