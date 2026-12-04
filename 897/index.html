@@ -26,6 +26,12 @@ tr.lin{cursor:pointer}tr.lin:hover td{background:#efe3cc}
 .leg .pto{width:12px;height:12px;border-radius:50%;background:#2bff88;box-shadow:0 0 8px #2bff88;flex:none;animation:pis 1.2s infinite}
 .leg button{margin-left:auto;background:none;border:1px solid #3f9b5a;color:#9fe3b6;border-radius:4px;font-size:11px;cursor:pointer;padding:2px 7px}
 @keyframes pis{50%{opacity:.35}}
+.leg.c1{border-color:#ff8a1c}.leg.c1 button{border-color:#ff8a1c;color:#ffc08a}.leg.c2{border-color:#c9a84c}.leg.c2 button{border-color:#c9a84c;color:#e8d39a}
+.leg .lar{background:#ff8a1c;box-shadow:0 0 8px #ff8a1c}.leg .grad{background:linear-gradient(90deg,#22c04d,#e0bf1f,#e02a1f);box-shadow:none;border-radius:3px;width:22px;animation:none}
+#escala{display:none;position:absolute;right:14px;bottom:14px;background:rgba(43,29,20,.9);color:#f6f1e7;border:1px solid #c9a84c;border-radius:8px;padding:8px 12px;font-size:12px;width:230px}
+#escala i{display:block;height:10px;border-radius:5px;margin:6px 0 3px;background:linear-gradient(90deg,#22c04d,#e0bf1f 50%,#e02a1f)}
+#escala span{display:inline-block;width:33%;font-size:11px}#escala span:nth-of-type(2){text-align:center}#escala span:nth-of-type(3){text-align:right}
+#escala small{display:block;margin-top:4px;opacity:.75;font-size:10.5px}
 .dica{position:absolute;left:12px;top:10px;color:#5a4636;font-size:12px}
 aside{background:var(--cafe2);border-left:1px solid #6b4e35;overflow:auto;padding:16px}
 aside h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--ouro);margin:16px 0 8px}
@@ -73,6 +79,8 @@ td.am{color:#b07a10;font-weight:700}.aviso{background:#fbf0d6;border:1px solid #
 <main>
   <div id="cena">
     <div class="dica" data-pt="Arraste para girar · role para aproximar · clique numa peça" data-en="Drag to rotate · scroll to zoom · click a part"></div>
+    <div id="escala"><b data-pt="Aproveitamento" data-en="Utilization"></b><i></i><span>0%</span><span>50%</span><span>100%</span>
+      <small data-pt="cinza = peça sem verificação nesta análise" data-en="grey = part not checked in this analysis"></small></div>
     <div class="ferr">
       <label class="expl"><span data-pt="Explodir" data-en="Explode"></span><input id="sExp" type="range" min="0" max="100" value="0"></label>
       <button id="bVis" data-pt="Vista inicial" data-en="Reset view"></button>
@@ -93,6 +101,10 @@ td.am{color:#b07a10;font-weight:700}.aviso{background:#fbf0d6;border:1px solid #
     </div>
     <div class="leg"><span class="pto"></span><span data-pt="2 pontos de amarração na estrutura existente (topo, face longa)" data-en="2 tie points to the existing structure (top, long face)"></span>
       <button id="bAm" data-on="1" data-pt="ocultar" data-en="hide"></button></div>
+    <div class="leg c1"><span class="pto lar"></span><span data-pt="Cargas: sobrecarga no piso e vento" data-en="Loads: deck live load and wind"></span>
+      <button id="bCg" data-on="0" data-pt="mostrar" data-en="show"></button></div>
+    <div class="leg c2"><span class="pto grad"></span><span data-pt="Mapa de aproveitamento das peças" data-en="Member utilization map"></span>
+      <button id="bMp" data-on="0" data-pt="mostrar" data-en="show"></button></div>
     <h2 data-pt="Peça selecionada" data-en="Selected part"></h2>
     <div class="cartao" id="peca" data-pt="Clique numa peça do modelo." data-en="Click a part of the model."></div>
     <div class="botoes">
@@ -212,6 +224,9 @@ mFec.onclick = () => { modal.classList.remove("aberto"); mCorpo.innerHTML = ""; 
 modal.onclick = e => { if(e.target === modal) mFec.onclick(); };
 bMC.onclick = () => abrir(T("Memorial de cálculo", "Calculation report"), `<div style="flex:1;display:flex;flex-direction:column"><a href="memorial.pdf" target="_blank" style="padding:6px 14px;font-size:13px;color:#5a3f2e">${T("Abrir em nova aba / baixar","Open in new tab / download")} ↗</a><iframe src="memorial.pdf#view=FitH"></iframe></div>`);
 bVA.onclick = abrirVA;
+function alternar(b, fn){ const on = b.dataset.on !== "1"; b.dataset.on = on ? "1" : "0"; b.dataset.pt = on ? "ocultar" : "mostrar"; b.dataset.en = on ? "hide" : "show"; b.textContent = b.dataset[L]; fn(on); }
+bCg.onclick = () => alternar(bCg, on => cargas.visible = on);
+bMp.onclick = () => alternar(bMp, on => aplicarMapa(on));
 bAm.onclick = () => { const on = bAm.dataset.on !== "1"; bAm.dataset.on = on ? "1" : "0"; bAm.dataset.pt = on ? "ocultar" : "mostrar"; bAm.dataset.en = on ? "hide" : "show";
   bAm.textContent = bAm.dataset[L]; amarr.visible = on && sExp.value == 0; };
 let acesos = [];
@@ -241,8 +256,8 @@ chao.rotation.x = -Math.PI/2; cena.add(chao);
 let modelo, PECAS = {}, centro = new THREE.Vector3(), raio = 3, explodido = false, selNome = null, selObj = null, corOrig;
 const orig = new Map();
 function vistaInicial(){ cam.position.copy(centro).add(new THREE.Vector3(raio*1.6, raio*1.1, raio*1.9)); ctl.target.copy(centro); ctl.update(); }
-fetch("modelo_pecas.json?v=20261204e").then(r => r.json()).then(j => PECAS = j);
-new GLTFLoader().load("modelo.glb?v=20261204e", g => {
+fetch("modelo_pecas.json?v=20261204f").then(r => r.json()).then(j => PECAS = j);
+new GLTFLoader().load("modelo.glb?v=20261204f", g => {
   modelo = g.scene; cena.add(modelo);
   const madeira = texMadeira();
   modelo.traverse(o => { if(o.isMesh){
@@ -296,18 +311,51 @@ const amarr = new THREE.Group(); cena.add(amarr); const pulsos = [];
     pulsos.push({bola, anel, fase: i * .5});
   });
 })();
+// ---------- camada 1: CARGAS (sobrecarga no piso + vento na face longa) ----------
+function rotulo(txt, cor){ const c = document.createElement("canvas"); c.width = 512; c.height = 96; const g = c.getContext("2d");
+  g.fillStyle = "rgba(43,29,20,.88)"; g.beginPath(); g.roundRect(4, 8, 504, 80, 18); g.fill(); g.strokeStyle = cor; g.lineWidth = 4; g.stroke();
+  g.fillStyle = "#fff"; g.font = "bold 40px Segoe UI, Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, 256, 50);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: new THREE.CanvasTexture(c), depthTest:false})); sp.scale.set(1.5, .28, 1); sp.renderOrder = 9; return sp; }
+const cargas = new THREE.Group(); cargas.visible = false; cena.add(cargas); const setasAnim = [];
+(function(){
+  const Yp = 1.93;
+  for(let x = -2.0; x <= 2.0001; x += .8) for(let z = -.5; z <= .5001; z += .5){
+    const a = new THREE.ArrowHelper(new THREE.Vector3(0,-1,0), new THREE.Vector3(x, Yp + .55, z), .5, 0xff8a1c, .14, .08);
+    cargas.add(a); setasAnim.push({o:a, y0:Yp + .55, f:(x+z)}); }
+  const r1 = rotulo("Sobrecarga 300 kgf/m²", "#ff8a1c"); r1.position.set(0, Yp + .95, 0); cargas.add(r1);
+  for(let x = -2.0; x <= 2.0001; x += 1.0) for(const y of [.8, 1.6, 2.4, 3.2]){
+    const a = new THREE.ArrowHelper(new THREE.Vector3(0,0,-1), new THREE.Vector3(x, y, 1.55), .6, 0x2ea8ff, .14, .08);
+    cargas.add(a); setasAnim.push({o:a, z0:1.55, f:x+y}); }
+  const r2 = rotulo("Vento 32,68 kgf/m²", "#2ea8ff"); r2.position.set(0, 3.85, 1.4); cargas.add(r2);
+})();
+// ---------- camada 2: MAPA DE APROVEITAMENTO (quanto cada peça trabalha) ----------
+const USO = {montante:[.27,"Montante — flambagem (NBR 8800 5.3)"], longarina:[.84,"Longarina — tensão com as cargas do piso"], travessa:[.42,"Travessa — momento fletor (ELU)"],
+  bracadeira:[.24,"Braçadeira — carga por braçadeira"], base:[.35,"Base regulável — carga no pé"], prancha:[.40,"Piso — flecha (NBR 6494 3.1.7)"], amarracao:[.08,"Amarração — força por ponto"]};
+const USO_EN = {montante:"Standard — buckling", longarina:"Ledger — stress under deck loads", travessa:"Transom — bending (ULS)", bracadeira:"Coupler — load per coupler",
+  base:"Base jack — leg load", prancha:"Deck — deflection", amarracao:"Tie — force per tie"};
+function corUso(u){ const c = new THREE.Color(); if(u < .5) c.setRGB(.13 + u*1.5, .75, .30 - u*.3); else c.setRGB(.88, .75 - (u-.5)*1.3, .12); return c; }
+let mapaOn = false; const salvo = new Map();
+function aplicarMapa(on){ mapaOn = on; const alvos = []; modelo.traverse(o => o.isMesh && alvos.push(o)); amarr.traverse(o => o.isMesh && o.name.startsWith("amarracao") && !o.userData.em && alvos.push(o));
+  alvos.forEach(o => { const m = o.material; if(!salvo.has(o)) salvo.set(o, {vc:m.vertexColors, cor:m.color.clone(), map:m.map, tr:m.transparent, op:m.opacity, me:m.metalness, ro:m.roughness});
+    const k = o.name.split("_")[0], u = USO[k];
+    if(on){ m.map = null; m.vertexColors = false; m.metalness = .05; m.roughness = .55; if(u){ m.color.copy(corUso(u[0])); m.transparent = false; m.opacity = 1; } else { m.color.set(0xb9b2a8); m.transparent = true; m.opacity = .35; } }
+    else { const v = salvo.get(o); m.metalness = v.me; m.roughness = v.ro; m.vertexColors = v.vc; m.color.copy(v.cor); m.map = v.map; m.transparent = v.tr; m.opacity = v.op; }
+    m.needsUpdate = true; });
+  escala.style.display = on ? "block" : "none"; }
+function animarCargas(t){ if(!cargas.visible) return; setasAnim.forEach(s => { const d = .08*Math.sin(t/260 + s.f);
+  if(s.y0 !== undefined) s.o.position.y = s.y0 + d; else s.o.position.z = s.z0 + d; }); }
 function animarPulsos(t){ pulsos.forEach(p => { const k = ((t/1000 + p.fase) % 1.4) / 1.4;
   p.anel.scale.setScalar(1 + k*2.6); p.anel.material.opacity = .9*(1 - k); p.anel.lookAt(cam.position);
   p.bola.material.emissiveIntensity = p.bola === selObj ? 1 : .8 + .7*Math.sin(t/180 + p.fase*6); }); }
 function tamanho(){ const w = box.clientWidth, h = box.clientHeight; ren.setSize(w, h); cam.aspect = w/h; cam.updateProjectionMatrix(); }
 addEventListener("resize", tamanho); tamanho();
-(function loop(t){ requestAnimationFrame(loop); ctl.update(); animarPulsos(t||0); ren.render(cena, cam); })();
+(function loop(t){ requestAnimationFrame(loop); ctl.update(); animarPulsos(t||0); animarCargas(t||0); ren.render(cena, cam); })();
 bVis.onclick = () => { sExp.value = 0; sExp.oninput(); vistaInicial(); };
 const dirExp = new Map();
 sExp.oninput = () => { const k = sExp.value/100*1.0;
   if(!dirExp.size) orig.forEach((p, o) => { const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); dirExp.set(o, c.sub(centro)); });
   orig.forEach((p, o) => o.position.copy(p).addScaledVector(dirExp.get(o), k));
-  chao.position.y = new THREE.Box3().setFromObject(modelo).min.y - 0.02; chao.visible = sExp.value == 0; amarr.visible = sExp.value == 0 && bAm.dataset.on !== "0"; };   // chão desce junto: nada da vista explodida fica escondido
+  chao.position.y = new THREE.Box3().setFromObject(modelo).min.y - 0.02; chao.visible = sExp.value == 0; amarr.visible = sExp.value == 0 && bAm.dataset.on !== "0"; cargas.visible = sExp.value == 0 && bCg.dataset.on === "1"; };   // chão desce junto: nada da vista explodida fica escondido
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let baixo;
 ren.domElement.addEventListener("pointerdown", e => baixo = [e.clientX, e.clientY]);
 ren.domElement.addEventListener("pointerup", e => {
@@ -316,7 +364,7 @@ ren.domElement.addEventListener("pointerup", e => {
   ray.setFromCamera(mouse, cam); const hit = ray.intersectObjects([modelo, ...(amarr.visible ? [amarr] : [])], true)[0];
   if(selObj){ selObj.material.emissive.setHex(selObj.userData.em || 0x000000); }
   if(!hit){ selNome = null; selObj = null; peca.dataset.sel = ""; peca.textContent = peca.dataset[L]; return; }
-  selObj = hit.object; selObj.material.emissive.setHex(0x7a5a10); selNome = selObj.name; mostrar(selNome);
+  selObj = hit.object; selObj.material.emissive.setHex(mapaOn ? 0x333333 : 0x7a5a10); selNome = selObj.name; mostrar(selNome);
 });
 const NOMES = {amarracao:["Ponto de amarração","Tie point"], estrutura:["Estrutura existente","Existing structure"], escada:["Escada marinheiro","Fixed ladder"], montante:["Montante","Standard (upright)"], travessa:["Travessa","Transom"], longarina:["Longarina","Ledger"],
   guardacorpo:["Guarda-corpo","Guardrail"], prancha:["Prancha do piso","Deck board"], bracadeira:["Braçadeira","Coupler"], base:["Base ajustável","Screw jack"], rodape:["Rodapé","Toe board"], portinhola:["Portinhola","Access gate"], acessorio:["Acessório","Fitting"]};
@@ -327,7 +375,7 @@ const EXTRA = {
 function mostrar(nome){
   const k = nome.split("_")[0]; const d = Object.assign({}, EXTRA[k] || {}, PECAS[k] || {}, PECAS[nome] || {}); const n = NOMES[k] || [nome, nome];
   peca.dataset.sel = "1";
-  peca.innerHTML = `<b>${T(n[0], n[1])}</b> · ${nome.replace("_"," #")}<br>${T(d.perfil || "", d.perfil_en || d.perfil || "")}${d.comprimento_m ? `<br>${T("Comprimento","Length")}: ${d.comprimento_m.toFixed(2)} m` : ""}${d.nivel_m ? `<br>${T("Nível","Level")}: +${d.nivel_m} m` : ""}`;
+  peca.innerHTML = `<b>${T(n[0], n[1])}</b> · ${nome.replace("_"," #")}<br>${T(d.perfil || "", d.perfil_en || d.perfil || "")}${d.comprimento_m ? `<br>${T("Comprimento","Length")}: ${d.comprimento_m.toFixed(2)} m` : ""}${d.nivel_m ? `<br>${T("Nível","Level")}: +${d.nivel_m} m` : ""}${USO[k] ? `<br><b>${T("Aproveitamento","Utilization")}: ${Math.round(USO[k][0]*100)}%</b> — ${T(USO[k][1], USO_EN[k])}` : ""}`;
 }
 traduzir();
 </script>
