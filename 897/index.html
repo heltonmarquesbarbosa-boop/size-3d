@@ -40,7 +40,8 @@ aside h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--
 .janela .topo b{flex:1;color:var(--ouro)}
 .janela .topo button{background:none;border:none;color:var(--creme);font-size:22px;cursor:pointer}
 .janela iframe{flex:1;border:0;width:100%}
-.janela .corpo{flex:1;overflow:auto;padding:18px 22px}
+.janela .corpo{flex:1;overflow:auto;padding:18px 22px;min-height:0;-webkit-overflow-scrolling:touch}
+#mCorpo{min-height:0;overflow:hidden}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th{background:var(--cafe2);color:var(--ouro);text-align:left;padding:8px}
 td{padding:8px;border-bottom:1px solid #d8ccb8}
@@ -184,10 +185,10 @@ function acender(item){ acesos.forEach(o => o.material.emissive.setHex(0)); aces
 bBOM.onclick = () => {
   const B = PECAS._bom || []; const fmt = v => v == null ? "—" : v.toLocaleString(L==="pt"?"pt-BR":"en", {minimumFractionDigits:2, maximumFractionDigits:2});
   const tot = B.reduce((a, b) => a + (b.kg_tot || 0), 0);
-  const lin = B.map((b, i) => `<tr class="lin" data-it="${b.item}"><td>${i+1}</td><td>${T(b.pt, b.en)}</td><td style="text-align:center"><b>${b.qtd}</b></td><td>${fmt(b.kg_un)}</td><td>${fmt(b.kg_tot)}</td></tr>`).join("");
+  const lin = B.map((b, i) => `<tr class="lin" data-it="${b.item}"><td>${i+1}</td><td>${T(b.pt, b.en)}</td><td style="text-align:center"><b>${b.qtd}</b></td><td>${b.aprox?"≈ ":""}${fmt(b.kg_un)}</td><td>${b.aprox?"≈ ":""}${fmt(b.kg_tot)}</td></tr>`).join("");
   abrir(T("Lista de materiais", "Bill of materials"), `<div class="corpo va"><table><tr><th>${T("Item","Item")}</th><th>${T("Descrição","Description")}</th><th>${T("Qtd.","Qty")}</th><th>kg/${T("un.","pc")}</th><th>kg ${T("total","total")}</th></tr>${lin}
-    <tr><td></td><td><b>${T("Massa dos itens pesados (tubos, bases e braçadeiras da escada)","Mass of weighed items (tubes, base jacks, ladder couplers)")}</b></td><td></td><td></td><td><b>${fmt(tot)}</b></td></tr></table>
-    <p class="nota">${T("Quantidades contadas no modelo 3D da montagem. Clique numa linha para ver as peças no modelo.","Quantities counted from the 3D assembly model. Click a row to see the parts in the model.")}</p></div>`);
+    <tr><td></td><td><b>${T("MASSA TOTAL DO SISTEMA DE ACESSO","TOTAL MASS OF THE ACCESS SYSTEM")}</b></td><td></td><td></td><td><b>≈ ${fmt(tot)}</b></td></tr></table>
+    <p class="nota">${T("Quantidades contadas no modelo 3D da montagem. ≈ = peso aproximado: madeira de eucalipto ≈ 700 kg/m³; arco, escada e portinhola por referência de catálogo e volume do modelo. Clique numa linha para ver as peças no modelo.","Quantities counted from the 3D assembly model. ≈ = approximate weight: eucalyptus timber ≈ 700 kg/m³; hoop, ladder and gate from catalogue references and model volume. Click a row to see the parts in the model.")}</p></div>`);
   mCorpo.querySelectorAll("tr.lin").forEach(tr => tr.onclick = () => { acender(tr.dataset.it); mFec.onclick(); });
 };
 
