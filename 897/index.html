@@ -241,7 +241,8 @@ bVis.onclick = () => { sExp.value = 0; sExp.oninput(); vistaInicial(); };
 const dirExp = new Map();
 sExp.oninput = () => { const k = sExp.value/100*1.0;
   if(!dirExp.size) orig.forEach((p, o) => { const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); dirExp.set(o, c.sub(centro)); });
-  orig.forEach((p, o) => o.position.copy(p).addScaledVector(dirExp.get(o), k)); };
+  orig.forEach((p, o) => o.position.copy(p).addScaledVector(dirExp.get(o), k));
+  chao.position.y = new THREE.Box3().setFromObject(modelo).min.y - 0.02; };   // chão desce junto: nada da vista explodida fica escondido
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let baixo;
 ren.domElement.addEventListener("pointerdown", e => baixo = [e.clientX, e.clientY]);
 ren.domElement.addEventListener("pointerup", e => {
