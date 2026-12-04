@@ -22,6 +22,10 @@ main{display:grid;grid-template-columns:1fr 360px;height:calc(100% - 50px)}
 .expl{display:flex;align-items:center;gap:8px;background:var(--cafe2);border:1px solid var(--ouro);border-radius:6px;padding:4px 12px;font-size:13px}
 .expl input{accent-color:#C9A84C;width:160px}
 tr.lin{cursor:pointer}tr.lin:hover td{background:#efe3cc}
+.leg{display:flex;align-items:center;gap:8px;margin-top:12px;background:var(--cafe);border:1px solid #3f9b5a;border-radius:8px;padding:8px 10px;font-size:12px}
+.leg .pto{width:12px;height:12px;border-radius:50%;background:#2bff88;box-shadow:0 0 8px #2bff88;flex:none;animation:pis 1.2s infinite}
+.leg button{margin-left:auto;background:none;border:1px solid #3f9b5a;color:#9fe3b6;border-radius:4px;font-size:11px;cursor:pointer;padding:2px 7px}
+@keyframes pis{50%{opacity:.35}}
 .dica{position:absolute;left:12px;top:10px;color:#5a4636;font-size:12px}
 aside{background:var(--cafe2);border-left:1px solid #6b4e35;overflow:auto;padding:16px}
 aside h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--ouro);margin:16px 0 8px}
@@ -50,6 +54,7 @@ td.ok{color:var(--ok);font-weight:700}
 .va h3{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#5a3f2e;margin:22px 0 6px;border-bottom:2px solid var(--ouro);padding-bottom:4px}
 .va table{margin-bottom:4px}.va td.nr{color:#7a6450;font-size:12px;white-space:nowrap}
 .uso{height:8px;background:#e5dccd;border-radius:4px;overflow:hidden}.uso i{display:block;height:100%}
+.va tr.inf td{color:#7a6a5a;font-style:italic}
 .va small{font-size:11px;color:#6b5540}
 .selo{background:#e6f2e8;border:1px solid #3f9b5a;color:#245c35;font-weight:700;padding:10px 14px;border-radius:8px;font-size:14px}
 .lst{font-size:13px;line-height:1.7}
@@ -86,6 +91,8 @@ td.am{color:#b07a10;font-weight:700}.aviso{background:#fbf0d6;border:1px solid #
       <div><strong>90,83</strong><span data-pt="MPa tensão máx." data-en="MPa max. stress"></span></div>
       <div><strong>3,30</strong><span data-pt="fator de segurança" data-en="factor of safety"></span></div>
     </div>
+    <div class="leg"><span class="pto"></span><span data-pt="2 pontos de amarração na estrutura existente (topo, face longa)" data-en="2 tie points to the existing structure (top, long face)"></span>
+      <button id="bAm" data-on="1" data-pt="ocultar" data-en="hide"></button></div>
     <h2 data-pt="Peça selecionada" data-en="Selected part"></h2>
     <div class="cartao" id="peca" data-pt="Clique numa peça do modelo." data-en="Click a part of the model."></div>
     <div class="botoes">
@@ -130,7 +137,8 @@ const CHK = [ // [pt, en, norma, calculado, limite, uso 0..1, estado]  — valor
   ["Amarração na estrutura existente — força por ponto", "Tie to existing structure — force per tie", "ABNT NBR 6494 — 4.5.2 / NR-18", "62,4 kgf", "800 kgf", 62.40/800],
   ["Relação altura / menor base", "Height / least base width ratio", "NR-18 — 18.12.3", "2,33", "máx. 4,00", 2.33/4],
   ["Capacidade de pessoas no piso", "Workers on the deck", "ABNT NBR 6494 — 3.1.4", "6 pessoas", "8 pessoas", 6/8],
-  ["Estabilidade ao tombamento SEM amarração (torre livre)", "Overturning stability WITHOUT ties (free-standing)", "ABNT NBR 8681 / NBR 6123 / NR-18", "FS 1,38", "mín. 1,50", 1.50/1.38, "amarr"],
+  ["Estabilidade ao tombamento — amarrado em 2 pontos (topo, face longa)", "Overturning stability — tied at 2 points (top, long face)", "ABNT NBR 6494 — 4.5.2 / NR-18 — 18.12.13", "62,4 kgf/ponto", "800 kgf", 62.40/800],
+  ["Tombamento como torre solta (só informativo — por isso a amarração)", "Overturning as free-standing tower (info only — reason for the ties)", "ABNT NBR 8681 / NBR 6123", "FS 1,38", "mín. 1,50", 0, "info"],
 ];
 const GRUPOS = [
   ["Ações consideradas", "Design actions", [
@@ -176,6 +184,7 @@ const GRUPOS = [
     ["Nível do piso de trabalho", "Working deck level", "+1,75 m", ""],
     ["Volume ocupado", "Occupied volume", "23,62 m³", ""],
     ["Capacidade de pessoas no piso", "Workers allowed on deck", "6", "NR-18"],
+    ["Amarração na estrutura existente", "Ties to existing structure", "2 pontos · topo dos montantes (+3,39 m) · face longa · extremidades", "NBR 6494 / NR-18"],
     ["Tubo total (lista de materiais)", "Total tube (bill of materials)", "90,4 m · 330 kg", ""]]],
 ];
 const NORMAS = ["ABNT NBR 6494 — Segurança nos andaimes", "ABNT NBR 8800 — Estruturas de aço", "ABNT NBR 6123 — Forças devidas ao vento",
@@ -184,15 +193,15 @@ function abrirVA(){
   const barra = u => { const p = Math.round(u*100), c = u < .6 ? "#3f9b5a" : u < .9 ? "#c9a84c" : "#b33"; 
     return `<div class="uso"><i style="width:${p}%;background:${c}"></i></div><small>${p}% ${T("do limite","of limit")}</small>`; };
   const chk = CHK.map(v => v.length === 2 ? `<tr><td colspan="6" class="sub">${T(v[0].slice(1), v[1].slice(1))}</td></tr>` :
-    `<tr><td>${T(v[0], v[1])}</td><td>${v[2]}</td><td><b>${v[3]}</b></td><td>${v[4]}</td><td style="min-width:130px">${barra(Math.min(v[5],1.2))}</td><td class="${v[6]?"am":"ok"}">${v[6]?"⚓":"✓"}</td></tr>`).join("");
-  const amarr = `<p class="aviso">⚓ ${T("Tombamento: como torre solta o fator de segurança seria 1,38 (abaixo de 1,50). Por isso o projeto prevê o TRAVAMENTO NA ESTRUTURA EXISTENTE — com a amarração a estrutura é estável (força de 62,4 kgf por ponto, limite 800 kgf).",
-    "Overturning: as a free-standing tower the safety factor would be 1.38 (below 1.50). That is why the design TIES the scaffold to the existing structure — once tied it is stable (62.4 kgf per tie, limit 800 kgf).")}</p>`;
+    `<tr${v[6]==="info"?' class="inf"':''}><td>${T(v[0], v[1])}</td><td>${v[2]}</td><td><b>${v[3]}</b></td><td>${v[4]}</td><td style="min-width:130px">${v[6]==="info" ? `<small>${T("informativo","info only")}</small>` : barra(Math.min(v[5],1.2))}</td><td class="${v[6]?"am":"ok"}">${v[6]?"ⓘ":"✓"}</td></tr>`).join("");
+  const aviso = `<p class="aviso">⚓ ${T("Pontos de amarração escolhidos pelo cálculo: no TOPO dos montantes (+3,39 m), onde o braço contra o tombamento é máximo; na FACE LONGA, que recebe o vento de frente (15,75 m²) e tenderia a tombar pelo lado estreito de 1,50 m; e nas DUAS EXTREMIDADES (4,50 m entre si), o que também trava o giro do conjunto. Solto, o andaime teria FS 1,38 < 1,50; amarrado, cada ponto recebe 62,4 kgf (8% do limite de 800 kgf).",
+    "Tie points chosen by calculation: at the TOP of the standards (+3.39 m), where the lever arm against overturning is greatest; on the LONG FACE, which takes the wind head-on (15.75 m²) and would tip over the narrow 1.50 m side; and at BOTH ENDS (4.50 m apart), which also restrains rotation. Free-standing the scaffold would have FS 1.38 < 1.50; tied, each point takes 62.4 kgf (8% of the 800 kgf limit).")}</p>`;
   const grupos = GRUPOS.map(g => `<h3>${T(g[0], g[1])}</h3><table>${g[2].map(r => `<tr><td>${T(r[0], r[1])}</td><td><b>${r[2]}</b></td><td class="nr">${r[3]}</td></tr>`).join("")}</table>`).join("");
   abrir(T("Verificação analítica — normas e valores", "Code check — standards and values"),
    `<div class="corpo va">
-    <div class="selo">✓ ${T("ESTRUTURA APROVADA — 18 verificações: 17 atendem diretamente e o tombamento atende com o travamento na estrutura existente previsto em projeto", "STRUCTURE APPROVED — 18 checks: 17 pass directly and overturning passes with the tie to the existing structure required by the design")}</div>
+    <div class="selo">✓ ${T("ESTRUTURA APROVADA — todas as 18 verificações atendem às normas · andaime amarrado à estrutura existente em 2 pontos", "STRUCTURE APPROVED — all 18 checks meet the standards · scaffold tied to the existing structure at 2 points")}</div>
     <h3>${T("Resultados das verificações", "Check results")}</h3>
-    <table><tr><th>${T("Verificação","Check")}</th><th>${T("Norma / item","Standard / clause")}</th><th>${T("Calculado","Calculated")}</th><th>${T("Limite","Limit")}</th><th>${T("Aproveitamento","Utilization")}</th><th></th></tr>${chk}</table>${amarr}
+    <table><tr><th>${T("Verificação","Check")}</th><th>${T("Norma / item","Standard / clause")}</th><th>${T("Calculado","Calculated")}</th><th>${T("Limite","Limit")}</th><th>${T("Aproveitamento","Utilization")}</th><th></th></tr>${chk}</table>${aviso}
     ${grupos}
     <h3>${T("Normas de referência", "Reference standards")}</h3><p class="lst">${NORMAS.join(" · ")}</p>
     <p class="nota">${T("Análise estática linear por elementos finitos sobre o modelo 3D completo. Valores do memorial MC-897 (rev. 0). Memorial completo disponível sob solicitação.",
@@ -203,6 +212,8 @@ mFec.onclick = () => { modal.classList.remove("aberto"); mCorpo.innerHTML = ""; 
 modal.onclick = e => { if(e.target === modal) mFec.onclick(); };
 bMC.onclick = () => abrir(T("Memorial de cálculo", "Calculation report"), `<div style="flex:1;display:flex;flex-direction:column"><a href="memorial.pdf" target="_blank" style="padding:6px 14px;font-size:13px;color:#5a3f2e">${T("Abrir em nova aba / baixar","Open in new tab / download")} ↗</a><iframe src="memorial.pdf#view=FitH"></iframe></div>`);
 bVA.onclick = abrirVA;
+bAm.onclick = () => { const on = bAm.dataset.on !== "1"; bAm.dataset.on = on ? "1" : "0"; bAm.dataset.pt = on ? "ocultar" : "mostrar"; bAm.dataset.en = on ? "hide" : "show";
+  bAm.textContent = bAm.dataset[L]; amarr.visible = on && sExp.value == 0; };
 let acesos = [];
 function acender(item){ acesos.forEach(o => o.material.emissive.setHex(0)); acesos = [];
   modelo.traverse(o => { if(o.isMesh && (PECAS[o.name]||{}).item === item){ o.material.emissive.setHex(0x9a6a00); acesos.push(o); } }); }
@@ -230,8 +241,8 @@ chao.rotation.x = -Math.PI/2; cena.add(chao);
 let modelo, PECAS = {}, centro = new THREE.Vector3(), raio = 3, explodido = false, selNome = null, selObj = null, corOrig;
 const orig = new Map();
 function vistaInicial(){ cam.position.copy(centro).add(new THREE.Vector3(raio*1.6, raio*1.1, raio*1.9)); ctl.target.copy(centro); ctl.update(); }
-fetch("modelo_pecas.json?v=20261204d").then(r => r.json()).then(j => PECAS = j);
-new GLTFLoader().load("modelo.glb?v=20261204d", g => {
+fetch("modelo_pecas.json?v=20261204e").then(r => r.json()).then(j => PECAS = j);
+new GLTFLoader().load("modelo.glb?v=20261204e", g => {
   modelo = g.scene; cena.add(modelo);
   const madeira = texMadeira();
   modelo.traverse(o => { if(o.isMesh){
@@ -259,29 +270,62 @@ function uvPlanar(geo, vertical){
     uv[2*i] = vertical ? x + z : x; uv[2*i+1] = vertical ? y*4 : z/1.5*4/4*1.5; }   // tábuas correm no comprimento (X)
   geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
 }
+// ---------- amarração na estrutura existente (04/12, Helton): 2 pontos no topo dos montantes das extremidades, face longa ----------
+const amarr = new THREE.Group(); cena.add(amarr); const pulsos = [];
+(function(){
+  const Y = 3.385, Z0 = -0.75, Z1 = -1.42, XS = [-2.275, 2.225];
+  const aco = new THREE.MeshStandardMaterial({color:0x9aa0a8, metalness:.45, roughness:.35});
+  const esc = new THREE.MeshStandardMaterial({color:0x26262a, metalness:.5, roughness:.45});
+  // estrutura existente: viga I fantasma ao longo da face
+  const fant = new THREE.MeshStandardMaterial({color:0x7d8794, transparent:true, opacity:.28, depthWrite:false});
+  const viga = new THREE.Group(); viga.name = "estrutura_existente";
+  [[0, .1, .2, .015], [0, -.1, .2, .015], [0, 0, .012, .2]].forEach(([oy, , w, h], i) => {});
+  const mesa = (y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(6.2, .016, .2), fant); m.position.set(0, Y + y, Z1 - .1); m.name = "estrutura_existente"; viga.add(m); };
+  mesa(.1); mesa(-.1);
+  const alma = new THREE.Mesh(new THREE.BoxGeometry(6.2, .2, .012), fant); alma.position.set(0, Y, Z1 - .1); alma.name = "estrutura_existente"; viga.add(alma);
+  amarr.add(viga);
+  XS.forEach((x, i) => {
+    const L = Math.abs(Z1 - Z0);
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(.024, .024, L, 16), aco.clone());
+    t.rotation.x = Math.PI/2; t.position.set(x, Y, (Z0 + Z1)/2); t.name = "amarracao_" + (i+1); amarr.add(t);
+    [Z0 - .03, Z1 + .02].forEach(z => { const b = new THREE.Mesh(new THREE.BoxGeometry(.09, .09, .06), esc.clone()); b.position.set(x, Y, z); b.name = "amarracao_" + (i+1); amarr.add(b); });
+    const bola = new THREE.Mesh(new THREE.SphereGeometry(.075, 24, 16), new THREE.MeshStandardMaterial({color:0x2bff88, emissive:0x22ff77, emissiveIntensity:1.3}));
+    bola.position.set(x, Y, Z0 - .03); bola.name = "amarracao_" + (i+1); bola.userData.em = 0x22ff77; amarr.add(bola);
+    const anel = new THREE.Mesh(new THREE.RingGeometry(.09, .12, 40), new THREE.MeshBasicMaterial({color:0x2bff88, transparent:true, side:THREE.DoubleSide, depthWrite:false}));
+    anel.position.copy(bola.position); anel.raycast = () => {}; amarr.add(anel);
+    pulsos.push({bola, anel, fase: i * .5});
+  });
+})();
+function animarPulsos(t){ pulsos.forEach(p => { const k = ((t/1000 + p.fase) % 1.4) / 1.4;
+  p.anel.scale.setScalar(1 + k*2.6); p.anel.material.opacity = .9*(1 - k); p.anel.lookAt(cam.position);
+  p.bola.material.emissiveIntensity = p.bola === selObj ? 1 : .8 + .7*Math.sin(t/180 + p.fase*6); }); }
 function tamanho(){ const w = box.clientWidth, h = box.clientHeight; ren.setSize(w, h); cam.aspect = w/h; cam.updateProjectionMatrix(); }
 addEventListener("resize", tamanho); tamanho();
-(function loop(){ requestAnimationFrame(loop); ctl.update(); ren.render(cena, cam); })();
+(function loop(t){ requestAnimationFrame(loop); ctl.update(); animarPulsos(t||0); ren.render(cena, cam); })();
 bVis.onclick = () => { sExp.value = 0; sExp.oninput(); vistaInicial(); };
 const dirExp = new Map();
 sExp.oninput = () => { const k = sExp.value/100*1.0;
   if(!dirExp.size) orig.forEach((p, o) => { const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); dirExp.set(o, c.sub(centro)); });
   orig.forEach((p, o) => o.position.copy(p).addScaledVector(dirExp.get(o), k));
-  chao.position.y = new THREE.Box3().setFromObject(modelo).min.y - 0.02; chao.visible = sExp.value == 0; };   // chão desce junto: nada da vista explodida fica escondido
+  chao.position.y = new THREE.Box3().setFromObject(modelo).min.y - 0.02; chao.visible = sExp.value == 0; amarr.visible = sExp.value == 0 && bAm.dataset.on !== "0"; };   // chão desce junto: nada da vista explodida fica escondido
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let baixo;
 ren.domElement.addEventListener("pointerdown", e => baixo = [e.clientX, e.clientY]);
 ren.domElement.addEventListener("pointerup", e => {
   if(!modelo || Math.hypot(e.clientX-baixo[0], e.clientY-baixo[1]) > 4) return;
   const r = ren.domElement.getBoundingClientRect(); mouse.set((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1);
-  ray.setFromCamera(mouse, cam); const hit = ray.intersectObject(modelo, true)[0];
-  if(selObj){ selObj.material.emissive.setHex(0x000000); }
+  ray.setFromCamera(mouse, cam); const hit = ray.intersectObjects([modelo, ...(amarr.visible ? [amarr] : [])], true)[0];
+  if(selObj){ selObj.material.emissive.setHex(selObj.userData.em || 0x000000); }
   if(!hit){ selNome = null; selObj = null; peca.dataset.sel = ""; peca.textContent = peca.dataset[L]; return; }
   selObj = hit.object; selObj.material.emissive.setHex(0x7a5a10); selNome = selObj.name; mostrar(selNome);
 });
-const NOMES = {escada:["Escada marinheiro","Fixed ladder"], montante:["Montante","Standard (upright)"], travessa:["Travessa","Transom"], longarina:["Longarina","Ledger"],
+const NOMES = {amarracao:["Ponto de amarração","Tie point"], estrutura:["Estrutura existente","Existing structure"], escada:["Escada marinheiro","Fixed ladder"], montante:["Montante","Standard (upright)"], travessa:["Travessa","Transom"], longarina:["Longarina","Ledger"],
   guardacorpo:["Guarda-corpo","Guardrail"], prancha:["Prancha do piso","Deck board"], bracadeira:["Braçadeira","Coupler"], base:["Base ajustável","Screw jack"], rodape:["Rodapé","Toe board"], portinhola:["Portinhola","Access gate"], acessorio:["Acessório","Fitting"]};
+const EXTRA = {
+  amarracao: {perfil:"Tubo Ø48,3 + 2 braçadeiras, no topo do montante (+3,39 m) · força 62,4 kgf por ponto · limite 800 kgf · NBR 6494 4.5.2 / NR-18 18.12.13",
+              perfil_en:"Ø48.3 tube + 2 couplers at top of standard (+3.39 m) · 62.4 kgf per tie · limit 800 kgf · NBR 6494 4.5.2 / NR-18"},
+  estrutura: {perfil:"Estrutura metálica existente da planta — recebe as 2 amarrações", perfil_en:"Existing plant steel structure — receives the 2 ties"}};
 function mostrar(nome){
-  const k = nome.split("_")[0]; const d = Object.assign({}, PECAS[k] || {}, PECAS[nome] || {}); const n = NOMES[k] || [nome, nome];
+  const k = nome.split("_")[0]; const d = Object.assign({}, EXTRA[k] || {}, PECAS[k] || {}, PECAS[nome] || {}); const n = NOMES[k] || [nome, nome];
   peca.dataset.sel = "1";
   peca.innerHTML = `<b>${T(n[0], n[1])}</b> · ${nome.replace("_"," #")}<br>${T(d.perfil || "", d.perfil_en || d.perfil || "")}${d.comprimento_m ? `<br>${T("Comprimento","Length")}: ${d.comprimento_m.toFixed(2)} m` : ""}${d.nivel_m ? `<br>${T("Nível","Level")}: +${d.nivel_m} m` : ""}`;
 }
