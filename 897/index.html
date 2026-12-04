@@ -188,7 +188,7 @@ bBOM.onclick = () => {
   const lin = B.map((b, i) => `<tr class="lin" data-it="${b.item}"><td>${i+1}</td><td>${T(b.pt, b.en)}</td><td style="text-align:center"><b>${b.qtd}</b></td><td>${b.aprox?"≈ ":""}${fmt(b.kg_un)}</td><td>${b.aprox?"≈ ":""}${fmt(b.kg_tot)}</td></tr>`).join("");
   abrir(T("Lista de materiais", "Bill of materials"), `<div class="corpo va"><table><tr><th>${T("Item","Item")}</th><th>${T("Descrição","Description")}</th><th>${T("Qtd.","Qty")}</th><th>kg/${T("un.","pc")}</th><th>kg ${T("total","total")}</th></tr>${lin}
     <tr><td></td><td><b>${T("MASSA TOTAL DO SISTEMA DE ACESSO","TOTAL MASS OF THE ACCESS SYSTEM")}</b></td><td></td><td></td><td><b>≈ ${fmt(tot)}</b></td></tr></table>
-    <p class="nota">${T("Quantidades contadas no modelo 3D da montagem. ≈ = peso aproximado: madeira de eucalipto ≈ 700 kg/m³; arco, escada e portinhola por referência de catálogo e volume do modelo. Clique numa linha para ver as peças no modelo.","Quantities counted from the 3D assembly model. ≈ = approximate weight: eucalyptus timber ≈ 700 kg/m³; hoop, ladder and gate from catalogue references and model volume. Click a row to see the parts in the model.")}</p></div>`);
+    <p class="nota">${T("Quantidades contadas no modelo 3D da montagem. ≈ = peso aproximado: piso pelo memorial (10,20 kg/m), rodapé na mesma madeira; arco, escada e portinhola por referência de catálogo e volume do modelo. Clique numa linha para ver as peças no modelo.","Quantities counted from the 3D assembly model. ≈ = approximate weight: deck from the calculation report (10.20 kg/m), toe board same timber; hoop, ladder and gate from catalogue references and model volume. Click a row to see the parts in the model.")}</p></div>`);
   mCorpo.querySelectorAll("tr.lin").forEach(tr => tr.onclick = () => { acender(tr.dataset.it); mFec.onclick(); });
 };
 
@@ -206,8 +206,8 @@ chao.rotation.x = -Math.PI/2; cena.add(chao);
 let modelo, PECAS = {}, centro = new THREE.Vector3(), raio = 3, explodido = false, selNome = null, selObj = null, corOrig;
 const orig = new Map();
 function vistaInicial(){ cam.position.copy(centro).add(new THREE.Vector3(raio*1.6, raio*1.1, raio*1.9)); ctl.target.copy(centro); ctl.update(); }
-fetch("modelo_pecas.json").then(r => r.json()).then(j => PECAS = j);
-new GLTFLoader().load("modelo.glb", g => {
+fetch("modelo_pecas.json?v=20261204c").then(r => r.json()).then(j => PECAS = j);
+new GLTFLoader().load("modelo.glb?v=20261204c", g => {
   modelo = g.scene; cena.add(modelo);
   const madeira = texMadeira();
   modelo.traverse(o => { if(o.isMesh){
@@ -243,7 +243,7 @@ const dirExp = new Map();
 sExp.oninput = () => { const k = sExp.value/100*1.0;
   if(!dirExp.size) orig.forEach((p, o) => { const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); dirExp.set(o, c.sub(centro)); });
   orig.forEach((p, o) => o.position.copy(p).addScaledVector(dirExp.get(o), k));
-  chao.position.y = new THREE.Box3().setFromObject(modelo).min.y - 0.02; };   // chão desce junto: nada da vista explodida fica escondido
+  chao.position.y = new THREE.Box3().setFromObject(modelo).min.y - 0.02; chao.visible = sExp.value == 0; };   // chão desce junto: nada da vista explodida fica escondido
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let baixo;
 ren.domElement.addEventListener("pointerdown", e => baixo = [e.clientX, e.clientY]);
 ren.domElement.addEventListener("pointerup", e => {

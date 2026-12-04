@@ -628,22 +628,22 @@
    "kg_tot": 2.92
   },
   {
-   "pt": "Piso de madeira (eucalipto) 4,50 × 1,50 m — pranchas sobrepostas e pregadas",
-   "en": "Eucalyptus timber deck 4.50 × 1.50 m — lapped, nailed boards",
+   "pt": "Piso: pranchas de madeira 30 × 3,8 cm — 5 × 4,50 m = 22,5 m (10,20 kg/m), sobrepostas e pregadas",
+   "en": "Deck: timber boards 300 × 38 mm — 5 × 4.50 m = 22.5 m (10.20 kg/m), lapped and nailed",
    "qtd": 1,
-   "kg_un": 141.8,
-   "aprox": true,
+   "kg_un": 229.5,
+   "aprox": false,
    "item": "piso",
-   "kg_tot": 141.8
+   "kg_tot": 229.5
   },
   {
-   "pt": "Rodapé de madeira (eucalipto) h = 20 cm — perímetro",
-   "en": "Eucalyptus toe board h = 200 mm — perimeter",
+   "pt": "Rodapé de madeira h = 20 cm — perímetro",
+   "en": "Timber toe board h = 200 mm — perimeter",
    "qtd": 1,
-   "kg_un": 47.5,
+   "kg_un": 60.7,
    "aprox": true,
    "item": "rodape",
-   "kg_tot": 47.5
+   "kg_tot": 60.7
   },
   {
    "pt": "Braçadeira forjada SAE 5160 (nós do andaime)",
