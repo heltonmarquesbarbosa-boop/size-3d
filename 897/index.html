@@ -53,6 +53,8 @@ td.ok{color:var(--ok);font-weight:700}
 .va small{font-size:11px;color:#6b5540}
 .selo{background:#e6f2e8;border:1px solid #3f9b5a;color:#245c35;font-weight:700;padding:10px 14px;border-radius:8px;font-size:14px}
 .lst{font-size:13px;line-height:1.7}
+td.sub{background:#eadfca;color:#5a3f2e;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+td.am{color:#b07a10;font-weight:700}.aviso{background:#fbf0d6;border:1px solid #c9a84c;border-radius:8px;padding:10px 14px;font-size:13px;color:#5a3f2e}
 @media(max-width:820px){main{grid-template-columns:1fr;grid-template-rows:55vh auto;height:auto}aside{border-left:0}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -108,17 +110,36 @@ function traduzir(){ document.querySelectorAll("[data-pt]").forEach(e => { if(e.
 bPT.onclick = () => { L = "pt"; traduzir(); }; bEN.onclick = () => { L = "en"; traduzir(); };
 
 // Verificação analítica — SÓ valores e normas (nada de fórmula nem método). Fonte: memorial MC-897 + modelo 3D do projeto.
-const CHK = [ // [pt, en, norma, calculado, limite, uso 0..1]
-  ["Tensão máxima nos tubos (combinação de projeto)", "Maximum stress in tubes (design combination)", "ABNT NBR 8800", "90,83 MPa", "272,70 MPa", 90.83/272.70],
-  ["Deslocamento máximo do piso (vão de 2.500 mm)", "Maximum deck deflection (2,500 mm span)", "ABNT NBR 6494 — 3.1.7", "5,06 mm", "12,50 mm", 5.06/12.50],
+const CHK = [ // [pt, en, norma, calculado, limite, uso 0..1, estado]  — valores do memorial (MEF) e da verificação analítica Size (geometria real)
+  ["§Análise por elementos finitos — modelo completo", "§Finite-element analysis — full model"],
+  ["Tensão máxima nos tubos", "Maximum stress in tubes", "ABNT NBR 8800", "90,83 MPa", "272,70 MPa", 90.83/272.70],
+  ["Deslocamento máximo do piso (vão 2.500 mm)", "Maximum deck deflection (2,500 mm span)", "ABNT NBR 6494 — 3.1.7", "5,06 mm", "12,50 mm", 5.06/12.50],
   ["Fator de segurança global", "Global factor of safety", "ABNT NBR 8800 / NR-18", "3,30", "mín. 1,20", 1.20/3.30],
+  ["§Verificação analítica por elemento", "§Member-by-member code check"],
+  ["Vão entre montantes", "Bay length between standards", "Critério de projeto", "2.500 mm", "3.000 mm", 2500/3000],
+  ["Vão do piso entre travessas", "Deck span between transoms", "ABNT NBR 6494 — 3.1.8", "833 mm", "1.000 mm", 833.33/1000],
+  ["Travessa — tensão de flexão", "Transom — bending stress", "ABNT NBR 8800", "103,21 MPa", "272,73 MPa", 103.21/272.73],
+  ["Travessa — flecha", "Transom — deflection", "ABNT NBR 6494", "1,50 mm", "7,50 mm", 1.50/7.50],
+  ["Travessa — momento fletor de cálculo (ELU)", "Transom — design bending moment (ULS)", "ABNT NBR 8800 — 5.4.2 / NBR 8681", "0,709 kN·m", "1,702 kN·m", 709066.76/1702017.15],
+  ["Longarina — tensão com as cargas do piso", "Ledger — stress under deck loads", "ABNT NBR 8800", "229,35 MPa", "272,73 MPa", 229.35/272.73],
+  ["Montante — flambagem (ELU)", "Standard — buckling (ULS)", "ABNT NBR 8800 — 5.3", "17,79 kN", "65,60 kN", 17792.35/65603.35],
+  ["Montante — compressão + flexão por vento", "Standard — compression + wind bending", "ABNT NBR 8800 — 5.5.1.2", "0,27", "1,00", 0.27],
+  ["Montante — índice de esbeltez", "Standard — slenderness ratio", "ABNT NBR 8800 — 4.9.6", "96,2", "200", 96.15/200],
+  ["Braçadeira — carga por braçadeira", "Coupler — load per coupler", "Catálogo do fabricante", "193,9 kgf", "800 kgf", 193.88/800],
+  ["Base regulável — carga no pé mais carregado", "Base jack — load on most loaded leg", "Catálogo do fabricante", "1.226 kgf", "3.500 kgf", 1226.45/3500],
+  ["Amarração na estrutura existente — força por ponto", "Tie to existing structure — force per tie", "ABNT NBR 6494 — 4.5.2 / NR-18", "62,4 kgf", "800 kgf", 62.40/800],
+  ["Relação altura / menor base", "Height / least base width ratio", "NR-18 — 18.12.3", "2,33", "máx. 4,00", 2.33/4],
+  ["Capacidade de pessoas no piso", "Workers on the deck", "ABNT NBR 6494 — 3.1.4", "6 pessoas", "8 pessoas", 6/8],
+  ["Estabilidade ao tombamento SEM amarração (torre livre)", "Overturning stability WITHOUT ties (free-standing)", "ABNT NBR 8681 / NBR 6123 / NR-18", "FS 1,38", "mín. 1,50", 1.50/1.38, "amarr"],
 ];
 const GRUPOS = [
   ["Ações consideradas", "Design actions", [
     ["Sobrecarga na plataforma de trabalho", "Live load on working deck", "300 kgf/m² · 2,94 kN/m²", "NBR 6494 / NR-18"],
     ["Área do piso", "Deck area", "6,75 m² (4,50 × 1,50 m)", ""],
     ["Sobrecarga total no piso", "Total live load on deck", "2.025 kgf · 19,86 kN", ""],
-    ["Pressão de vento", "Wind pressure", "32,68 kgf/m² · 0,32 kN/m²", "NBR 6123"],
+    ["Pressão de vento — análise por elementos finitos", "Wind pressure — finite-element analysis", "32,68 kgf/m² · 0,32 kN/m²", "NBR 6123"],
+    ["Pressão de vento — verificação analítica (topo a 3,50 m, V0 = 35 m/s)", "Wind pressure — code check (top at 3.50 m, V0 = 35 m/s)", "44,02 kgf/m² · 0,43 kN/m²", "NBR 6123"],
+    ["Força de vento na fachada", "Wind force on the elevation", "124,8 kgf · 1,22 kN", "NBR 6123"],
     ["Peso próprio", "Self-weight", "considerado no modelo 3D", ""]]],
   ["Tubo estrutural", "Structural tube", [
     ["Diâmetro nominal", "Nominal size", "Ø 1 ½\"", ""],
@@ -162,13 +183,16 @@ const NORMAS = ["ABNT NBR 6494 — Segurança nos andaimes", "ABNT NBR 8800 — 
 function abrirVA(){
   const barra = u => { const p = Math.round(u*100), c = u < .6 ? "#3f9b5a" : u < .9 ? "#c9a84c" : "#b33"; 
     return `<div class="uso"><i style="width:${p}%;background:${c}"></i></div><small>${p}% ${T("do limite","of limit")}</small>`; };
-  const chk = CHK.map(v => `<tr><td>${T(v[0], v[1])}</td><td>${v[2]}</td><td><b>${v[3]}</b></td><td>${v[4]}</td><td style="min-width:130px">${barra(v[5])}</td><td class="ok">✓</td></tr>`).join("");
+  const chk = CHK.map(v => v.length === 2 ? `<tr><td colspan="6" class="sub">${T(v[0].slice(1), v[1].slice(1))}</td></tr>` :
+    `<tr><td>${T(v[0], v[1])}</td><td>${v[2]}</td><td><b>${v[3]}</b></td><td>${v[4]}</td><td style="min-width:130px">${barra(Math.min(v[5],1.2))}</td><td class="${v[6]?"am":"ok"}">${v[6]?"⚓":"✓"}</td></tr>`).join("");
+  const amarr = `<p class="aviso">⚓ ${T("Tombamento: como torre solta o fator de segurança seria 1,38 (abaixo de 1,50). Por isso o projeto prevê o TRAVAMENTO NA ESTRUTURA EXISTENTE — com a amarração a estrutura é estável (força de 62,4 kgf por ponto, limite 800 kgf).",
+    "Overturning: as a free-standing tower the safety factor would be 1.38 (below 1.50). That is why the design TIES the scaffold to the existing structure — once tied it is stable (62.4 kgf per tie, limit 800 kgf).")}</p>`;
   const grupos = GRUPOS.map(g => `<h3>${T(g[0], g[1])}</h3><table>${g[2].map(r => `<tr><td>${T(r[0], r[1])}</td><td><b>${r[2]}</b></td><td class="nr">${r[3]}</td></tr>`).join("")}</table>`).join("");
   abrir(T("Verificação analítica — normas e valores", "Code check — standards and values"),
    `<div class="corpo va">
-    <div class="selo">✓ ${T("ESTRUTURA APROVADA — todas as verificações atendem às normas", "STRUCTURE APPROVED — all checks meet the standards")}</div>
+    <div class="selo">✓ ${T("ESTRUTURA APROVADA — 18 verificações: 17 atendem diretamente e o tombamento atende com o travamento na estrutura existente previsto em projeto", "STRUCTURE APPROVED — 18 checks: 17 pass directly and overturning passes with the tie to the existing structure required by the design")}</div>
     <h3>${T("Resultados das verificações", "Check results")}</h3>
-    <table><tr><th>${T("Verificação","Check")}</th><th>${T("Norma / item","Standard / clause")}</th><th>${T("Calculado","Calculated")}</th><th>${T("Limite","Limit")}</th><th>${T("Aproveitamento","Utilization")}</th><th></th></tr>${chk}</table>
+    <table><tr><th>${T("Verificação","Check")}</th><th>${T("Norma / item","Standard / clause")}</th><th>${T("Calculado","Calculated")}</th><th>${T("Limite","Limit")}</th><th>${T("Aproveitamento","Utilization")}</th><th></th></tr>${chk}</table>${amarr}
     ${grupos}
     <h3>${T("Normas de referência", "Reference standards")}</h3><p class="lst">${NORMAS.join(" · ")}</p>
     <p class="nota">${T("Análise estática linear por elementos finitos sobre o modelo 3D completo. Valores do memorial MC-897 (rev. 0). Memorial completo disponível sob solicitação.",
@@ -206,8 +230,8 @@ chao.rotation.x = -Math.PI/2; cena.add(chao);
 let modelo, PECAS = {}, centro = new THREE.Vector3(), raio = 3, explodido = false, selNome = null, selObj = null, corOrig;
 const orig = new Map();
 function vistaInicial(){ cam.position.copy(centro).add(new THREE.Vector3(raio*1.6, raio*1.1, raio*1.9)); ctl.target.copy(centro); ctl.update(); }
-fetch("modelo_pecas.json?v=20261204c").then(r => r.json()).then(j => PECAS = j);
-new GLTFLoader().load("modelo.glb?v=20261204c", g => {
+fetch("modelo_pecas.json?v=20261204d").then(r => r.json()).then(j => PECAS = j);
+new GLTFLoader().load("modelo.glb?v=20261204d", g => {
   modelo = g.scene; cena.add(modelo);
   const madeira = texMadeira();
   modelo.traverse(o => { if(o.isMesh){
