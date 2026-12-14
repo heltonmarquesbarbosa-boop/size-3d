@@ -10,7 +10,7 @@ header .marca{font-weight:800;letter-spacing:3px;color:var(--ouro)}header h1{fon
 .lang button.on{background:var(--ouro);color:var(--cafe)}
 main{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:calc(100% - 50px)}
 #cena{position:relative;background:radial-gradient(circle at 50% 30%,#eef1f3,#c9cfd3);min-height:0;min-width:0;overflow:hidden}
-#cena canvas{display:block}
+#cena canvas{display:block}#cena::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 140px rgba(20,12,6,.28)}
 .ferr{position:absolute;left:12px;bottom:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .bt{background:var(--cafe2);color:var(--creme);border:1px solid var(--ouro);border-radius:6px;padding:8px 12px;cursor:pointer;font-size:13px}
 .bt:hover{background:var(--cafe3)}.bt.on{background:var(--ouro);color:var(--cafe);font-weight:700}
@@ -64,7 +64,7 @@ import {CSS2DRenderer,CSS2DObject} from "three/addons/renderers/CSS2DRenderer.js
 import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
 const Q=new URLSearchParams(location.search),V=Q.get("v")||"1";let LANG=Q.get("lang")==="en"?"en":"pt";
 const D=await (await fetch("dados.json?v="+V)).json();
-const T_={pt:{dica:"Arraste para girar · role para aproximar",play:"▶ Operação",pause:"❚❚ Pausar",rep:"↺ Recomeçar",alav:"Raio / alavanca",pat:"Patolas",exc:"Isolamento",
+const T_={pt:{dica:"Arraste para girar · role para aproximar",play:"▶ Operação",pause:"❚❚ Pausar",rep:"↺ Recomeçar",alav:"Raio / alavanca",cine:"Câmera auto",pat:"Patolas",exc:"Isolamento",
  fases:["Chegada e posicionamento na rua","Patolamento — vigas abrem sobre as placas","Macacos descem — pneus saem do chão","Lança sobe e telescopa","Giro até a carga","Gancho desce — amarração","Tensionamento e içamento — passa acima do obstáculo","Giro com carga até o destino","Assentamento da carga","Carga apoiada — alívio das lingas"],
  prob:"O problema",num:"Números do plano",curva:"Estudo da alavanca — tabela de carga",ver:"Verificações (só resultados)",comp:"Qual guindaste? (mesmo içamento)",pec:"Acessórios e apoio",prem:"Premissas declaradas",nor:"Normas e referências",
  gu:"Guindaste",la:"Lança",ang:"ângulo",cp:"contrapeso",gb:"Carga bruta no gancho",gbI:"carga + acessórios + moitão",ra:"Raio governante",cap:"capacidade",ut:"utilização",
@@ -74,7 +74,7 @@ const T_={pt:{dica:"Arraste para girar · role para aproximar",play:"▶ Operaç
  escolhido:"escolhido",rx:"Raio (m)",cy:"Capacidade (t)",lim:"75 % da tabela",
  rod:"Valores do motor de cálculo Size Engenharia. Tabelas de carga: folhetos públicos dos fabricantes, usados como referência de estudo — o plano executivo usa a tabela, o manual e o software do guindaste efetivamente contratado, conferidos pelo operador e pelo rigger. Memorial completo sob solicitação.",
  ex:"Área isolada"},
- en:{dica:"Drag to orbit · scroll to zoom",play:"▶ Operation",pause:"❚❚ Pause",rep:"↺ Restart",alav:"Radius / leverage",pat:"Outriggers",exc:"Exclusion zone",
+ en:{dica:"Drag to orbit · scroll to zoom",play:"▶ Operation",pause:"❚❚ Pause",rep:"↺ Restart",alav:"Radius / leverage",cine:"Auto camera",pat:"Outriggers",exc:"Exclusion zone",
  fases:["Arrival and positioning on the street","Outriggers — beams extend over the mats","Jacks down — tyres off the ground","Boom up and telescoping","Slew to the load","Hook down — rigging","Load take-up and hoisting — clearing the obstacle","Slewing with the load","Setting down the load","Load landed — slings slacken"],
  prob:"The problem",num:"Lift plan figures",curva:"Leverage study — load chart",ver:"Checks (results only)",comp:"Which crane? (same lift)",pec:"Rigging and support",prem:"Declared assumptions",nor:"Codes and references",
  gu:"Crane",la:"Boom",ang:"angle",cp:"counterweight",gb:"Gross hook load",gbI:"load + rigging + hook block",ra:"Governing radius",cap:"capacity",ut:"utilization",
@@ -105,6 +105,7 @@ sc.environment=new THREE.PMREMGenerator(ren).fromScene(new RoomEnvironment(),.04
 const ceu=(()=>{const g=new THREE.SphereGeometry(1,32,16),p=g.attributes.position,c=[],h0=new THREE.Color(0xe6e2da),h1=new THREE.Color(0x9cc0dc);for(let i=0;i<p.count;i++){const k=h0.clone().lerp(h1,Math.pow(Math.max(0,p.getY(i)),.55));c.push(k.r,k.g,k.b);}g.setAttribute("color",new THREE.Float32BufferAttribute(c,3));const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false,depthWrite:false,toneMapped:false}));m.renderOrder=-1;sc.add(m);return m;})();
 sc.add(new THREE.HemisphereLight(0xfff8ee,0x7d7466,.55));const sol=new THREE.DirectionalLight(0xfff3e0,2.6);sol.position.set(-25,45,30);sol.castShadow=true;
 sol.shadow.mapSize.set(LEVE?1024:2048,LEVE?1024:2048);sol.shadow.radius=3;sol.shadow.bias=-.0004;Object.assign(sol.shadow.camera,{left:-60,right:60,top:60,bottom:-60,far:200});sc.add(sol);
+let sujo=true;const setH=(el,h)=>{if(el._h!==h){el._h=h;el.innerHTML=h;}};
 const vis=(g,v)=>{g.visible=v;g.traverse(o=>{if(o.isCSS2DObject)o.visible=v;});};
 const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.15},o));
 const ACO=M(0x8a8f94,{metalness:.6,roughness:.35}),AMA=M(0xe3a514,{metalness:.2,roughness:.3,envMapIntensity:.9}),AMA2=M(0xc28a10,{metalness:.25,roughness:.34}),PRE=M(0x222528,{roughness:.85,metalness:0}),
@@ -198,7 +199,7 @@ const cab=cx(.8,.7,.55,AMA,0,0,0,lanca);for(const dz of [-.12,.12])cil([.3,-.28,
 const cilE=cil([0,0,0],[0,1,0],.23,AMA2,sup,14),cilH=cil([0,0,0],[0,1,0],.12,CROMO,sup,12);let LbE=0;
 const caboG=cil([0,0,0],[0,1,0],.02,CABO,sc,5);
 /* cabo de içamento + moitão */
-const cabo=cil([0,0,0],[0,1,0],.022,CABO,sc,6);
+const NF=G>15?4:G>6?2:1,cabos=[];for(let i=0;i<NF;i++)cabos.push(cil([0,0,0],[0,1,0],.02,CABO,sc,6));
 const mo=new THREE.Group();sc.add(mo);const sMo=.45+.25*Math.sqrt(VG.moitao_t/50);
 cx(sMo*1.1,sMo*1.5,sMo*.6,AMA,0,sMo*.75,0,mo);cx(sMo*1.12,sMo*.25,sMo*.62,VERM,0,sMo*1.2,0,mo);cil([0,-.3,0],[0,0,0],.08,CROMO,mo);
 {const gk=new THREE.Mesh(new THREE.TorusGeometry(.2,.06,10,20,Math.PI*1.45),ACO);gk.position.set(0,-.5,0);gk.rotation.z=-Math.PI*.2;gk.castShadow=true;mo.add(gk);}
@@ -206,12 +207,20 @@ const pernas=ancC.map(()=>cil([0,0,0],[0,1,0],.035,CINTA,sc,6));
 /* pessoas (sinaleiro/rigger) */
 const ld=new GLTFLoader();const dr=new DRACOLoader();dr.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/");ld.setDRACOLoader(dr);
 ld.load("../pete/pete_em_pe.glb?v="+V,g=>{const o=g.scene;o.traverse(m=>{if(m.isMesh)m.castShadow=true;});o.scale.setScalar(.8);o.position.set(px-3.5,.18,6.6);o.rotation.y=Math.PI*.85;sc.add(o);
- const o2=o.clone();o2.position.set(xm0+P_.larg/2-2.5,P_.tipo==="muro"?0:P_.h,z0-P_.prof+2);o2.rotation.y=Math.PI*.2;sc.add(o2);});
+ const o2=o.clone();o2.position.set(xm0+P_.larg/2-2.5,P_.tipo==="muro"?0:P_.h,z0-P_.prof+2);o2.rotation.y=Math.PI*.2;sc.add(o2);sujo=true;});
+/* sombras de contato (baratas) */
+const AOT=texCanvas(64,64,(g,w,h)=>{const r=g.createRadialGradient(w/2,h/2,2,w/2,h/2,w/2);r.addColorStop(0,"rgba(0,0,0,.55)");r.addColorStop(.6,"rgba(0,0,0,.25)");r.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=r;g.fillRect(0,0,w,h);});
+function ao(w,d,x,y,z){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({map:AOT,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);sc.add(m);return m;}
+const aoC=ao(Lc+3,Wc+2.6,0,.02,0);ao(10.5,4,px+1.8,.02,pz);if(P_.tipo!=="muro")ao(P_.larg+4,P_.prof+4,xm0,.2,z0-P_.prof/2);
+{const [w,d]=[dim[0]+.3,dim[2]+.3],y=D.h_destino+.04,x=D.destino[0],z=D.destino[1];const pts=[[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2],[-w/2,-d/2]].map(([a,b])=>new THREE.Vector3(x+a,y,z+b));
+ const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:0xc9a84c,dashSize:.3,gapSize:.18}));l.computeLineDistances();sc.add(l);}
 /* ---------- camadas ---------- */
 const gA=new THREE.Group(),gP=new THREE.Group(),gX=new THREE.Group();sc.add(gA,gP,gX);
 function anel(r,cor,g,y=.04){const pts=[];for(let k=0;k<=128;k++){const a=k/128*Math.PI*2;pts.push(new THREE.Vector3(r*Math.cos(a),y,r*Math.sin(a)));}
  const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:cor,dashSize:.6,gapSize:.35}));l.computeLineDistances();g.add(l);return l;}
 anel(D.Rp,0x3f9b5a,gA,.25);anel(D.Rd,0xc9a84c,gA,.25);
+setTimeout(()=>{const pts=[];for(let t=T0[6];t<=T0[9]+.001;t+=.08){const q=estado(t),Rq=q.Lc*Math.cos(q.a)-e;pts.push(new THREE.Vector3(Rq*Math.cos(q.psi),q.hk-HL-dim[1]/2,-Rq*Math.sin(q.psi)));}
+ const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:0xe0bf1f,dashSize:.45,gapSize:.3}));l.computeLineDistances();gA.add(l);l.visible=gA.visible;sujo=true;},0);
 const rA=cil([0,0,0],[0,1,0],.06,M(0xc9a84c,{emissive:0x332200}),gA);const lA=rot("","z",0,0,0,gA);
 rot(`R ${fm(D.Rp,1)} m`,"ok",D.pega[0]*1.02,.6,D.pega[1]*1.02+.8,gA);rot(`R ${fm(D.Rd,1)} m`,"z",D.destino[0],.6+(P_.tipo==="muro"?0:0),D.destino[1]+1.2,gA);
 const ex=new THREE.Mesh(new THREE.RingGeometry(0,Math.max(D.Rp,D.Rd)+2,72),new THREE.MeshBasicMaterial({color:0xc0392b,transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false}));
@@ -240,7 +249,7 @@ function estado(t){const f=i=>ease((t-T0[i])/DUR[i]);const s={};
  if(t>=T0[8])hk=hTrans+(hHookDest-hTrans)*f(8);
  s.tens=t<T0[6]?0:t<T0[9]?ease(u6/.33):1-ease((t-T0[9])/(DUR[9]*.6));
  s.hk=hk;s.leva=t>=T0[6];s.solta=t>=T0[9];s.fase=Math.min(9,T0.findIndex((v,i)=>t<T0[i+1]));if(s.fase<0)s.fase=9;return s;}
-function aplica(t){const s=estado(t);car.position.x=s.x;car.position.y=.15*s.lev;
+function aplica(t){const s=estado(t);car.position.x=s.x;aoC.position.x=s.x;car.position.y=.15*s.lev;
  for(const g of pat){const zb=g.s*(Wc/2+(a_/2-Wc/2)*s.ext),zc=g.s*Wc*.25;g.viga.scale.z=Math.max(.05,Math.abs(zb-zc)+.4);g.viga.position.set(g.x,yCh,(zb+zc)/2+g.s*.2);
   const yb=yCh+car.position.y,yPad=.15+.08,ym=yPad+(yb-.2-yPad)*(1-s.lev);
   cilSet(g.mac,[g.x,yCh-.1,zb],[g.x,ym-car.position.y,zb]);g.sap.position.set(g.x+s.x,ym-.08,zb);g.placa.visible=s.mats;}
@@ -255,7 +264,7 @@ function aplica(t){const s=estado(t);car.position.x=s.x;car.position.y=.15*s.lev
  const hook=new THREE.Vector3(tip.x,s.hk,tip.z);
  if(s.leva&&!s.solta){const u7=(t-T0[7])/DUR[7],k=.22*Math.sign(dPsi);let off=0;if(u7>0&&u7<1)off=-k*(1-2*u7);else if(u7>=1){const tau=t-T0[8];off=k*Math.cos(tau*3.1)*Math.exp(-tau*1.3);}
   hook.x+=-Math.sin(s.psi)*off;hook.z+=-Math.cos(s.psi)*off;}
- {const g0=new THREE.Vector3(-e-1.15,1.75,0).applyMatrix4(sup.matrixWorld),g1=new THREE.Vector3(s.Lc-.1,.35,0).applyMatrix4(lanca.matrixWorld);cilSet(caboG,[g0.x,g0.y,g0.z],[g1.x,g1.y,g1.z]);}mo.position.set(hook.x,hook.y,hook.z);mo.rotation.y=s.psi;cilSet(cabo,[tip.x,tip.y-.2,tip.z],[hook.x,hook.y+sMo*1.3,hook.z]);
+ {const g0=new THREE.Vector3(-e-1.15,1.75,0).applyMatrix4(sup.matrixWorld),g1=new THREE.Vector3(s.Lc-.1,.35,0).applyMatrix4(lanca.matrixWorld);cilSet(caboG,[g0.x,g0.y,g0.z],[g1.x,g1.y,g1.z]);}mo.position.set(hook.x,hook.y,hook.z);mo.rotation.y=s.psi;{const tx=-Math.sin(s.psi),tz=-Math.cos(s.psi);cabos.forEach((c,i)=>{const o=(i-(NF-1)/2)*.1;cilSet(c,[tip.x+tx*o,tip.y-.2,tip.z+tz*o],[hook.x+tx*o*.8,hook.y+sMo*1.3,hook.z+tz*o*.8]);});}
  let cP_;if(s.leva&&!s.solta){cP_=new THREE.Vector3(hook.x,s.hk-HL-dim[1],hook.z);carga.rotation.y=0;}
  else if(s.solta){cP_=new THREE.Vector3(D.destino[0],D.h_destino,D.destino[1]);carga.rotation.y=0;}
  else{cP_=new THREE.Vector3(D.pega[0],yCarreta,D.pega[1]);carga.rotation.y=0;}
@@ -265,7 +274,7 @@ function aplica(t){const s=estado(t);car.position.x=s.x;car.position.y=.15*s.lev
  /* camada alavanca */
  const Rr=Math.hypot(hook.x,hook.z);cilSet(rA,[0,.3,0],[hook.x,.3,hook.z]);
  const Gv=VG.moitao_peso_t+(G-VG.moitao_peso_t)*s.tens;s.Gv=Gv;s.Rr=Rr;lA.position.set(hook.x/2,1.2,hook.z/2);
- lA.element.innerHTML=`R ${fm(Rr,1)} m · G ${fm(Gv,1)} t · M = G·R ${fm(Gv*Rr,0)} t·m`;
+ setH(lA.element,`R ${fm(Rr,1)} m · G ${fm(Gv,1)} t · M = G·R ${fm(Gv*Rr,0)} t·m`);
  /* reações nas patolas (corpo rígido) */
  const ang=s.a,xl=s.Lc*Math.cos(ang)/2-e,Mn=Gv*Rr+GD.prem_lanca_t*xl-GD.contrapeso_t*rc,Vt=GD.peso_total_t+Gv;
  const Rs=pat.map(g=>{const xi=g.x,zi=g.s*a_/2;return Vt/4+Mn*(dir.x*xi/(b_*b_)+dir.z*zi/(a_*a_));});const mx=Math.max(...Rs);
@@ -277,8 +286,9 @@ function enquadra(){const pts=[new THREE.Vector3(-Lc/2-2,-3,8),new THREE.Vector3
   new THREE.Vector3(0,hp+L*Math.sin(Math.max(aP,aD))+1,0),new THREE.Vector3(D.destino[0],D.h_destino,D.destino[1])];
  const BB=new THREE.Box3().setFromPoints(pts),sp=BB.getBoundingSphere(new THREE.Sphere()),vf=cam.fov*Math.PI/360,hf=Math.atan(Math.tan(vf)*cam.aspect);
  const dist=sp.radius/Math.sin(Math.min(vf,hf))*.85,dir=Q.get("vista")==="topo"?new THREE.Vector3(0,1,.001):Q.get("vista")==="lado"?new THREE.Vector3(0,.15,1).normalize():new THREE.Vector3(.3,.42,1).normalize();
- ctl.target.copy(sp.center);cam.position.copy(sp.center).addScaledVector(dir,dist);cam.near=dist/60;cam.far=dist*8;cam.updateProjectionMatrix();ctl.update();}
-function tam(){const w=box.clientWidth,hh=box.clientHeight;ren.setSize(w,hh);lab.setSize(w,hh);cam.aspect=w/hh;cam.updateProjectionMatrix();}
+ ctl.target.copy(sp.center);cam.position.copy(sp.center).addScaledVector(dir,dist);cam.near=dist/60;cam.far=dist*8;cam.updateProjectionMatrix();ctl.update();cB.p.copy(cam.position);cB.t.copy(ctl.target);sujo=true;}
+const cB={p:new THREE.Vector3(),t:new THREE.Vector3()};
+function tam(){sujo=true;const w=box.clientWidth,hh=box.clientHeight;ren.setSize(w,hh);lab.setSize(w,hh);cam.aspect=w/hh;cam.updateProjectionMatrix();}
 addEventListener("resize",()=>{tam();enquadra();});tam();enquadra();
 /* ---------- mostrador de carga (uso da tabela no raio atual) ---------- */
 const CV=D.curva;function capR(R){if(R<=CV[0][0])return CV[0][1];for(let i=1;i<CV.length;i++)if(CV[i][0]>=R-1e-9)return Math.min(CV[i][1],CV[i-1][1]);return CV[CV.length-1][1];}
@@ -287,8 +297,8 @@ const arco=(r,a0,a1)=>{const p=a=>[60+r*Math.cos(a),60+r*Math.sin(a)];const [x0,
 const A0=Math.PI*.75,AV=Math.PI*1.5,ang_=u=>A0+AV*Math.min(1,Math.max(0,u));
 const trilha=[[0,.75,"#3f9b5a"],[.75,.85,"#e0bf1f"],[.85,1,"#c0392b"]].map(([a,b,c])=>`<path d="${arco(48,ang_(a),ang_(b))}" stroke="${c}" stroke-opacity=".28" stroke-width="11" fill="none"/>`).join("");
 const GT=LANG==="pt"?["Carga no gancho","da tabela no raio","nominal"]:["Hook load","of chart at radius","rated"];
-function gauge(s){const vis_=s.tens>.004;elG.style.opacity=vis_?1:0;if(!vis_)return;
- const C=capR(s.Rr),u=s.Gv/C,cor=corU(u),a1=ang_(u);
+let gK="";function gauge(s){const vis_=s.tens>.004;elG.style.opacity=vis_?1:0;if(!vis_)return;
+ const C=capR(s.Rr),u=s.Gv/C,cor=corU(u),a1=ang_(u);const k=[Math.round(u*400),Math.round(s.Gv*100),Math.round(s.Rr*10),C].join();if(k===gK)return;gK=k;
  const pt=[60+48*Math.cos(a1),60+48*Math.sin(a1)];
  elG.innerHTML=`<small>${GT[0]}</small><svg viewBox="0 0 120 104" width="100%">${trilha}<path d="${arco(48,A0,Math.max(A0+.001,a1))}" stroke="${cor}" stroke-width="11" stroke-linecap="round" fill="none"/>
  <circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="4" fill="#f6f1e7"/><text x="60" y="62" fill="${cor}" font-size="25" font-weight="800" text-anchor="middle">${fm(u*100)}%</text>
@@ -299,15 +309,30 @@ function gauge(s){const vis_=s.tens>.004;elG.style.opacity=vis_?1:0;if(!vis_)ret
 /* ---------- laço ---------- */
 let tempo=Q.has("t")?Math.min(TT,parseFloat(Q.get("t"))):0,tocando=!Q.has("t"),ult=performance.now();
 const elF=document.getElementById("fase"),elP=document.getElementById("prog");
+let auto=(!Q.has("t")&&Q.get("ui")!=="0")||Q.get("auto")==="1",camMov=auto,snap=Q.has("t");const _T=new THREE.Vector3(),_P=new THREE.Vector3();
+const paraAuto=()=>{if(auto){auto=false;ferr();}};ren.domElement.addEventListener("pointerdown",paraAuto);ren.domElement.addEventListener("wheel",paraAuto,{passive:true});ctl.addEventListener("change",()=>{sujo=true;});
+function cine(s,dt){if(!auto)return false;const bd=cB.p.distanceTo(cB.t),u=Math.min(1,Math.max(0,(tempo-T0[s.fase])/DUR[s.fase])),f=s.fase;let az,el,d;
+ if(!tocando&&tempo>=TT){_T.copy(cB.t);_P.copy(cB.p);}
+ else{if(f===0){_T.set(s.x+2,1.6,0);az=.95-.3*u;el=.24;d=.62;}
+  else if(f<=2){_T.set(0,1.6,0);az=-.4+.15*u;el=.26;d=.55;}
+  else if(f<=4){_T.set(0,s.tipY*.45,0);az=.25;el=.3;d=.85;}
+  else if(f<=6){_T.copy(carga.position);_T.y+=dim[1]/2+1.2;az=.5+.1*u;el=.2+.1*u;d=.58;}
+  else if(f===7){_T.copy(carga.position);_T.y+=dim[1]/2;az=.15+.35*u;el=.32;d=.7;}
+  else{_T.set(D.destino[0],D.h_destino+dim[1],D.destino[1]);az=.95+.1*u;el=.36;d=.62;}
+  d=Math.max(18,d*bd);_P.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(d).add(_T);_P.y=Math.max(_P.y,1.8);}
+ const k=snap?1:1-Math.exp(-dt*1.3);snap=false;const dd=cam.position.distanceTo(_P)+ctl.target.distanceTo(_T);if(dd<.02)return false;ctl.target.lerp(_T,k);cam.position.lerp(_P,k);cam.lookAt(ctl.target);return true;}
+let nQ=0,sQ=0;if(Q.has("dbg"))window.__d={cam,ctl,cB,get auto(){return auto},get tempo(){return tempo},_T,_P};
 (function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-ult)/1000);ult=now;if(tocando){tempo+=dt;if(tempo>=TT){tempo=TT;tocando=false;ferr();}}
- const s=aplica(tempo);gauge(s);elF.innerHTML=`<b>${s.fase+1}/10</b> · ${t_.fases[s.fase]}`;elP.style.width=(tempo/TT*100)+"%";
- ctl.update();ceu.position.copy(cam.position);ceu.scale.setScalar(cam.far*.92);GIRO.emissiveIntensity=(tempo>T0[0]+DUR[0]*.7&&tempo<TT-.2)?(Math.sin(now*.012)>.2?2.6:.15):.3;ren.render(sc,cam);lab.render(sc,cam);})(performance.now());
+ const mov=ctl.update();if(!(tocando||sujo||mov||camMov))return;sujo=false;
+ if(tocando){nQ++;sQ+=dt;if(nQ>=60){const pr=ren.getPixelRatio();if(sQ/nQ>.028&&pr>1){ren.setPixelRatio(Math.max(1,pr-.25));tam();}nQ=0;sQ=0;}}
+ const s=aplica(tempo);gauge(s);setH(elF,`<b>${s.fase+1}/10</b> · ${t_.fases[s.fase]}`);elP.style.width=(tempo/TT*100)+"%";camMov=cine(s,dt);
+ ceu.position.copy(cam.position);ceu.scale.setScalar(cam.far*.92);GIRO.emissiveIntensity=(tocando&&tempo>T0[0]+DUR[0]*.7&&tempo<TT-.2)?(Math.sin(now*.012)>.2?2.6:.15):.3;ren.render(sc,cam);lab.render(sc,cam);})(performance.now());
 /* ---------- interface ---------- */
 function ferr(){document.getElementById("ferr").innerHTML=
  `<button class="bt on" data-a="p">${tocando?t_.pause:(tempo>=TT?t_.rep:t_.play)}</button>`+
- `<button class="bt ${cA?"on":""}" data-c="A">${t_.alav}</button><button class="bt ${cP?"on":""}" data-c="P">${t_.pat}</button><button class="bt ${cX?"on":""}" data-c="X">${t_.exc}</button>`;
- document.querySelector("[data-a]").onclick=()=>{if(tempo>=TT){tempo=0;tocando=true;}else tocando=!tocando;ferr();};
- document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(c==="A"){cA=!cA;vis(gA,cA);}else if(c==="P"){cP=!cP;vis(gP,cP);}else{cX=!cX;vis(gX,cX);}ferr();});}
+ `<button class="bt ${cA?"on":""}" data-c="A">${t_.alav}</button><button class="bt ${cP?"on":""}" data-c="P">${t_.pat}</button><button class="bt ${cX?"on":""}" data-c="X">${t_.exc}</button><button class="bt ${auto?"on":""}" data-c="C">🎬 ${t_.cine}</button>`;sujo=true;
+ document.querySelector("[data-a]").onclick=()=>{if(tempo>=TT){tempo=0;tocando=true;}else tocando=!tocando;sujo=true;ferr();};
+ document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(c==="A"){cA=!cA;vis(gA,cA);}else if(c==="P"){cP=!cP;vis(gP,cP);}else if(c==="C"){auto=!auto;camMov=auto;}else{cX=!cX;vis(gX,cX);}ferr();});}
 function grafico(){const C=D.curva,W=340,H=190,ml=34,mb=26,mt=10,mr=8;const rx=[C[0][0],C[C.length-1][0]],cmax=Math.max(...C.map(p=>p[1]))*1.08;
  const X=r=>ml+(r-rx[0])/(rx[1]-rx[0])*(W-ml-mr),Y=c=>H-mb-c/cmax*(H-mb-mt);
  const pl=C.map((p,i)=>`${i?"L":"M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(""),pl75=C.map((p,i)=>`${i?"L":"M"}${X(p[0]).toFixed(1)},${Y(p[1]*D.lim[0]).toFixed(1)}`).join("");
