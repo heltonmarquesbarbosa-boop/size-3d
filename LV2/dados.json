@@ -1,0 +1,225 @@
+{
+ "id": "LV2",
+ "cena": "bandeira",
+ "pt": [
+  "Passarela de carregamento — bandeira com tirante",
+  "Passarela elevada de carregamento com borda aberta: linha de 12 m entre bandeiras de 8 m com braço de 2,5 m, travadas por tirante de barra com esticador, para 1 trabalhador."
+ ],
+ "en": [
+  "Loading walkway — cantilever post with tie-back",
+  "Elevated loading walkway with an open edge: 12 m line between 8 m cantilever posts with 2.5 m arms, braced by threaded-bar tie-backs with turnbuckles, for 1 worker."
+ ],
+ "vao": 12.0,
+ "nv": 1,
+ "n": 1,
+ "h": 8.0,
+ "linha": {
+  "desc": "Cabo de aço 6x19 AF EIPS 5/16\"",
+  "id": "CA-5/16",
+  "d_mm": 8.0,
+  "fu": 4300,
+  "tipo": "cabo",
+  "flecha": 8.0,
+  "T": 1455.47415871316,
+  "Fadm": 1720.0,
+  "uso": 0.8462059062285814,
+  "H": 1424.2211563980043,
+  "V": 299.9985405799715,
+  "theta": 11.894918047523294,
+  "P": 600.0,
+  "f1": 0.96,
+  "f3": 1.3057663361649856,
+  "zlq": 7.855766336164986,
+  "parcelas": [
+   [
+    "f3 — flecha dinâmica do cabo",
+    1.3057663361649856
+   ],
+   [
+    "a — talabarte",
+    2.0
+   ],
+   [
+    "b — absorvedor aberto",
+    1.75
+   ],
+   [
+    "c — engate → pés",
+    1.8
+   ],
+   [
+    "d — distância de segurança",
+    1.0
+   ]
+  ]
+ },
+ "anc": {
+  "tipo": "bandeira",
+  "nome": "Bandeira (Γ — coluna + braço)",
+  "ok": true,
+  "uso": 0.9575961767816028,
+  "linhas": [
+   [
+    "Braço (raiz) — Tubo 200×200×10",
+    "ELU NBR 8800 (1,5 × carga; fy/1,10)",
+    0.678745546989137,
+    "NBR 8800 / AISC H3"
+   ],
+   [
+    "Coluna (base) — Tubo 200×200×10",
+    "ELU NBR 8800 (1,5 × carga; fy/1,10)",
+    0.7600232379478995,
+    "NBR 8800 / AISC H3"
+   ],
+   [
+    "Tirante de retaguarda (tração, barra + rosca) — Barra redonda Ø25 + esticador",
+    "ELU NBR 8800 (1,5 × carga; fy/1,10)",
+    0.32009635746220483,
+    "NBR 8800 / AISC H3"
+   ],
+   [
+    "Braço (raiz) — Tubo 200×200×10",
+    "Guia CBIC: resistência ≥ 2 × carga (fy, sem γ)",
+    0.8227218751383478,
+    "NBR 8800 / AISC H3"
+   ],
+   [
+    "Coluna (base) — Tubo 200×200×10",
+    "Guia CBIC: resistência ≥ 2 × carga (fy, sem γ)",
+    0.9212402884216963,
+    "NBR 8800 / AISC H3"
+   ],
+   [
+    "Tirante de retaguarda (tração, barra + rosca) — Barra redonda Ø25 + esticador",
+    "Guia CBIC: resistência ≥ 2 × carga (fy, sem γ)",
+    0.37937346069594646,
+    "NBR 8800 / AISC H3"
+   ],
+   [
+    "Solda coluna × placa (contorno) — penetração total (CJP)",
+    "ELU NBR 8800 (1,5 × carga; fy/1,10)",
+    null,
+    "NBR 8800 6.2.5"
+   ],
+   [
+    "Solda braço × coluna — penetração total (CJP)",
+    "ELU NBR 8800 (1,5 × carga; fy/1,10)",
+    null,
+    "NBR 8800 6.2.5"
+   ],
+   [
+    "Placa de base + 4 chumbadores (Ø32, placa 37.5 mm)",
+    "ELU NBR 8800 (1,5 × carga; fy/1,10)",
+    0.8697799211145673,
+    "NBR 8800 6.3.3"
+   ],
+   [
+    "Solda coluna × placa (contorno) — penetração total (CJP)",
+    "Guia CBIC: resistência ≥ 2 × carga (fy, sem γ)",
+    null,
+    "NBR 8800 6.2.5"
+   ],
+   [
+    "Solda braço × coluna — penetração total (CJP)",
+    "Guia CBIC: resistência ≥ 2 × carga (fy, sem γ)",
+    null,
+    "NBR 8800 6.2.5"
+   ],
+   [
+    "Placa de base + 4 chumbadores (Ø32, placa 37.5 mm)",
+    "Guia CBIC: resistência ≥ 2 × carga (fy, sem γ)",
+    0.9575961767816028,
+    "NBR 8800 6.3.3"
+   ]
+  ],
+  "notas": [
+   "Massa de aço da estrutura: 665 kg",
+   "Deslocamento do ponto de ancoragem: 4 mm",
+   "Cada chumbador precisa resistir (característico): tração 146.7 kN · corte 0.0 kN — escolher no catálogo e ensaiar.",
+   "Pé do tirante/escora: N = 2.374 kgf; no apoio H = 1.424 kgf e V = 1.899 kgf (verificar os chumbadores do pé com estes valores)."
+  ],
+  "refs": [
+   "ABNT NBR 8800:2008 — barras, flexo-compressão, soldas, placa de base",
+   "AISC 360-16 H3-6 — torção de perfis tubulares",
+   "ACI 318-19 cap. 17 — chumbadores (forças por chumbador)",
+   "Guia CBIC/SESI 2017 — ELU com 1,5 × carga e resistência característica ≥ 2 × carga"
+  ],
+  "entrada": {
+   "tipo": "bandeira",
+   "estrutura": "bandeira",
+   "aco": "ASTM A36",
+   "modo": "linha",
+   "H_kgf": 1424.2211563980043,
+   "V_kgf": 299.9985405799715,
+   "H_m": 8.0,
+   "L_m": 2.5,
+   "B_m": 0,
+   "tirante": {
+    "Le_m": 6.0,
+    "lado": "atras",
+    "sec": {
+     "tipo": "barra",
+     "d": 25
+    }
+   },
+   "col": {
+    "tipo": "ret",
+    "h": 200,
+    "b": 200,
+    "t": 10.0
+   },
+   "braco": {
+    "tipo": "ret",
+    "h": 200,
+    "b": 200,
+    "t": 10.0
+   },
+   "viga": {
+    "tipo": "ret",
+    "h": 200,
+    "b": 200,
+    "t": 10.0
+   },
+   "placa": {
+    "B": 728,
+    "tp": 37.5,
+    "z": 600,
+    "d": 32,
+    "n_lado": 2,
+    "fub": 415
+   }
+  },
+  "F2T": 2910.94831742632
+ },
+ "pecas": [
+  {
+   "nome": "Manilha 5/8\" tipo âncora, pino roscado",
+   "cap": 3250,
+   "dem": 2910.94831742632,
+   "fonte": "Crosby G-209 (tipo âncora, pino roscado): CMT de catálogo; ruptura mín. 6 × CMT — NBR 13545"
+  },
+  {
+   "nome": "Esticador olho-olho forjado 5/8\"",
+   "cap": 1588,
+   "dem": 1455.47415871316,
+   "fonte": "Crosby HG-228 (olho-olho, forjado): CMT de catálogo; ruptura 5 × CMT"
+  },
+  {
+   "nome": "Sapatilha 5/16\" (olhal do cabo)",
+   "cap": 4300,
+   "dem": 2910.94831742632,
+   "fonte": "NBR 11900-1 — acompanha a ruptura do cabo"
+  }
+ ],
+ "grampos": {
+  "qtd": 3,
+  "min": 2,
+  "espac_mm": 48,
+  "torque_Nm": 41,
+  "retorno_mm": 133,
+  "fonte": "Crosby G-450 (grampo pesado forjado): nº mínimo, retorno e torque por bitola; espaçamento 6 × Ø / NBR 11099; Size adota mínimo + 1"
+ },
+ "notas_pecas": [],
+ "canto": null,
+ "intermediario": null
+}

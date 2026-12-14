@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Size Engenharia — Linha de vida 3D</title>
+<style>
+:root{--cafe:#2b1d14;--cafe2:#3e2a1f;--cafe3:#5a3f2e;--ouro:#C9A84C;--creme:#f6f1e7;--ok:#3f9b5a;--no:#c0392b}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--cafe);color:var(--creme)}
+header{display:flex;align-items:center;gap:14px;padding:10px 18px;background:linear-gradient(90deg,var(--cafe),var(--cafe2));border-bottom:1px solid #6b4e35}
+header .marca{font-weight:800;letter-spacing:3px;color:var(--ouro)}header h1{font-size:15px;font-weight:600;margin:0;flex:1;min-width:0}
+.lang button{background:none;border:1px solid var(--ouro);color:var(--ouro);padding:3px 9px;border-radius:4px;cursor:pointer;font-weight:700;font-size:12px}
+.lang button.on{background:var(--ouro);color:var(--cafe)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 370px;height:calc(100% - 50px)}
+#cena{position:relative;background:radial-gradient(circle at 50% 35%,#f3ede2,#d6ccbb);min-height:0;min-width:0;overflow:hidden}
+#cena canvas{display:block}
+.ferr{position:absolute;left:12px;bottom:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap}
+.bt{background:var(--cafe2);color:var(--creme);border:1px solid var(--ouro);border-radius:6px;padding:8px 12px;cursor:pointer;font-size:13px}
+.bt:hover{background:var(--cafe3)}.bt.on{background:var(--ouro);color:var(--cafe);font-weight:700}
+.dica{position:absolute;left:12px;top:10px;color:#5a4636;font-size:12px;right:12px}
+.rot{font:600 11.5px "Segoe UI",Arial;color:#2b1d14;background:rgba(246,241,231,.92);border:1px solid #c9a84c;border-radius:5px;padding:2px 6px;white-space:nowrap;pointer-events:none}
+.rot.f{color:#fff;background:rgba(192,57,43,.92);border-color:#7a1f14}.rot.z{background:rgba(43,29,20,.88);color:#f6f1e7;border-color:#c9a84c}
+.rot.ok{background:rgba(63,155,90,.95);color:#fff;border-color:#215c34}
+aside{background:var(--cafe2);border-left:1px solid #6b4e35;overflow:auto;padding:16px}
+aside h2{font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ouro);margin:18px 0 8px}
+.cartao{background:var(--cafe);border:1px solid #6b4e35;border-radius:8px;padding:12px;font-size:13px;line-height:1.5;text-align:justify}
+.cartao b{color:var(--ouro)}
+.num{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.num div{background:var(--cafe);border:1px solid #6b4e35;border-radius:8px;padding:9px 10px}
+.num small{display:block;font-size:10.5px;color:#c9b79f;text-transform:uppercase;letter-spacing:.5px}
+.num b{font-size:18px;color:var(--ouro)}.num i{display:block;font-style:normal;font-size:11px;color:#c9b79f}
+.selo{margin-top:10px;padding:10px;border-radius:8px;text-align:center;font-weight:800;letter-spacing:1px;background:rgba(63,155,90,.18);border:1px solid var(--ok);color:#9fe3b6}
+table{width:100%;border-collapse:collapse;font-size:11.5px}th{background:var(--cafe3);color:var(--ouro);text-align:left;padding:5px 6px;font-weight:600}
+td{padding:5px 6px;border-bottom:1px solid #4a3426;vertical-align:top}td.u{text-align:right;font-weight:700;white-space:nowrap}
+.barra{height:6px;border-radius:3px;background:#4a3426;margin-top:3px;overflow:hidden}.barra i{display:block;height:100%}
+ul{margin:0;padding-left:18px;font-size:12px;line-height:1.55}
+.zl{display:flex;height:16px;border-radius:4px;overflow:hidden;margin:6px 0;font-size:10px}
+.zl span{display:flex;align-items:center;justify-content:center;color:#2b1d14;font-weight:700;overflow:hidden}
+.rod{font-size:11px;color:#a8957f;margin-top:16px;line-height:1.5}
+@media(max-width:860px){main{grid-template-columns:1fr;grid-template-rows:58vh auto;height:auto}aside{border-left:0;border-top:1px solid #6b4e35}#cena{height:58vh}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<header><span class="marca">SIZE</span><h1 id="tit">…</h1><div class="lang"><button id="lpt">PT</button> <button id="len">EN</button></div></header>
+<main><div id="cena"><div class="dica" id="dica"></div>
+<div class="ferr" id="ferr"></div></div>
+<aside id="lado"></aside></main>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+import {DRACOLoader} from "three/addons/loaders/DRACOLoader.js";
+import {CSS2DRenderer,CSS2DObject} from "three/addons/renderers/CSS2DRenderer.js";
+const Q=new URLSearchParams(location.search),V=Q.get("v")||"1";let LANG=Q.get("lang")==="en"?"en":"pt";
+const D=await (await fetch("dados.json?v="+V)).json();
+const PETE_E=await (await fetch("../pete/pete_em_pe.json?v="+V)).json(),PETE_S=await (await fetch("../pete/pete_suspenso.json?v="+V)).json();
+const T_={pt:{dica:"Arraste para girar · role para aproximar · use os botões para ver a queda retida",trab:"Trabalhando",queda:"Queda retida",forcas:"Forças",zlq:"Zona livre de queda",
+ prob:"O problema",sol:"Solução calculada",num:"Números do projeto",ver:"Verificações (só resultados)",pec:"Peças do sistema",nor:"Normas e referências",
+ linha:"Linha",flecha:"flecha de montagem",tr:"Tração na queda",adm:"admissível",uso:"uso",zl:"Zona livre de queda",disp:"altura livre",folga:"folga",anc:"Ancoragem",
+ atende:"ATENDE",item:"Verificação",ut:"Uso",ref:"Referência",vaos:"vão(s) de",pess:"trabalhador(es)",inter:"apoios intermediários: só guiam o cabo",
+ rod:"Valores do motor de cálculo Size Engenharia (mesmo motor do sistema de verificação). Memorial completo sob solicitação. Peças de catálogo: vale sempre o certificado do fabricante.",
+ parc:["flecha dinâmica","talabarte","absorvedor aberto","engate → pés","segurança"],cap:"capacidade",dem:"atuante",piso:"piso / obstáculo",ancP:"ancoragem ≥ 2 × T"},
+ en:{dica:"Drag to orbit · scroll to zoom · use the buttons to see the arrested fall",trab:"Working",queda:"Arrested fall",forcas:"Forces",zlq:"Fall clearance",
+ prob:"The problem",sol:"Engineered solution",num:"Project figures",ver:"Checks (results only)",pec:"System components",nor:"Codes and references",
+ linha:"Line",flecha:"installed sag",tr:"Tension in the fall",adm:"allowable",uso:"utilization",zl:"Fall clearance",disp:"available height",folga:"margin",anc:"Anchorage",
+ atende:"PASSES",item:"Check",ut:"Use",ref:"Reference",vaos:"span(s) of",pess:"worker(s)",inter:"intermediate supports: cable guides only",
+ rod:"Values from the Size Engenharia calculation engine (same engine as the verification system). Full calculation report on request. Catalog parts: the manufacturer's certificate always governs.",
+ parc:["dynamic sag","lanyard","deployed absorber","D-ring → feet","safety"],cap:"capacity",dem:"demand",piso:"floor / obstacle",ancP:"anchorage ≥ 2 × T"}};
+const EN_REP=[["Coluna (base)","Column (base)"],["Coluna","Column"],["Braço","Arm"],["Viga","Beam"],["Tirante de retaguarda","Back tie"],["tração","tension"],["Tração","Tension"],
+ ["barra + rosca","threaded bar"],["Barra redonda","Round bar"],["Tubo","Tube"],["Solda","Weld"],["solda","weld"],["Placa de base","Base plate"],["chumbadores","anchor bolts"],
+ ["penetração total","full penetration"],["filete","fillet"],["contorno","all-around"],["Olhal","Eye plate"],["cisalhamento à frente do furo","shear ahead of the hole"],
+ ["seção líquida","net section"],["pressão de contato do pino/manilha","pin/shackle bearing"],["Mesa","Flange"],["flexão","bending"],["flambagem lateral","lateral-torsional buckling"],
+ ["Garra","Beam clamp"],["garra","beam clamp"],["capacidade","capacity"],["certificado","certificate"],["resistência","resistance"],["carga","load"],["ELU","ULS"],["Guia CBIC","CBIC Guide"],
+ ["Manilha","Shackle"],["tipo âncora, pino roscado","bow type, screw pin"],["Esticador olho-olho forjado","Forged eye-eye turnbuckle"],["Sapatilha","Thimble"],["(olhal do cabo)","(rope eye)"],
+ ["Poste (coluna engastada)","Post (fixed column)"],["Bandeira (Γ — coluna + braço)","Cantilever post (Γ)"],["Pórtico Π (2 colunas + viga)","Portal frame (2 columns + beam)"],
+ ["Olhal de chapa soldado","Welded eye plate"],["Viga metálica existente (garra / cinta / olhal)","Existing steel beam (clamp / sling / eye)"],["Cabo de aço","Steel wire rope"],
+ ["Corda poliamida capa+alma (semiestática)","Polyamide kernmantle rope (semi-static)"],["alma de fibra","fibre core"],["com","with"],["sem","without"]];
+const tr=s=>{if(LANG==="pt")return s;let o=String(s);for(const[a,b]of EN_REP)o=o.split(a).join(b);return o;};
+const fm=(v,c=0)=>Number(v).toLocaleString(LANG==="pt"?"pt-BR":"en-US",{minimumFractionDigits:c,maximumFractionDigits:c});
+const L=D.linha,h=D.h,yw=h-1.2,vao=D.vao,nv=D.nv,Ltot=vao*nv,f1=vao*L.flecha/100,f3=L.f3,par=L.parcelas;
+const a_=par[1][1],b_=par[2][1];
+
+/* ---------- cena ---------- */
+const box=document.getElementById("cena");
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.shadowMap.enabled=true;box.appendChild(ren.domElement);
+const lab=new CSS2DRenderer();lab.domElement.style.cssText="position:absolute;top:0;left:0;pointer-events:none";box.appendChild(lab.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,0.1,400);
+const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;
+sc.add(new THREE.HemisphereLight(0xfff6e6,0x8a7a66,1.05));const sol=new THREE.DirectionalLight(0xffffff,1.6);sol.position.set(-12,24,18);sol.castShadow=true;
+sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-40,right:40,top:40,bottom:-40});sc.add(sol);
+const vis=(g,v)=>{g.visible=v;g.traverse(o=>{if(o.isCSS2DObject)o.visible=v;});};
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.15},o));
+const ACO=M(0x8a8f94,{metalness:.55,roughness:.4}),AMA=M(0xd9a520,{metalness:.3,roughness:.45}),CONC=M(0xb9b2a6,{roughness:.95}),PISO=M(0xcfc6b6,{roughness:1}),
+ GRADE=M(0x6d6f70,{metalness:.5,roughness:.5}),CABO=M(0x9aa1a6,{metalness:.8,roughness:.3}),CORDA=M(0xe07b1c,{roughness:.8}),TEL=M(0xa9b3b8,{metalness:.35,roughness:.55});
+const MC=L.tipo==="corda"?CORDA:CABO;
+function cx(w,hh,d,m,x,y,z,sh=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;sc.add(o);return o;}
+function cil(p1,p2,r,m,g){const a=new THREE.Vector3(...p1),b=new THREE.Vector3(...p2),l=a.distanceTo(b);const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,14),m);
+ o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());o.castShadow=true;(g||sc).add(o);return o;}
+function rot(txt,cls,x,y,z,g){const e=document.createElement("div");e.className="rot "+(cls||"");e.innerHTML=txt;const o=new CSS2DObject(e);o.position.set(x,y,z);(g||sc).add(o);return o;}
+/* piso */
+const chao=new THREE.Mesh(new THREE.PlaneGeometry(Ltot+40,40),PISO);chao.rotation.x=-Math.PI/2;chao.position.set(Ltot/2,0,0);chao.receiveShadow=true;sc.add(chao);
+const grid=new THREE.GridHelper(Math.ceil(Ltot+40),Math.ceil(Ltot+40),0xb5aa98,0xc6bcab);grid.position.set(Ltot/2,0.003,0);sc.add(grid);
+/* superfície de trabalho (borda aberta em +z) */
+function passarela(x0,x1,z0,z1,y,tipo){
+ if(tipo==="laje"||tipo==="telhado"){cx(x1-x0,.2,z1-z0,tipo==="laje"?CONC:TEL,(x0+x1)/2,y-.1,(z0+z1)/2);}
+ else{cx(x1-x0,.06,z1-z0,GRADE,(x0+x1)/2,y-.03,(z0+z1)/2);const nP=Math.max(1,Math.round((x1-x0)/5));for(let k=0;k<=nP;k++){const x=x0+(x1-x0)*k/nP;cil([x,0,z0+.1],[x,y,z0+.1],.05,ACO);cil([x,0,z1-.1],[x,y,z1-.1],.05,ACO);}
+  cx(x1-x0,.12,.06,ACO,(x0+x1)/2,y+1.1,z0+.05);for(let k=0;k<=nP*2;k++){const x=x0+(x1-x0)*k/(nP*2);cil([x,y,z0+.05],[x,y+1.1,z0+.05],.025,AMA);}
+  cx(x1-x0,.18,.08,AMA,(x0+x1)/2,y-.12,z1);}}
+/* ---------- estruturas por cena ---------- */
+const anc=D.anc,E=anc.entrada||{};
+const zl=0;           // linha em z = 0
+const pts=[];for(let i=0;i<=nv;i++)pts.push(i*vao);
+if(D.cena==="galpao"){passarela(-1,Ltot+1,-6,-.25,yw,"telhado");cx(Ltot+1.8,yw-.25,5.6,M(0xe3ddd2,{roughness:.9}),Ltot/2,(yw-.25)/2,-3.15);
+ for(let x=2;x<Ltot;x+=4)cx(2.2,1.0,.04,M(0x8fb3c4,{metalness:.3,roughness:.2}),x,yw*.55,-.33);cx(4,4.2,.05,M(0x9c9488),Ltot*.7,2.1,-.32);
+ for(const x of [-1,Ltot+1])for(const z of [-6,-.25])cil([x,0,z],[x,yw-.2,z],.12,ACO);
+ for(const x of pts){cx(.16,.3,6,ACO,x,yw+.05,-3.1);}
+ for(const x of [0,Ltot]){cx(.02*1+.019,.17,.19,AMA,x,yw+.28,0);cil([x,yw+.2,-.1],[x,yw+.2,.1],.03,ACO);}
+}
+if(D.cena==="poste"){passarela(-1.5,Ltot+1.5,-7,-.2,yw,"laje");cx(Ltot+2.6,yw-.2,6.6,M(0xd8cfc0,{roughness:.95}),Ltot/2,(yw-.2)/2,-3.55);
+ for(let k=0;k<3;k++)for(let x=2;x<Ltot;x+=3.5)cx(1.6,1.1,.04,M(0x8fb3c4,{metalness:.3,roughness:.2}),x,1.4+k*(yw-1.6)/3,-.23);
+ for(const x of pts.slice(1,-1))cil([x,yw,0],[x,h,0],.04,ACO);
+ for(const x of [0,Ltot]){const s=(E.col&&E.col.h||150)/1000;cx(s,h-yw,s,AMA,x,(h+yw)/2,0);const pB=(E.placa&&E.placa.B||600)/1000;cx(pB,.04,pB,ACO,x,yw+.02,0);}
+}
+if(D.cena==="bandeira"){passarela(-0.5,Ltot+.5,-1.6,-.2,yw,"grade");
+ const s=(E.col.h||200)/1000,La=E.L_m,zc=-La;
+ for(const [x,sg] of [[0,-1],[Ltot,1]]){cx(s,h,s,AMA,x,h/2,zc);cx(s,s,La+s/2,AMA,x,h-s/2,zc/2+s/4);
+  const Le=E.tirante?E.tirante.Le_m:0;if(Le){cil([x,h-.1,zc],[x+sg*Le,0.05,zc],(E.tirante.sec.d||25)/2000*2.2,ACO);cx(.12,.25,.12,ACO,x+sg*Le*.45,h-.1-(h-.15)*.45,zc);
+   cx(.5,.05,.5,CONC,x+sg*Le,.02,zc);}
+  cx(.7,.05,.7,ACO,x,.02,zc);}
+}
+if(D.cena==="pi"){passarela(-0.5,Ltot+.5,-1.6,-.2,yw,"grade");
+ const s=(E.col.h||250)/1000,B=E.B_m;
+ for(const x of [0,Ltot]){for(const z of [-B/2,B/2]){cx(s,h,s,AMA,x,h/2,z);cx(.8,.05,.8,ACO,x,.02,z);}cx(s,s,B+s,AMA,x,h+s/2,0);}
+ for(let k=0;k<3;k++)cil([-3,2.2+k*.5,-2.6],[Ltot+3,2.2+k*.5,-2.6],.18-.03*k,M([0x9b5b2c,0x5f7d8c,0x7a7a7a][k],{metalness:.5}));
+}
+if(D.cena==="viga"){passarela(-1,Ltot+1,-1.8,-.2,yw,"grade");
+ const v=E.viga,dd=v.d/1000,bf=v.bf/1000,tf=v.tf/1000,tw=v.tw/1000,Lv=E.L_m,yv=h+dd/2+.05;
+ for(const x of [0,Ltot]){cx(bf,tf,Lv,ACO,x,yv+dd/2-tf/2,-Lv/2+1.5);cx(bf,tf,Lv,ACO,x,yv-dd/2+tf/2,-Lv/2+1.5);cx(tw,dd-2*tf,Lv,ACO,x,yv,-Lv/2+1.5);
+  for(const z of [1.5,1.5-Lv])cx(.3,yv-dd/2,.3,ACO,x,(yv-dd/2)/2,z);
+  cx(bf+.06,.06,.12,AMA,x,yv-dd/2-.04,0);cil([x,yv-dd/2-.07,0],[x,h,0],.02,AMA);}
+}
+/* ---------- linha (cabo/corda) ---------- */
+const gL=new THREE.Group();sc.add(gL);
+function curvaLinha(t){            // t=0 montada, t=1 queda retida no meio do 1º vão
+ const P=[];for(let i=0;i<nv;i++){const x0=i*vao;for(let k=0;k<=40;k++){const u=k/40,x=x0+u*vao;
+  let y=h-4*f1*u*(1-u);if(i===0){const yq=h-f3*(1-Math.abs(2*u-1));y=y*(1-t)+yq*t;}P.push(new THREE.Vector3(x,y,zl));}}return P;}
+let tubo=null;function desenhaLinha(t){if(tubo){gL.remove(tubo);tubo.geometry.dispose();}
+ tubo=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(curvaLinha(t)),nv*80,Math.max(.012,L.d_mm/2000*1.6),8),MC);tubo.castShadow=true;gL.add(tubo);}
+desenhaLinha(0);
+for(const x of pts.slice(1,-1)){const r=new THREE.Mesh(new THREE.TorusGeometry(.06,.015,8,20),ACO);r.position.set(x,h,zl);r.rotation.y=Math.PI/2;sc.add(r);}
+for(const x of [0,Ltot]){const m=new THREE.Mesh(new THREE.TorusGeometry(.05,.014,8,18),AMA);m.position.set(x,h,zl);sc.add(m);}
+/* ---------- personagem ---------- */
+const ld=new GLTFLoader();const dr=new DRACOLoader();dr.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/");ld.setDRACOLoader(dr);
+const carrega=u=>new Promise(r=>ld.load(u,g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;}});r(g.scene);}));
+const xm=vao/2,yA=h-f3-a_-b_;let pE=null,pS=null,talE=null;
+const gS=new THREE.Group();sc.add(gS);gS.visible=false;
+cil([xm,h-f3,zl],[xm,h-f3-a_,zl+.15],.018,M(0x1f5fa8),gS);cil([xm,h-f3-a_,zl+.15],[xm,yA,zl+.35],.05,M(0x2b2b2b),gS);
+const yC=h-4*f1*((xm-.6)/vao)*(1-(xm-.6)/vao);
+carrega("../pete/pete_em_pe.glb?v="+V).then(o=>{pE=o;pE.rotation.y=Math.PI/2;pE.position.set(xm-.6,yw,-.62);sc.add(pE);
+ const g=new THREE.Vector3(...PETE_E.argola).applyAxisAngle(new THREE.Vector3(0,1,0),Math.PI/2).add(pE.position);
+ talE=cil([g.x,g.y,g.z],[xm-.6,yC,zl],.018,M(0x1f5fa8));pE.visible=talE.visible=tAlvo<.5;});
+carrega("../pete/pete_suspenso.glb?v="+V).then(o=>{pS=o;pS.rotation.y=Math.PI/2;
+ const g=new THREE.Vector3(...PETE_S.argola).applyAxisAngle(new THREE.Vector3(0,1,0),Math.PI/2);pS.position.set(xm-g.x,yA-g.y,zl+.35-g.z);sc.add(pS);pS.visible=tAlvo>.5;});
+/* ---------- camada ZLQ ---------- */
+const gZ=new THREE.Group();sc.add(gZ);const CZ=[0xd4af37,0x1f5fa8,0x2b2b2b,0x9aa4ad,0x6b5230];let yy=h,xz=xm+1.3;
+par.forEach((p,i)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(.18,p[1],.18),M(CZ[i],{roughness:.5}));o.position.set(xz,yy-p[1]/2,zl+.35);gZ.add(o);
+ rot(`${T_[LANG].parc[i]} ${fm(p[1],2)} m`,"z",xz+.25,yy-p[1]/2,zl+.35,gZ).element.style.transform+=" translateX(50%)";yy-=p[1];});
+const fol=h-L.zlq;if(fol>0.01){const o=new THREE.Mesh(new THREE.BoxGeometry(.18,fol,.18),M(0x3f9b5a,{transparent:true,opacity:.6}));o.position.set(xz,fol/2,zl+.35);gZ.add(o);
+ rot(`${T_[LANG].folga} ${fm(fol,2)} m`,"ok",xz+.25,fol/2,zl+.35,gZ);}
+rot(`ZLQ ${fm(L.zlq,2)} m ≤ ${fm(h,2)} m`,"z",xz,h+.55,zl+.35,gZ);vis(gZ,false);
+/* ---------- camada forças ---------- */
+const gF=new THREE.Group();sc.add(gF);gF.visible=false;
+function seta(o,d,len,cor,txt){const a=new THREE.ArrowHelper(d.clone().normalize(),o,len,cor,.35,.2);gF.add(a);const p=o.clone().add(d.clone().normalize().multiplyScalar(len+.25));rot(txt,"f",p.x,p.y,p.z,gF);}
+const th=L.theta*Math.PI/180;
+seta(new THREE.Vector3(0,h,zl),new THREE.Vector3(Math.cos(th),-Math.sin(th),0),2.2,0xc0392b,`T ${fm(L.T)} kgf`);
+seta(new THREE.Vector3(0,h+.02,zl),new THREE.Vector3(1,0,0),1.4,0xe67e22,`H ${fm(L.H)}`);
+seta(new THREE.Vector3(0,h,zl),new THREE.Vector3(0,-1,0),1.0,0xe67e22,`V ${fm(L.V)}`);
+seta(new THREE.Vector3(xm,h-f3+1.6,zl),new THREE.Vector3(0,-1,0),1.4,0x8e44ad,`P ${fm(L.P)} kgf`);
+if(nv>1)for(const x of pts.slice(1,-1))seta(new THREE.Vector3(x,h+1.2,zl),new THREE.Vector3(0,-1,0),1.0,0x7f8c8d,`${fm(L.P)}`);
+vis(gF,false);
+/* ---------- câmera ---------- */
+const BB=new THREE.Box3();sc.traverse(o=>{if(o.isMesh&&o!==chao)BB.expandByObject(o);});BB.expandByPoint(new THREE.Vector3(Ltot/2,0,0));
+function enquadra(){const sp=BB.getBoundingSphere(new THREE.Sphere()),vf=cam.fov*Math.PI/360,hf=Math.atan(Math.tan(vf)*cam.aspect);
+ const dist=sp.radius/Math.sin(Math.min(vf,hf))*.8,dir=new THREE.Vector3(-.38,.42,1).normalize();
+ ctl.target.copy(sp.center);cam.position.copy(sp.center).addScaledVector(dir,dist);cam.near=dist/50;cam.far=dist*6;cam.updateProjectionMatrix();ctl.update();}
+function tam(){const w=box.clientWidth,hh=box.clientHeight;ren.setSize(w,hh);lab.setSize(w,hh);cam.aspect=w/hh;cam.updateProjectionMatrix();}
+addEventListener("resize",()=>{tam();enquadra();});tam();enquadra();
+let tA=0,tAlvo=0;
+(function loop(){requestAnimationFrame(loop);if(Math.abs(tA-tAlvo)>1e-3){tA+=(tAlvo-tA)*.12;desenhaLinha(tA);const q=tA>.5;gS.visible=q;if(pS)pS.visible=q;if(pE)pE.visible=!q;if(talE)talE.visible=!q;}
+ ctl.update();ren.render(sc,cam);lab.render(sc,cam);})();
+/* ---------- interface ---------- */
+let modo="trab",cF=false,cZ=false;
+function ferr(){const t=T_[LANG];document.getElementById("ferr").innerHTML=
+ `<button class="bt ${modo==="trab"?"on":""}" data-m="trab">${t.trab}</button><button class="bt ${modo==="queda"?"on":""}" data-m="queda">${t.queda}</button>`+
+ `<button class="bt ${cF?"on":""}" data-c="F">${t.forcas}</button><button class="bt ${cZ?"on":""}" data-c="Z">${t.zlq}</button>`;
+ document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{modo=b.dataset.m;tAlvo=modo==="queda"?1:0;if(modo==="queda"&&!cZ){cZ=true;vis(gZ,true);}ferr();});
+ document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{if(b.dataset.c==="F"){cF=!cF;vis(gF,cF);}else{cZ=!cZ;vis(gZ,cZ);}ferr();});}
+function lado(){const t=T_[LANG],tx=D[LANG];document.getElementById("tit").textContent=tx[0];document.getElementById("dica").textContent=t.dica;
+ const cor=u=>u<=.75?"#3f9b5a":u<=.95?"#e0bf1f":u<=1?"#e08a1f":"#c0392b";
+ const lin=(n,u,r)=>`<tr><td>${tr(n)}<div class="barra"><i style="width:${Math.min(u,1)*100}%;background:${cor(u)}"></i></div></td><td class="u">${fm(u*100)} %</td><td>${tr(r)}</td></tr>`;
+ let rows=lin(`${t.linha} — ${t.tr}`,L.uso,"Guia CBIC 2017 · NBR 16325-2")+lin(t.zl,L.zlq/h,"NR-35 Anexo II · NBR 16489");
+ for(const [n,c,u,r] of anc.linhas)if(u!==null&&u!==undefined)rows+=lin(n,u,r);
+ for(const p of D.pecas)rows+=lin(p.nome,p.dem/p.cap,"catálogo · NBR 13545 / 11900".replace("catálogo",LANG==="pt"?"catálogo":"catalog"));
+ const zb=par.map((p,i)=>`<span style="width:${p[1]/h*100}%;background:#${CZ[i].toString(16).padStart(6,"0")};${i===1||i===2?"color:#fff":""}">${fm(p[1],1)}</span>`).join("")+(fol>0?`<span style="width:${fol/h*100}%;background:#3f9b5a;color:#fff">${fm(fol,2)}</span>`:"");
+ document.getElementById("lado").innerHTML=`<h2>${t.prob}</h2><div class="cartao">${tx[1]}</div>
+ <h2>${t.num}</h2><div class="num">
+ <div><small>${t.linha}</small><b style="font-size:14px">${tr(L.desc)}</b><i>${t.flecha} ${fm(L.flecha,0)} % · ${nv} ${t.vaos} ${fm(vao,1)} m · ${D.n} ${t.pess}</i></div>
+ <div><small>${t.tr}</small><b>${fm(L.T)} kgf</b><i>${t.adm} ${fm(L.Fadm)} · ${t.uso} ${fm(L.uso*100)} %</i></div>
+ <div><small>${t.zl}</small><b>${fm(L.zlq,2)} m</b><i>${t.disp} ${fm(h,2)} m · ${t.folga} ${fm(fol,2)} m</i></div>
+ <div><small>${t.anc}</small><b style="font-size:14px">${tr(anc.nome)}</b><i>${t.ancP} = ${fm(anc.F2T)} kgf · ${t.uso} ${fm(anc.uso*100)} %</i></div></div>
+ <div class="zl">${zb}</div>${nv>1?`<div class="cartao" style="font-size:12px">${nv-1} ${t.inter} (${fm(L.P)} kgf).</div>`:""}
+ <div class="selo">✔ ${t.atende}</div>
+ <h2>${t.ver}</h2><table><tr><th>${t.item}</th><th>${t.ut}</th><th>${t.ref}</th></tr>${rows}</table>
+ <h2>${t.pec}</h2><ul>${D.pecas.map(p=>`<li>${tr(p.nome)} — ${t.cap} ${fm(p.cap)} kgf · ${t.dem} ${fm(p.dem)} kgf</li>`).join("")}${D.grampos?`<li>${LANG==="pt"?"Grampos pesados":"Heavy wire-rope clips"}: ${D.grampos.qtd} un · torque ${D.grampos.torque_Nm} N·m</li>`:""}</ul>
+ <h2>${t.nor}</h2><ul>${["NR-35 Anexo II · NR-18","ABNT NBR 16325-1/-2 · NBR 16489 · NBR 14629","Guia CBIC/SESI 2017 (linha de vida)"].concat(anc.refs).map(r=>`<li>${tr(r)}</li>`).join("")}</ul>
+ <div class="rod">${t.rod}</div>`;}
+document.getElementById("lpt").onclick=()=>{const u=new URL(location);u.searchParams.delete("lang");location=u;};
+document.getElementById("len").onclick=()=>{const u=new URL(location);u.searchParams.set("lang","en");location=u;};
+document.getElementById("lpt").className=LANG==="pt"?"on":"";document.getElementById("len").className=LANG==="en"?"on":"";
+if(Q.get("modo")==="queda"){modo="queda";tA=tAlvo=.999;desenhaLinha(1);gS.visible=true;cZ=true;vis(gZ,true);}
+if((Q.get("cam")||"").includes("F")){cF=true;vis(gF,true);}
+lado();ferr();
+</script></body></html>
