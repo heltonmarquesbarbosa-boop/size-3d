@@ -1,0 +1,662 @@
+{
+ "montante_01": {
+  "item": "tubo_3050",
+  "comprimento_m": 3.05,
+  "barra": 0,
+  "sigma": 134.6,
+  "uso": 0.494,
+  "y0": 150.0,
+  "y1": 3200
+ },
+ "montante_02": {
+  "item": "tubo_3050",
+  "comprimento_m": 3.05,
+  "barra": 1,
+  "sigma": 112.7,
+  "uso": 0.413,
+  "y0": 150.0,
+  "y1": 3200
+ },
+ "montante_03": {
+  "item": "tubo_3050",
+  "comprimento_m": 3.05,
+  "barra": 2,
+  "sigma": 143.6,
+  "uso": 0.526,
+  "y0": 150.0,
+  "y1": 3200
+ },
+ "montante_04": {
+  "item": "tubo_3050",
+  "comprimento_m": 3.05,
+  "barra": 3,
+  "sigma": 121.3,
+  "uso": 0.445,
+  "y0": 150.0,
+  "y1": 3200
+ },
+ "longarina_01": {
+  "item": "tubo_2700",
+  "comprimento_m": 2.7,
+  "barra": 4,
+  "sigma": 9.1,
+  "uso": 0.033
+ },
+ "travessa_01": {
+  "item": "tubo_1700",
+  "comprimento_m": 1.7,
+  "barra": 5,
+  "sigma": 7.5,
+  "uso": 0.028
+ },
+ "longarina_02": {
+  "item": "tubo_2700",
+  "comprimento_m": 2.7,
+  "barra": 6,
+  "sigma": 9.5,
+  "uso": 0.035
+ },
+ "travessa_02": {
+  "item": "tubo_1700",
+  "comprimento_m": 1.7,
+  "barra": 7,
+  "sigma": 6.9,
+  "uso": 0.025
+ },
+ "longarina_03": {
+  "item": "tubo_2700",
+  "comprimento_m": 2.7,
+  "barra": 8,
+  "sigma": 121.8,
+  "uso": 0.447
+ },
+ "travessa_03": {
+  "item": "tubo_1700",
+  "comprimento_m": 1.7,
+  "barra": 9,
+  "sigma": 66.3,
+  "uso": 0.243
+ },
+ "longarina_04": {
+  "item": "tubo_2700",
+  "comprimento_m": 2.7,
+  "barra": 10,
+  "sigma": 167.0,
+  "uso": 0.612
+ },
+ "travessa_04": {
+  "item": "tubo_1700",
+  "comprimento_m": 1.7,
+  "barra": 11,
+  "sigma": 53.1,
+  "uso": 0.195
+ },
+ "diagonal_01": {
+  "item": "tubo_3220",
+  "comprimento_m": 3.22,
+  "barra": 12,
+  "sigma": 21.4,
+  "uso": 0.078
+ },
+ "diagonal_02": {
+  "item": "tubo_2470",
+  "comprimento_m": 2.47,
+  "barra": 13,
+  "sigma": 42.9,
+  "uso": 0.157
+ },
+ "diagonal_03": {
+  "item": "tubo_3220",
+  "comprimento_m": 3.22,
+  "barra": 14,
+  "sigma": 24.9,
+  "uso": 0.091
+ },
+ "diagonal_04": {
+  "item": "tubo_2470",
+  "comprimento_m": 2.47,
+  "barra": 15,
+  "sigma": 42.9,
+  "uso": 0.157
+ },
+ "diagonalplanta_01": {
+  "item": "tubo_3120",
+  "comprimento_m": 3.12,
+  "barra": 16,
+  "sigma": 6.8,
+  "uso": 0.025
+ },
+ "diagonalplanta_02": {
+  "item": "tubo_3120",
+  "comprimento_m": 3.12,
+  "barra": 17,
+  "sigma": 120.8,
+  "uso": 0.443
+ },
+ "quebravao_01": {
+  "item": "tubo_1700",
+  "comprimento_m": 1.7,
+  "barra": 18,
+  "sigma": 80.8,
+  "uso": 0.296
+ },
+ "quebravao_02": {
+  "item": "tubo_1700",
+  "comprimento_m": 1.7,
+  "barra": 19,
+  "sigma": 56.3,
+  "uso": 0.207
+ },
+ "moldura_01": {
+  "item": "tubo_1030",
+  "comprimento_m": 1.03,
+  "barra": 20,
+  "sigma": 39.2,
+  "uso": 0.144
+ },
+ "guardacorpo_01": {
+  "item": "tubo_2700",
+  "comprimento_m": 2.7,
+  "barra": 21,
+  "sigma": 14.4,
+  "uso": 0.053
+ },
+ "guardacorpo_02": {
+  "item": "tubo_2700",
+  "comprimento_m": 2.7,
+  "barra": 22,
+  "sigma": 6.5,
+  "uso": 0.024
+ },
+ "guardacorpo_03": {
+  "item": "tubo_1700",
+  "comprimento_m": 1.7,
+  "barra": 23,
+  "sigma": 14.4,
+  "uso": 0.053
+ },
+ "guardacorpo_04": {
+  "item": "tubo_1700",
+  "comprimento_m": 1.7,
+  "barra": 24,
+  "sigma": 7.5,
+  "uso": 0.028
+ },
+ "guardacorpo_05": {
+  "item": "tubo_2700",
+  "comprimento_m": 2.7,
+  "barra": 25,
+  "sigma": 14.2,
+  "uso": 0.052
+ },
+ "guardacorpo_06": {
+  "item": "tubo_2700",
+  "comprimento_m": 2.7,
+  "barra": 26,
+  "sigma": 6.6,
+  "uso": 0.024
+ },
+ "guardacorpo_07": {
+  "item": "tubo_1700",
+  "comprimento_m": 1.7,
+  "barra": 27,
+  "sigma": 13.2,
+  "uso": 0.048
+ },
+ "guardacorpo_08": {
+  "item": "tubo_1700",
+  "comprimento_m": 1.7,
+  "barra": 28,
+  "sigma": 7.2,
+  "uso": 0.026
+ },
+ "bracadeira_01": {
+  "item": "bracadeira"
+ },
+ "bracadeira_02": {
+  "item": "bracadeira"
+ },
+ "bracadeira_03": {
+  "item": "bracadeira"
+ },
+ "bracadeira_04": {
+  "item": "bracadeira"
+ },
+ "bracadeira_05": {
+  "item": "bracadeira"
+ },
+ "bracadeira_06": {
+  "item": "bracadeira"
+ },
+ "bracadeira_07": {
+  "item": "bracadeira"
+ },
+ "bracadeira_08": {
+  "item": "bracadeira"
+ },
+ "bracadeira_09": {
+  "item": "bracadeira"
+ },
+ "bracadeira_10": {
+  "item": "bracadeira"
+ },
+ "bracadeira_11": {
+  "item": "bracadeira"
+ },
+ "bracadeira_12": {
+  "item": "bracadeira"
+ },
+ "bracadeira_13": {
+  "item": "bracadeira"
+ },
+ "bracadeira_14": {
+  "item": "bracadeira"
+ },
+ "bracadeira_15": {
+  "item": "bracadeira"
+ },
+ "bracadeira_16": {
+  "item": "bracadeira"
+ },
+ "bracadeira_17": {
+  "item": "bracadeira"
+ },
+ "bracadeira_18": {
+  "item": "bracadeira"
+ },
+ "bracadeira_19": {
+  "item": "bracadeira"
+ },
+ "bracadeira_20": {
+  "item": "bracadeira"
+ },
+ "bracadeira_21": {
+  "item": "bracadeira"
+ },
+ "bracadeira_22": {
+  "item": "bracadeira"
+ },
+ "bracadeira_23": {
+  "item": "bracadeira"
+ },
+ "bracadeira_24": {
+  "item": "bracadeira"
+ },
+ "bracadeira_25": {
+  "item": "bracadeira"
+ },
+ "bracadeira_26": {
+  "item": "bracadeira"
+ },
+ "bracadeira_27": {
+  "item": "bracadeira"
+ },
+ "bracadeira_28": {
+  "item": "bracadeira"
+ },
+ "bracadeira_29": {
+  "item": "bracadeira"
+ },
+ "bracadeira_30": {
+  "item": "bracadeira"
+ },
+ "bracadeira_31": {
+  "item": "bracadeira"
+ },
+ "bracadeira_32": {
+  "item": "bracadeira"
+ },
+ "bracadeira_33": {
+  "item": "bracadeira"
+ },
+ "bracadeira_34": {
+  "item": "bracadeira"
+ },
+ "bracadeira_35": {
+  "item": "bracadeira"
+ },
+ "bracadeira_36": {
+  "item": "bracadeira"
+ },
+ "bracadeira_37": {
+  "item": "bracadeira"
+ },
+ "bracadeira_38": {
+  "item": "bracadeira"
+ },
+ "bracadeira_39": {
+  "item": "bracadeira"
+ },
+ "bracadeira_40": {
+  "item": "bracadeira"
+ },
+ "bracadeira_41": {
+  "item": "bracadeira"
+ },
+ "bracadeira_42": {
+  "item": "bracadeira"
+ },
+ "bracadeira_43": {
+  "item": "bracadeira"
+ },
+ "bracadeira_44": {
+  "item": "bracadeira"
+ },
+ "bracadeira_45": {
+  "item": "bracadeira"
+ },
+ "bracadeira_46": {
+  "item": "bracadeira"
+ },
+ "bracadeira_47": {
+  "item": "bracadeira"
+ },
+ "bracadeira_48": {
+  "item": "bracadeira"
+ },
+ "bracadeira_49": {
+  "item": "bracadeira"
+ },
+ "bracadeira_50": {
+  "item": "bracadeira"
+ },
+ "base_01": {
+  "item": "base",
+  "chave": "0_0"
+ },
+ "base_02": {
+  "item": "base",
+  "chave": "2500_0"
+ },
+ "base_03": {
+  "item": "base",
+  "chave": "2500_1500"
+ },
+ "base_04": {
+  "item": "base",
+  "chave": "0_1500"
+ },
+ "pranchao_01": {
+  "item": "pranchao"
+ },
+ "pranchao_02": {
+  "item": "pranchao"
+ },
+ "prancha_01": {
+  "item": "piso",
+  "nivel_m": 2.0
+ },
+ "prancha_02": {
+  "item": "piso",
+  "nivel_m": 2.0
+ },
+ "prancha_03": {
+  "item": "piso",
+  "nivel_m": 2.0
+ },
+ "prancha_04": {
+  "item": "piso",
+  "nivel_m": 2.0
+ },
+ "prancha_05": {
+  "item": "piso",
+  "nivel_m": 2.0
+ },
+ "prancha_06": {
+  "item": "piso",
+  "nivel_m": 2.0
+ },
+ "rodape_01": {
+  "item": "rodape",
+  "nivel_m": 2.0
+ },
+ "rodape_02": {
+  "item": "rodape",
+  "nivel_m": 2.0
+ },
+ "rodape_03": {
+  "item": "rodape",
+  "nivel_m": 2.0
+ },
+ "rodape_04": {
+  "item": "rodape",
+  "nivel_m": 2.0
+ },
+ "rodape_05": {
+  "item": "rodape",
+  "nivel_m": 2.0
+ },
+ "guardacorpo_09": {
+  "item": "tubo_950",
+  "comprimento_m": 0.95
+ },
+ "bracadeira_51": {
+  "item": "bracadeira"
+ },
+ "bracadeira_52": {
+  "item": "bracadeira"
+ },
+ "guardacorpo_10": {
+  "item": "tubo_950",
+  "comprimento_m": 0.95
+ },
+ "bracadeira_53": {
+  "item": "bracadeira"
+ },
+ "bracadeira_54": {
+  "item": "bracadeira"
+ },
+ "guardacorpo_11": {
+  "item": "tubo_1300",
+  "comprimento_m": 1.2
+ },
+ "portinhola_01": {
+  "item": "portinhola",
+  "nivel_m": 2.0
+ },
+ "escada_01": {
+  "item": "escada",
+  "lance": 1,
+  "y0": 150,
+  "y1": 2000
+ },
+ "suporte_01": {
+  "item": "suporte"
+ },
+ "suporte_02": {
+  "item": "suporte"
+ },
+ "suporte_03": {
+  "item": "suporte"
+ },
+ "suporte_04": {
+  "item": "suporte"
+ },
+ "_bom": [
+  {
+   "item": "tubo_3220",
+   "pt": "Tubo Ø48,25 × 3,05 mm — L = 3.220 mm",
+   "en": "Tube Ø48.25 × 3.05 mm — L = 3,220 mm",
+   "qtd": 2,
+   "kg_un": 11.75,
+   "aprox": false,
+   "kg_tot": 23.5
+  },
+  {
+   "item": "tubo_3120",
+   "pt": "Tubo Ø48,25 × 3,05 mm — L = 3.120 mm",
+   "en": "Tube Ø48.25 × 3.05 mm — L = 3,120 mm",
+   "qtd": 2,
+   "kg_un": 11.39,
+   "aprox": false,
+   "kg_tot": 22.78
+  },
+  {
+   "item": "tubo_3050",
+   "pt": "Tubo Ø48,25 × 3,05 mm — L = 3.050 mm",
+   "en": "Tube Ø48.25 × 3.05 mm — L = 3,050 mm",
+   "qtd": 4,
+   "kg_un": 11.13,
+   "aprox": false,
+   "kg_tot": 44.52
+  },
+  {
+   "item": "tubo_2700",
+   "pt": "Tubo Ø48,25 × 3,05 mm — L = 2.700 mm",
+   "en": "Tube Ø48.25 × 3.05 mm — L = 2,700 mm",
+   "qtd": 8,
+   "kg_un": 9.86,
+   "aprox": false,
+   "kg_tot": 78.88
+  },
+  {
+   "item": "tubo_2470",
+   "pt": "Tubo Ø48,25 × 3,05 mm — L = 2.470 mm",
+   "en": "Tube Ø48.25 × 3.05 mm — L = 2,470 mm",
+   "qtd": 2,
+   "kg_un": 9.02,
+   "aprox": false,
+   "kg_tot": 18.04
+  },
+  {
+   "item": "tubo_1700",
+   "pt": "Tubo Ø48,25 × 3,05 mm — L = 1.700 mm",
+   "en": "Tube Ø48.25 × 3.05 mm — L = 1,700 mm",
+   "qtd": 10,
+   "kg_un": 6.21,
+   "aprox": false,
+   "kg_tot": 62.1
+  },
+  {
+   "item": "tubo_1300",
+   "pt": "Tubo Ø48,25 × 3,05 mm — L = 1.300 mm",
+   "en": "Tube Ø48.25 × 3.05 mm — L = 1,300 mm",
+   "qtd": 1,
+   "kg_un": 4.75,
+   "aprox": false,
+   "kg_tot": 4.75
+  },
+  {
+   "item": "tubo_1030",
+   "pt": "Tubo Ø48,25 × 3,05 mm — L = 1.030 mm",
+   "en": "Tube Ø48.25 × 3.05 mm — L = 1,030 mm",
+   "qtd": 1,
+   "kg_un": 3.76,
+   "aprox": false,
+   "kg_tot": 3.76
+  },
+  {
+   "item": "tubo_950",
+   "pt": "Tubo Ø48,25 × 3,05 mm — L = 950 mm",
+   "en": "Tube Ø48.25 × 3.05 mm — L = 950 mm",
+   "qtd": 2,
+   "kg_un": 3.47,
+   "aprox": false,
+   "kg_tot": 6.94
+  },
+  {
+   "item": "bracadeira",
+   "pt": "Braçadeira forjada SAE 5160 (fixa / giratória)",
+   "en": "Forged SAE 5160 coupler (right-angle / swivel)",
+   "qtd": 54,
+   "kg_un": 1.15,
+   "aprox": false,
+   "kg_tot": 62.1
+  },
+  {
+   "item": "base",
+   "pt": "Base regulável com placa 150 × 150 mm",
+   "en": "Adjustable base jack, 150 × 150 mm plate",
+   "qtd": 4,
+   "kg_un": 3.4,
+   "aprox": false,
+   "kg_tot": 13.6
+  },
+  {
+   "item": "pranchao",
+   "pt": "Pranchão de apoio 0,30 × 0,05 m (sob as bases)",
+   "en": "Sole board 0.30 × 0.05 m (under base jacks)",
+   "qtd": 2,
+   "kg_un": 22.5,
+   "aprox": true,
+   "kg_tot": 45.0
+  },
+  {
+   "item": "piso",
+   "pt": "Piso: pranchas de madeira 38 mm — 10,20 kg/m²",
+   "en": "Deck: 38 mm timber boards — 10.20 kg/m²",
+   "qtd": 6,
+   "kg_un": 5.54,
+   "aprox": true,
+   "kg_tot": 33.24
+  },
+  {
+   "item": "rodape",
+   "pt": "Rodapé de madeira h = 20 cm",
+   "en": "Timber toe board h = 200 mm",
+   "qtd": 5,
+   "kg_un": 8.05,
+   "aprox": true,
+   "kg_tot": 40.25
+  },
+  {
+   "item": "portinhola",
+   "pt": "Portinhola do alçapão, fechamento automático (mola)",
+   "en": "Self-closing hatch gate (spring)",
+   "qtd": 1,
+   "kg_un": 12.0,
+   "aprox": true,
+   "kg_tot": 12.0
+  },
+  {
+   "item": "escada",
+   "pt": "Escada marinheiro aço 1020 — lance de ≈ 3,0 m (trilhos 1,20 m acima do piso)",
+   "en": "Fixed steel ladder, 1020 — ≈ 3.0 m flight (stiles 1.20 m above deck)",
+   "qtd": 1,
+   "kg_un": 24.6,
+   "aprox": true,
+   "kg_tot": 24.6
+  },
+  {
+   "item": "suporte",
+   "pt": "Suporte da escada na travessa (braçadeira fixa)",
+   "en": "Ladder bracket on transom (right-angle coupler)",
+   "qtd": 4,
+   "kg_un": 1.6,
+   "aprox": true,
+   "kg_tot": 6.4
+  }
+ ],
+ "_ancoragens": [
+  {
+   "p": [
+    -1.25,
+    2.0,
+    -0.75
+   ],
+   "kgf": 192.7,
+   "uso": 0.241
+  },
+  {
+   "p": [
+    1.25,
+    2.0,
+    -0.75
+   ],
+   "kgf": 175.7,
+   "uso": 0.22
+  }
+ ],
+ "_bases": {
+  "0_0": 302.4,
+  "2500_0": 323.4,
+  "2500_1500": 309.7,
+  "0_1500": 404.0
+ },
+ "_bases_ordem": [
+  "0_0",
+  "2500_0",
+  "2500_1500",
+  "0_1500"
+ ]
+}
