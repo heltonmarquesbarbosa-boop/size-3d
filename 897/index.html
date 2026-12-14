@@ -123,7 +123,7 @@ import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 
-let L = "pt";
+let L = /[?&]lang=en/.test(location.search) ? "en" : "pt";   // 14/12: site em inglês abre em EN
 const T = (pt, en) => L === "pt" ? pt : en;
 function traduzir(){ document.querySelectorAll("[data-pt]").forEach(e => { if(e.id !== "peca" || !e.dataset.sel) e.textContent = e.dataset[L]; });
   document.documentElement.lang = L === "pt" ? "pt-BR" : "en"; bPT.classList.toggle("on", L==="pt"); bEN.classList.toggle("on", L==="en"); if(selNome) mostrar(selNome); }
