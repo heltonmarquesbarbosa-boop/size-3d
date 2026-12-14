@@ -16,6 +16,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:calc(100% - 5
 .bt:hover{background:var(--cafe3)}.bt.on{background:var(--ouro);color:var(--cafe);font-weight:700}
 .fase{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:rgba(43,29,20,.9);color:var(--creme);border:1px solid var(--ouro);border-radius:20px;padding:6px 16px;font-size:13.5px;font-weight:600;white-space:nowrap}
 .fase b{color:var(--ouro)}
+.gauge{position:absolute;right:12px;top:52px;width:168px;background:rgba(43,29,20,.9);border:1px solid var(--ouro);border-radius:12px;padding:8px 10px 10px;text-align:center;color:var(--creme);transition:opacity .5s;pointer-events:none}
+.gauge small{display:block;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--ouro)}.gauge .gt{font-size:12px;margin-top:2px}.gauge .gn{font-size:10px;color:#c9b79f;margin-top:3px}
+.gauge .gb{height:8px;border-radius:4px;background:#4a3426;margin-top:6px;overflow:hidden;position:relative}.gauge .gb i{display:block;height:100%;transition:background .3s}
+.gauge .gb s{position:absolute;top:0;bottom:0;width:1px;background:rgba(246,241,231,.55)}
 .linha_t{position:absolute;left:12px;right:12px;bottom:58px;height:5px;background:rgba(43,29,20,.35);border-radius:3px;overflow:hidden}.linha_t i{display:block;height:100%;background:var(--ouro)}
 .dica{position:absolute;left:12px;top:52px;color:#4a5358;font-size:12px}
 .rot{font:600 11.5px "Segoe UI",Arial;color:#2b1d14;background:rgba(246,241,231,.93);border:1px solid #c9a84c;border-radius:5px;padding:2px 6px;white-space:nowrap;pointer-events:none}
@@ -42,13 +46,13 @@ ul{margin:0;padding-left:18px;font-size:12px;line-height:1.55}
 @media(max-width:860px){html,body{height:auto;overflow-x:hidden}main{grid-template-columns:minmax(0,1fr);grid-template-rows:60vh auto;height:auto}
 aside{border-left:0;border-top:1px solid #6b4e35;min-width:0;padding:12px}#cena{height:60vh}header{padding:8px 10px;gap:8px}header h1{font-size:12.5px;line-height:1.25}
 .lang{flex:none;white-space:nowrap}.dica{display:none}.ferr{left:8px;right:8px;bottom:8px;gap:5px}.bt{padding:6px 8px;font-size:11.5px}
-.fase{font-size:11.5px;padding:4px 10px;top:8px}.linha_t{bottom:46px;left:8px;right:8px}
+.fase{font-size:11.5px;padding:4px 10px;top:8px}.gauge{width:122px;top:40px;right:6px;padding:5px 6px 7px}.gauge .gn{display:none}.linha_t{bottom:46px;left:8px;right:8px}
 .num{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.num div{min-width:0;overflow-wrap:anywhere}.num b{font-size:15px}td{overflow-wrap:anywhere}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
 <header><span class="marca">SIZE</span><h1 id="tit">…</h1><div class="lang"><button id="lpt">PT</button> <button id="len">EN</button></div></header>
-<main><div id="cena"><div class="fase" id="fase"></div><div class="dica" id="dica"></div>
+<main><div id="cena"><div class="fase" id="fase"></div><div class="gauge" id="gauge" style="opacity:0"></div><div class="dica" id="dica"></div>
 <div class="linha_t"><i id="prog"></i></div><div class="ferr" id="ferr"></div></div>
 <aside id="lado"></aside></main>
 <script type="module">
@@ -60,7 +64,7 @@ import {CSS2DRenderer,CSS2DObject} from "three/addons/renderers/CSS2DRenderer.js
 const Q=new URLSearchParams(location.search),V=Q.get("v")||"1";let LANG=Q.get("lang")==="en"?"en":"pt";
 const D=await (await fetch("dados.json?v="+V)).json();
 const T_={pt:{dica:"Arraste para girar · role para aproximar",play:"▶ Operação",pause:"❚❚ Pausar",rep:"↺ Recomeçar",alav:"Raio / alavanca",pat:"Patolas",exc:"Isolamento",
- fases:["Chegada e posicionamento na rua","Patolamento — vigas abrem sobre as placas","Macacos descem — pneus saem do chão","Lança sobe e telescopa","Giro até a carga","Gancho desce — amarração","Içamento — passa acima do obstáculo","Giro com carga até o destino","Assentamento da carga","Operação concluída"],
+ fases:["Chegada e posicionamento na rua","Patolamento — vigas abrem sobre as placas","Macacos descem — pneus saem do chão","Lança sobe e telescopa","Giro até a carga","Gancho desce — amarração","Tensionamento e içamento — passa acima do obstáculo","Giro com carga até o destino","Assentamento da carga","Carga apoiada — alívio das lingas"],
  prob:"O problema",num:"Números do plano",curva:"Estudo da alavanca — tabela de carga",ver:"Verificações (só resultados)",comp:"Qual guindaste? (mesmo içamento)",pec:"Acessórios e apoio",prem:"Premissas declaradas",nor:"Normas e referências",
  gu:"Guindaste",la:"Lança",ang:"ângulo",cp:"contrapeso",gb:"Carga bruta no gancho",gbI:"carga + acessórios + moitão",ra:"Raio governante",cap:"capacidade",ut:"utilização",
  pa:"Patola mais carregada",placa:"placa",al:"Altura do gancho",nec:"necessária",max:"máxima",item:"Verificação",uso:"Uso",ref:"Referência",
@@ -70,7 +74,7 @@ const T_={pt:{dica:"Arraste para girar · role para aproximar",play:"▶ Operaç
  rod:"Valores do motor de cálculo Size Engenharia. Tabelas de carga: folhetos públicos dos fabricantes, usados como referência de estudo — o plano executivo usa a tabela, o manual e o software do guindaste efetivamente contratado, conferidos pelo operador e pelo rigger. Memorial completo sob solicitação.",
  ex:"Área isolada"},
  en:{dica:"Drag to orbit · scroll to zoom",play:"▶ Operation",pause:"❚❚ Pause",rep:"↺ Restart",alav:"Radius / leverage",pat:"Outriggers",exc:"Exclusion zone",
- fases:["Arrival and positioning on the street","Outriggers — beams extend over the mats","Jacks down — tyres off the ground","Boom up and telescoping","Slew to the load","Hook down — rigging","Hoisting — clearing the obstacle","Slewing with the load","Setting down the load","Operation complete"],
+ fases:["Arrival and positioning on the street","Outriggers — beams extend over the mats","Jacks down — tyres off the ground","Boom up and telescoping","Slew to the load","Hook down — rigging","Load take-up and hoisting — clearing the obstacle","Slewing with the load","Setting down the load","Load landed — slings slacken"],
  prob:"The problem",num:"Lift plan figures",curva:"Leverage study — load chart",ver:"Checks (results only)",comp:"Which crane? (same lift)",pec:"Rigging and support",prem:"Declared assumptions",nor:"Codes and references",
  gu:"Crane",la:"Boom",ang:"angle",cp:"counterweight",gb:"Gross hook load",gbI:"load + rigging + hook block",ra:"Governing radius",cap:"capacity",ut:"utilization",
  pa:"Most loaded outrigger",placa:"mat",al:"Hook height",nec:"required",max:"maximum",item:"Check",uso:"Use",ref:"Reference",
@@ -183,7 +187,7 @@ const lP=pat.map(()=>rot("","z",0,0,0,gP));
 let cA=false,cP=true,cX=false;vis(gA,cA);vis(gP,cP);vis(gX,cX);
 
 /* ---------- linha do tempo ---------- */
-const DUR=[3,2.2,1.5,3.5,2.5,2.5,2.5,3.8,2.6,1.5],T0=[0];for(const d of DUR)T0.push(T0[T0.length-1]+d);const TT=T0[T0.length-1];
+const DUR=[3,2.2,1.5,3.5,2.5,2.5,3.8,3.8,2.6,2.5],T0=[0];for(const d of DUR)T0.push(T0[T0.length-1]+d);const TT=T0[T0.length-1];
 const ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
 const az=(x,z)=>Math.atan2(-z,x),angR=R=>Math.acos(Math.min(1,(R+e)/L));
 const psiP=az(...D.pega),psiD=az(...D.destino);let dPsi=psiD-psiP;while(dPsi>Math.PI)dPsi-=2*Math.PI;while(dPsi<-Math.PI)dPsi+=2*Math.PI;
@@ -195,10 +199,11 @@ function estado(t){const f=i=>ease((t-T0[i])/DUR[i]);const s={};
  const tipY=hp+.15*s.lev+s.Lc*Math.sin(s.a);s.tipY=tipY;
  let hk=tipY-D.folga_gancho;
  if(t>=T0[5])hk=hk+(hHookPega-hk)*f(5);
- if(t>=T0[6])hk=hHookPega+(hTrans-hHookPega)*f(6);
+ const u6=(t-T0[6])/DUR[6];if(t>=T0[6])hk=hHookPega+(hTrans-hHookPega)*ease((u6-.35)/.65);
  if(t>=T0[7])hk=hTrans;
  if(t>=T0[8])hk=hTrans+(hHookDest-hTrans)*f(8);
- s.hk=hk;s.leva=t>=T0[6];s.solta=t>=T0[9]-.3;s.fase=Math.min(9,T0.findIndex((v,i)=>t<T0[i+1]));if(s.fase<0)s.fase=9;return s;}
+ s.tens=t<T0[6]?0:t<T0[9]?ease(u6/.33):1-ease((t-T0[9])/(DUR[9]*.6));
+ s.hk=hk;s.leva=t>=T0[6];s.solta=t>=T0[9];s.fase=Math.min(9,T0.findIndex((v,i)=>t<T0[i+1]));if(s.fase<0)s.fase=9;return s;}
 function aplica(t){const s=estado(t);car.position.x=s.x;car.position.y=.15*s.lev;
  for(const g of pat){const zb=g.s*(Wc/2+(a_/2-Wc/2)*s.ext),zc=g.s*Wc*.25;g.viga.scale.z=Math.max(.05,Math.abs(zb-zc)+.4);g.viga.position.set(g.x,yCh,(zb+zc)/2+g.s*.2);
   const yb=yCh+car.position.y,yPad=.15+.08,ym=yPad+(yb-.2-yPad)*(1-s.lev);
@@ -215,14 +220,14 @@ function aplica(t){const s=estado(t);car.position.x=s.x;car.position.y=.15*s.lev
  else if(s.solta){cP_=new THREE.Vector3(D.destino[0],D.h_destino,D.destino[1]);carga.rotation.y=dPsi;}
  else{cP_=new THREE.Vector3(D.pega[0],yCarreta,D.pega[1]);carga.rotation.y=0;}
  carga.position.copy(cP_);carga.updateMatrixWorld(true);
- const lig=t>=T0[5]+DUR[5]*.85&&!s.solta;
+ const lig=t>=T0[5]+DUR[5]*.85&&t<T0[9]+DUR[9]*.7;
  ancC.forEach((c,i)=>{const p=new THREE.Vector3(c[0],dim[1],c[1]).applyMatrix4(carga.matrixWorld);pernas[i].visible=lig;if(lig)cilSet(pernas[i],[hook.x,hook.y-.3,hook.z],[p.x,p.y,p.z]);});
  /* camada alavanca */
  const Rr=Math.hypot(hook.x,hook.z);cilSet(rA,[0,.3,0],[hook.x,.3,hook.z]);
- const Gv=s.leva&&!s.solta?G:VG.moitao_peso_t;lA.position.set(hook.x/2,1.2,hook.z/2);
+ const Gv=VG.moitao_peso_t+(G-VG.moitao_peso_t)*s.tens;s.Gv=Gv;s.Rr=Rr;lA.position.set(hook.x/2,1.2,hook.z/2);
  lA.element.innerHTML=`R ${fm(Rr,1)} m · G ${fm(Gv,1)} t · M = G·R ${fm(Gv*Rr,0)} t·m`;
  /* reações nas patolas (corpo rígido) */
- const ang=s.a,xl=s.Lc*Math.cos(ang)/2-e,Mn=Gv*Rr+GD.prem_lanca_t*xl-GD.contrapeso_t*rc,Vt=GD.peso_total_t+(s.leva&&!s.solta?G:0);
+ const ang=s.a,xl=s.Lc*Math.cos(ang)/2-e,Mn=Gv*Rr+GD.prem_lanca_t*xl-GD.contrapeso_t*rc,Vt=GD.peso_total_t+Gv;
  const Rs=pat.map(g=>{const xi=g.x,zi=g.s*a_/2;return Vt/4+Mn*(dir.x*xi/(b_*b_)+dir.z*zi/(a_*a_));});const mx=Math.max(...Rs);
  pat.forEach((g,i)=>{const zb=g.s*a_/2;lP[i].position.set(g.x+s.x,.9,zb+g.s*.9);lP[i].element.className="rot "+(Rs[i]===mx&&s.lev>.99?"f":"z");
   lP[i].element.textContent=s.lev>.99?`${fm(Math.max(Rs[i],0),1)} t`:(s.ext>.99?(LANG==="pt"?"apoiando":"setting"):"");});
@@ -235,11 +240,27 @@ function enquadra(){const pts=[new THREE.Vector3(-Lc/2-2,-3,8),new THREE.Vector3
  ctl.target.copy(sp.center);cam.position.copy(sp.center).addScaledVector(dir,dist);cam.near=dist/60;cam.far=dist*8;cam.updateProjectionMatrix();ctl.update();}
 function tam(){const w=box.clientWidth,hh=box.clientHeight;ren.setSize(w,hh);lab.setSize(w,hh);cam.aspect=w/hh;cam.updateProjectionMatrix();}
 addEventListener("resize",()=>{tam();enquadra();});tam();enquadra();
+/* ---------- mostrador de carga (uso da tabela no raio atual) ---------- */
+const CV=D.curva;function capR(R){if(R<=CV[0][0])return CV[0][1];for(let i=1;i<CV.length;i++)if(CV[i][0]>=R-1e-9)return Math.min(CV[i][1],CV[i-1][1]);return CV[CV.length-1][1];}
+const elG=document.getElementById("gauge"),corU=u=>u<=.75?"#3f9b5a":u<=.85?"#e0bf1f":u<=1?"#e08a1f":"#c0392b";
+const arco=(r,a0,a1)=>{const p=a=>[60+r*Math.cos(a),60+r*Math.sin(a)];const [x0,y0]=p(a0),[x1,y1]=p(a1);return `M${x0.toFixed(2)},${y0.toFixed(2)}A${r},${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1.toFixed(2)},${y1.toFixed(2)}`;};
+const A0=Math.PI*.75,AV=Math.PI*1.5,ang_=u=>A0+AV*Math.min(1,Math.max(0,u));
+const trilha=[[0,.75,"#3f9b5a"],[.75,.85,"#e0bf1f"],[.85,1,"#c0392b"]].map(([a,b,c])=>`<path d="${arco(48,ang_(a),ang_(b))}" stroke="${c}" stroke-opacity=".28" stroke-width="11" fill="none"/>`).join("");
+const GT=LANG==="pt"?["Carga no gancho","da tabela no raio","nominal"]:["Hook load","of chart at radius","rated"];
+function gauge(s){const vis_=s.tens>.004;elG.style.opacity=vis_?1:0;if(!vis_)return;
+ const C=capR(s.Rr),u=s.Gv/C,cor=corU(u),a1=ang_(u);
+ const pt=[60+48*Math.cos(a1),60+48*Math.sin(a1)];
+ elG.innerHTML=`<small>${GT[0]}</small><svg viewBox="0 0 120 104" width="100%">${trilha}<path d="${arco(48,A0,Math.max(A0+.001,a1))}" stroke="${cor}" stroke-width="11" stroke-linecap="round" fill="none"/>
+ <circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="4" fill="#f6f1e7"/><text x="60" y="62" fill="${cor}" font-size="25" font-weight="800" text-anchor="middle">${fm(u*100)}%</text>
+ <text x="60" y="80" fill="#c9b79f" font-size="9" text-anchor="middle">${GT[1]}</text><text x="18" y="102" fill="#c9b79f" font-size="8.5" text-anchor="middle">0</text><text x="102" y="102" fill="#c9b79f" font-size="8.5" text-anchor="middle">${fm(C,1)} t</text></svg>
+ <div class="gt"><b style="color:${cor}">${fm(s.Gv,2)} t</b> / ${fm(C,1)} t · R ${fm(s.Rr,1)} m</div>
+ <div class="gb"><i style="width:${Math.min(100,u*100)}%;background:${cor}"></i><s style="left:75%"></s><s style="left:85%"></s></div>
+ <div class="gn">${GT[2]} ${fm(GD.cap_max_t)} t · ${t_.la.toLowerCase()} ${fm(L,1)} m</div>`;}
 /* ---------- laço ---------- */
 let tempo=Q.has("t")?Math.min(TT,parseFloat(Q.get("t"))):0,tocando=!Q.has("t"),ult=performance.now();
 const elF=document.getElementById("fase"),elP=document.getElementById("prog");
 (function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-ult)/1000);ult=now;if(tocando){tempo+=dt;if(tempo>=TT){tempo=TT;tocando=false;ferr();}}
- const s=aplica(tempo);elF.innerHTML=`<b>${s.fase+1}/10</b> · ${t_.fases[s.fase]}`;elP.style.width=(tempo/TT*100)+"%";
+ const s=aplica(tempo);gauge(s);elF.innerHTML=`<b>${s.fase+1}/10</b> · ${t_.fases[s.fase]}`;elP.style.width=(tempo/TT*100)+"%";
  ctl.update();ren.render(sc,cam);lab.render(sc,cam);})(performance.now());
 /* ---------- interface ---------- */
 function ferr(){document.getElementById("ferr").innerHTML=
