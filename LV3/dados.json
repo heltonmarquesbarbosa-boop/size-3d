@@ -1,0 +1,204 @@
+{
+ "id": "LV3",
+ "cena": "pi",
+ "pt": [
+  "Pipe rack — pórticos Π",
+  "Linha de 15 m sobre a passarela do pipe rack, entre dois pórticos Π de 8 m de altura e 6 m de largura, para 2 trabalhadores."
+ ],
+ "en": [
+  "Pipe rack — portal frames",
+  "15 m line over the pipe-rack walkway, between two 8 m high, 6 m wide portal frames, for 2 workers."
+ ],
+ "vao": 15.0,
+ "nv": 1,
+ "n": 2,
+ "h": 8.0,
+ "linha": {
+  "desc": "Cabo de aço 6x19 AF EIPS 3/8\"",
+  "id": "CA-3/8",
+  "d_mm": 9.5,
+  "fu": 6100,
+  "tipo": "cabo",
+  "flecha": 6.0,
+  "T": 2188.7901450212676,
+  "Fadm": 2440.0,
+  "uso": 0.8970451414021589,
+  "H": 2156.9469841482414,
+  "V": 371.99732057640796,
+  "theta": 9.785242291584044,
+  "P": 744.0,
+  "f1": 0.9,
+  "f3": 1.3560639102124383,
+  "zlq": 7.906063910212438,
+  "parcelas": [
+   [
+    "f3 — flecha dinâmica do cabo",
+    1.3560639102124383
+   ],
+   [
+    "a — talabarte",
+    2.0
+   ],
+   [
+    "b — absorvedor aberto",
+    1.75
+   ],
+   [
+    "c — engate → pés",
+    1.8
+   ],
+   [
+    "d — distância de segurança",
+    1.0
+   ]
+  ]
+ },
+ "anc": {
+  "tipo": "pi",
+  "nome": "Pórtico Π (2 colunas + viga)",
+  "ok": true,
+  "uso": 0.9226869885044842,
+  "linhas": [
+   [
+    "Viga (meio do vão) — Tubo 250×250×10",
+    "ELU NBR 8800 (1,5 × carga; fy/1,10)",
+    0.30939714872121116,
+    "NBR 8800 / AISC H3"
+   ],
+   [
+    "Coluna (base) — Tubo 250×250×10",
+    "ELU NBR 8800 (1,5 × carga; fy/1,10)",
+    0.6982663469837783,
+    "NBR 8800 / AISC H3"
+   ],
+   [
+    "Viga (meio do vão) — Tubo 250×250×10",
+    "Guia CBIC: resistência ≥ 2 × carga (fy, sem γ)",
+    0.37502684693480137,
+    "NBR 8800 / AISC H3"
+   ],
+   [
+    "Coluna (base) — Tubo 250×250×10",
+    "Guia CBIC: resistência ≥ 2 × carga (fy, sem γ)",
+    0.8463834508894282,
+    "NBR 8800 / AISC H3"
+   ],
+   [
+    "Solda coluna × placa (contorno) — penetração total (CJP)",
+    "ELU NBR 8800 (1,5 × carga; fy/1,10)",
+    null,
+    "NBR 8800 6.2.5"
+   ],
+   [
+    "Solda viga × coluna — filete 10 mm",
+    "ELU NBR 8800 (1,5 × carga; fy/1,10)",
+    0.24610568544963532,
+    "NBR 8800 6.2.5"
+   ],
+   [
+    "Placa de base + 4 chumbadores (Ø38, placa 44.5 mm)",
+    "ELU NBR 8800 (1,5 × carga; fy/1,10)",
+    0.8380720762400249,
+    "NBR 8800 6.3.3"
+   ],
+   [
+    "Solda coluna × placa (contorno) — penetração total (CJP)",
+    "Guia CBIC: resistência ≥ 2 × carga (fy, sem γ)",
+    null,
+    "NBR 8800 6.2.5"
+   ],
+   [
+    "Solda viga × coluna — filete 10 mm",
+    "Guia CBIC: resistência ≥ 2 × carga (fy, sem γ)",
+    0.2430673436539608,
+    "NBR 8800 6.2.5"
+   ],
+   [
+    "Placa de base + 4 chumbadores (Ø38, placa 44.5 mm)",
+    "Guia CBIC: resistência ≥ 2 × carga (fy, sem γ)",
+    0.9226869885044842,
+    "NBR 8800 6.3.3"
+   ]
+  ],
+  "notas": [
+   "Massa de aço da estrutura: 1.658 kg",
+   "Deslocamento do ponto de ancoragem: 103 mm",
+   "Cada chumbador precisa resistir (característico): tração 210.7 kN · corte 24.5 kN — escolher no catálogo e ensaiar."
+  ],
+  "refs": [
+   "ABNT NBR 8800:2008 — barras, flexo-compressão, soldas, placa de base",
+   "AISC 360-16 H3-6 — torção de perfis tubulares",
+   "ACI 318-19 cap. 17 — chumbadores (forças por chumbador)",
+   "Guia CBIC/SESI 2017 — ELU com 1,5 × carga e resistência característica ≥ 2 × carga"
+  ],
+  "entrada": {
+   "tipo": "pi",
+   "estrutura": "bandeira",
+   "aco": "ASTM A36",
+   "modo": "linha",
+   "H_kgf": 2156.9469841482414,
+   "V_kgf": 371.99732057640796,
+   "H_m": 8.0,
+   "L_m": 0,
+   "B_m": 6.0,
+   "col": {
+    "tipo": "ret",
+    "h": 250,
+    "b": 250,
+    "t": 10.0
+   },
+   "braco": {
+    "tipo": "ret",
+    "h": 250,
+    "b": 250,
+    "t": 10.0
+   },
+   "viga": {
+    "tipo": "ret",
+    "h": 250,
+    "b": 250,
+    "t": 10.0
+   },
+   "placa": {
+    "B": 802,
+    "tp": 44.5,
+    "z": 650,
+    "d": 38,
+    "n_lado": 2,
+    "fub": 415
+   }
+  },
+  "F2T": 4377.580290042535
+ },
+ "pecas": [
+  {
+   "nome": "Manilha 3/4\" tipo âncora, pino roscado",
+   "cap": 4750,
+   "dem": 4377.580290042535,
+   "fonte": "Crosby G-209 (tipo âncora, pino roscado): CMT de catálogo; ruptura mín. 6 × CMT — NBR 13545"
+  },
+  {
+   "nome": "Esticador olho-olho forjado 3/4\"",
+   "cap": 2359,
+   "dem": 2188.7901450212676,
+   "fonte": "Crosby HG-228 (olho-olho, forjado): CMT de catálogo; ruptura 5 × CMT"
+  },
+  {
+   "nome": "Sapatilha 3/8\" (olhal do cabo)",
+   "cap": 6100,
+   "dem": 4377.580290042535,
+   "fonte": "NBR 11900-1 — acompanha a ruptura do cabo"
+  }
+ ],
+ "grampos": {
+  "qtd": 3,
+  "min": 2,
+  "espac_mm": 57,
+  "torque_Nm": 61,
+  "retorno_mm": 165,
+  "fonte": "Crosby G-450 (grampo pesado forjado): nº mínimo, retorno e torque por bitola; espaçamento 6 × Ø / NBR 11099; Size adota mínimo + 1"
+ },
+ "notas_pecas": [],
+ "canto": null,
+ "intermediario": null
+}
