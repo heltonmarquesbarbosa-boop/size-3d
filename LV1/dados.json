@@ -1,0 +1,189 @@
+{
+ "id": "LV1",
+ "cena": "galpao",
+ "pt": [
+  "Cobertura de galpão — linha corrida",
+  "Linha de vida em cabo de aço sobre a cobertura: 4 vãos de 10 m, 2 trabalhadores, olhal soldado na viga da estrutura existente."
+ ],
+ "en": [
+  "Warehouse roof — continuous line",
+  "Steel-wire lifeline over the roof: 4 spans of 10 m, 2 workers, eye plate welded to the existing beam."
+ ],
+ "vao": 10.0,
+ "nv": 4,
+ "n": 2,
+ "h": 9.0,
+ "linha": {
+  "desc": "Cabo de aço 6x19 AF EIPS 3/8\"",
+  "id": "CA-3/8",
+  "d_mm": 9.5,
+  "fu": 6100,
+  "tipo": "cabo",
+  "flecha": 8.0,
+  "T": 1826.5499006783286,
+  "Fadm": 2440.0,
+  "uso": 0.7485860248681675,
+  "H": 1788.2682197507315,
+  "V": 371.996389629741,
+  "theta": 11.751107592026178,
+  "P": 744.0,
+  "f1": 0.8,
+  "f3": 1.3414983430716696,
+  "zlq": 7.891498343071669,
+  "parcelas": [
+   [
+    "f3 — flecha dinâmica do cabo",
+    1.3414983430716696
+   ],
+   [
+    "a — talabarte",
+    2.0
+   ],
+   [
+    "b — absorvedor aberto",
+    1.75
+   ],
+   [
+    "c — engate → pés",
+    1.8
+   ],
+   [
+    "d — distância de segurança",
+    1.0
+   ]
+  ]
+ },
+ "anc": {
+  "tipo": "olhal",
+  "nome": "Olhal de chapa soldado",
+  "ok": true,
+  "uso": 0.22741344814339157,
+  "linhas": [
+   [
+    "Olhal — tração na seção líquida",
+    "ELU (1,5 × carga; resistência de cálculo)",
+    0.04352024742723991,
+    "AISC 360 D5.1a"
+   ],
+   [
+    "Olhal — cisalhamento à frente do furo",
+    "ELU (1,5 × carga; resistência de cálculo)",
+    0.04608026198178344,
+    "AISC 360 D5.1b"
+   ],
+   [
+    "Olhal — pressão de contato do pino/manilha",
+    "ELU (1,5 × carga; resistência de cálculo)",
+    0.189906534227956,
+    "AISC 360 J7"
+   ],
+   [
+    "Olhal — base: cortante",
+    "ELU (1,5 × carga; resistência de cálculo)",
+    0.05375132313820508,
+    "NBR 8800 5.4.3"
+   ],
+   [
+    "Olhal — base: flexão + força (no plano e fora do plano β)",
+    "ELU (1,5 × carga; resistência de cálculo)",
+    0.18761609471829804,
+    "NBR 8800 5.5.1.2 (interação)"
+   ],
+   [
+    "Olhal — solda de filete (2 faces)",
+    "ELU (1,5 × carga; resistência de cálculo)",
+    0.17333015751334768,
+    "NBR 8800 6.2.5.1 / AISC J2"
+   ],
+   [
+    "Olhal — tração na seção líquida",
+    "Guia CBIC (2 × carga; resistência característica)",
+    0.042982960421965345,
+    "AISC 360 D5.1a"
+   ],
+   [
+    "Olhal — cisalhamento à frente do furo",
+    "Guia CBIC (2 × carga; resistência característica)",
+    0.04551136985855154,
+    "AISC 360 D5.1b"
+   ],
+   [
+    "Olhal — pressão de contato do pino/manilha",
+    "Guia CBIC (2 × carga; resistência característica)",
+    0.1875620091140306,
+    "AISC 360 J7"
+   ],
+   [
+    "Olhal — base: cortante",
+    "Guia CBIC (2 × carga; resistência característica)",
+    0.0651531189554001,
+    "NBR 8800 5.4.3"
+   ],
+   [
+    "Olhal — base: flexão + força (no plano e fora do plano β)",
+    "Guia CBIC (2 × carga; resistência característica)",
+    0.22741344814339157,
+    "NBR 8800 5.5.1.2 (interação)"
+   ],
+   [
+    "Olhal — solda de filete (2 faces)",
+    "Guia CBIC (2 × carga; resistência característica)",
+    0.17119027902552858,
+    "NBR 8800 6.2.5.1 / AISC J2"
+   ]
+  ],
+  "notas": [],
+  "refs": [
+   "ABNT NBR 8800:2008 6.5 / AISC 360-16 D5 — barra com furo (rasgamento e seção líquida)",
+   "ABNT NBR 8800 6.2.5 — solda"
+  ],
+  "entrada": {
+   "t": 19,
+   "furo": 24,
+   "R": 85,
+   "h_furo": 100,
+   "L_base": 190,
+   "perna": 12,
+   "d_pino": 22,
+   "beta": 10,
+   "aco": "ASTM A36",
+   "sentido": "paralela",
+   "F_kgf": 1826.5499006783286
+  },
+  "F2T": 3653.0998013566573
+ },
+ "pecas": [
+  {
+   "nome": "Manilha 3/4\" tipo âncora, pino roscado",
+   "cap": 4750,
+   "dem": 3653.0998013566573,
+   "fonte": "Crosby G-209 (tipo âncora, pino roscado): CMT de catálogo; ruptura mín. 6 × CMT — NBR 13545"
+  },
+  {
+   "nome": "Esticador olho-olho forjado 3/4\"",
+   "cap": 2359,
+   "dem": 1826.5499006783286,
+   "fonte": "Crosby HG-228 (olho-olho, forjado): CMT de catálogo; ruptura 5 × CMT"
+  },
+  {
+   "nome": "Sapatilha 3/8\" (olhal do cabo)",
+   "cap": 6100,
+   "dem": 3653.0998013566573,
+   "fonte": "NBR 11900-1 — acompanha a ruptura do cabo"
+  }
+ ],
+ "grampos": {
+  "qtd": 3,
+  "min": 2,
+  "espac_mm": 57,
+  "torque_Nm": 61,
+  "retorno_mm": 165,
+  "fonte": "Crosby G-450 (grampo pesado forjado): nº mínimo, retorno e torque por bitola; espaçamento 6 × Ø / NBR 11099; Size adota mínimo + 1"
+ },
+ "notas_pecas": [],
+ "canto": null,
+ "intermediario": {
+  "n": 3,
+  "V": 744.0
+ }
+}
