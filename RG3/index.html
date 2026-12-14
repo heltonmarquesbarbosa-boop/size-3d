@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Size Engenharia — Plano de rigging 3D</title>
+<style>
+:root{--cafe:#2b1d14;--cafe2:#3e2a1f;--cafe3:#5a3f2e;--ouro:#C9A84C;--creme:#f6f1e7;--ok:#3f9b5a;--no:#c0392b}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--cafe);color:var(--creme)}
+header{display:flex;align-items:center;gap:14px;padding:10px 18px;background:linear-gradient(90deg,var(--cafe),var(--cafe2));border-bottom:1px solid #6b4e35}
+header .marca{font-weight:800;letter-spacing:3px;color:var(--ouro)}header h1{font-size:15px;font-weight:600;margin:0;flex:1;min-width:0}
+.lang button{background:none;border:1px solid var(--ouro);color:var(--ouro);padding:3px 9px;border-radius:4px;cursor:pointer;font-weight:700;font-size:12px}
+.lang button.on{background:var(--ouro);color:var(--cafe)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:calc(100% - 50px)}
+#cena{position:relative;background:radial-gradient(circle at 50% 30%,#eef1f3,#c9cfd3);min-height:0;min-width:0;overflow:hidden}
+#cena canvas{display:block}
+.ferr{position:absolute;left:12px;bottom:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bt{background:var(--cafe2);color:var(--creme);border:1px solid var(--ouro);border-radius:6px;padding:8px 12px;cursor:pointer;font-size:13px}
+.bt:hover{background:var(--cafe3)}.bt.on{background:var(--ouro);color:var(--cafe);font-weight:700}
+.fase{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:rgba(43,29,20,.9);color:var(--creme);border:1px solid var(--ouro);border-radius:20px;padding:6px 16px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.fase b{color:var(--ouro)}
+.linha_t{position:absolute;left:12px;right:12px;bottom:58px;height:5px;background:rgba(43,29,20,.35);border-radius:3px;overflow:hidden}.linha_t i{display:block;height:100%;background:var(--ouro)}
+.dica{position:absolute;left:12px;top:52px;color:#4a5358;font-size:12px}
+.rot{font:600 11.5px "Segoe UI",Arial;color:#2b1d14;background:rgba(246,241,231,.93);border:1px solid #c9a84c;border-radius:5px;padding:2px 6px;white-space:nowrap;pointer-events:none}
+.rot.f{color:#fff;background:rgba(192,57,43,.92);border-color:#7a1f14}.rot.z{background:rgba(43,29,20,.88);color:#f6f1e7;border-color:#c9a84c}
+.rot.ok{background:rgba(63,155,90,.95);color:#fff;border-color:#215c34}
+aside{background:var(--cafe2);border-left:1px solid #6b4e35;overflow:auto;padding:16px}
+aside h2{font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ouro);margin:18px 0 8px}
+.cartao{background:var(--cafe);border:1px solid #6b4e35;border-radius:8px;padding:12px;font-size:13px;line-height:1.5;text-align:justify}
+.cartao b{color:var(--ouro)}
+.num{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.num div{background:var(--cafe);border:1px solid #6b4e35;border-radius:8px;padding:9px 10px}
+.num small{display:block;font-size:10.5px;color:#c9b79f;text-transform:uppercase;letter-spacing:.5px}
+.num b{font-size:18px;color:var(--ouro)}.num i{display:block;font-style:normal;font-size:11px;color:#c9b79f}
+.selo{margin-top:10px;padding:10px;border-radius:8px;text-align:center;font-weight:800;letter-spacing:1px;background:rgba(63,155,90,.18);border:1px solid var(--ok);color:#9fe3b6}
+.selo.crit{background:rgba(224,138,31,.16);border-color:#e08a1f;color:#ffd08a}
+table{width:100%;border-collapse:collapse;font-size:11.5px}th{background:var(--cafe3);color:var(--ouro);text-align:left;padding:5px 6px;font-weight:600}
+td{padding:5px 6px;border-bottom:1px solid #4a3426;vertical-align:top}td.u{text-align:right;font-weight:700;white-space:nowrap}
+.barra{height:6px;border-radius:3px;background:#4a3426;margin-top:3px;overflow:hidden}.barra i{display:block;height:100%}
+ul{margin:0;padding-left:18px;font-size:12px;line-height:1.55}
+.graf{background:var(--cafe);border:1px solid #6b4e35;border-radius:8px;padding:6px}
+.graf svg{width:100%;height:auto;display:block}
+.tag{display:inline-block;padding:1px 6px;border-radius:4px;font-size:10.5px;font-weight:700}
+.rod{font-size:11px;color:#a8957f;margin-top:16px;line-height:1.5}
+@media(max-width:860px){html,body{height:auto;overflow-x:hidden}main{grid-template-columns:minmax(0,1fr);grid-template-rows:60vh auto;height:auto}
+aside{border-left:0;border-top:1px solid #6b4e35;min-width:0;padding:12px}#cena{height:60vh}header{padding:8px 10px;gap:8px}header h1{font-size:12.5px;line-height:1.25}
+.lang{flex:none;white-space:nowrap}.dica{display:none}.ferr{left:8px;right:8px;bottom:8px;gap:5px}.bt{padding:6px 8px;font-size:11.5px}
+.fase{font-size:11.5px;padding:4px 10px;top:8px}.linha_t{bottom:46px;left:8px;right:8px}
+.num{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.num div{min-width:0;overflow-wrap:anywhere}.num b{font-size:15px}td{overflow-wrap:anywhere}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<header><span class="marca">SIZE</span><h1 id="tit">…</h1><div class="lang"><button id="lpt">PT</button> <button id="len">EN</button></div></header>
+<main><div id="cena"><div class="fase" id="fase"></div><div class="dica" id="dica"></div>
+<div class="linha_t"><i id="prog"></i></div><div class="ferr" id="ferr"></div></div>
+<aside id="lado"></aside></main>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+import {DRACOLoader} from "three/addons/loaders/DRACOLoader.js";
+import {CSS2DRenderer,CSS2DObject} from "three/addons/renderers/CSS2DRenderer.js";
+const Q=new URLSearchParams(location.search),V=Q.get("v")||"1";let LANG=Q.get("lang")==="en"?"en":"pt";
+const D=await (await fetch("dados.json?v="+V)).json();
+const T_={pt:{dica:"Arraste para girar · role para aproximar",play:"▶ Operação",pause:"❚❚ Pausar",rep:"↺ Recomeçar",alav:"Raio / alavanca",pat:"Patolas",exc:"Isolamento",
+ fases:["Chegada e posicionamento na rua","Patolamento — vigas abrem sobre as placas","Macacos descem — pneus saem do chão","Lança sobe e telescopa","Giro até a carga","Gancho desce — amarração","Içamento — passa acima do obstáculo","Giro com carga até o destino","Assentamento da carga","Operação concluída"],
+ prob:"O problema",num:"Números do plano",curva:"Estudo da alavanca — tabela de carga",ver:"Verificações (só resultados)",comp:"Qual guindaste? (mesmo içamento)",pec:"Acessórios e apoio",prem:"Premissas declaradas",nor:"Normas e referências",
+ gu:"Guindaste",la:"Lança",ang:"ângulo",cp:"contrapeso",gb:"Carga bruta no gancho",gbI:"carga + acessórios + moitão",ra:"Raio governante",cap:"capacidade",ut:"utilização",
+ pa:"Patola mais carregada",placa:"placa",al:"Altura do gancho",nec:"necessária",max:"máxima",item:"Verificação",uso:"Uso",ref:"Referência",
+ normal:"ATENDE — IÇAMENTO NORMAL (≤ 75 %)",critico:"ATENDE — IÇAMENTO CRÍTICO (75–85 %): plano detalhado, ART e equipe dedicada",reprovado:"NÃO LIBERA",nao_alcanca:"não alcança",
+ tab:"Tabela de carga",pega:"na pega",dest:"no destino",alt:"Altura do gancho (passa o obstáculo)",fl:"Folga lança × borda do obstáculo",nl:"não libera",sol:"Solo sob a placa",lin:"Linga (por perna)",man:"Manilha (por perna)",
+ escolhido:"escolhido",rx:"Raio (m)",cy:"Capacidade (t)",lim:"75 % da tabela",
+ rod:"Valores do motor de cálculo Size Engenharia. Tabelas de carga: folhetos públicos dos fabricantes, usados como referência de estudo — o plano executivo usa a tabela, o manual e o software do guindaste efetivamente contratado, conferidos pelo operador e pelo rigger. Memorial completo sob solicitação.",
+ ex:"Área isolada"},
+ en:{dica:"Drag to orbit · scroll to zoom",play:"▶ Operation",pause:"❚❚ Pause",rep:"↺ Restart",alav:"Radius / leverage",pat:"Outriggers",exc:"Exclusion zone",
+ fases:["Arrival and positioning on the street","Outriggers — beams extend over the mats","Jacks down — tyres off the ground","Boom up and telescoping","Slew to the load","Hook down — rigging","Hoisting — clearing the obstacle","Slewing with the load","Setting down the load","Operation complete"],
+ prob:"The problem",num:"Lift plan figures",curva:"Leverage study — load chart",ver:"Checks (results only)",comp:"Which crane? (same lift)",pec:"Rigging and support",prem:"Declared assumptions",nor:"Codes and references",
+ gu:"Crane",la:"Boom",ang:"angle",cp:"counterweight",gb:"Gross hook load",gbI:"load + rigging + hook block",ra:"Governing radius",cap:"capacity",ut:"utilization",
+ pa:"Most loaded outrigger",placa:"mat",al:"Hook height",nec:"required",max:"maximum",item:"Check",uso:"Use",ref:"Reference",
+ normal:"PASSES — STANDARD LIFT (≤ 75 %)",critico:"PASSES — CRITICAL LIFT (75–85 %): detailed plan, sign-off and dedicated crew",reprovado:"NOT RELEASED",nao_alcanca:"cannot reach",
+ tab:"Load chart",pega:"at pick",dest:"at set-down",alt:"Hook height (clears the obstacle)",fl:"Boom clearance to obstacle edge",nl:"not released",sol:"Ground under the mat",lin:"Sling (per leg)",man:"Shackle (per leg)",
+ escolhido:"selected",rx:"Radius (m)",cy:"Capacity (t)",lim:"75 % of chart",
+ rod:"Values from the Size Engenharia calculation engine. Load charts: manufacturers' public brochures, used as study reference — the execution plan uses the chart, manual and software of the crane actually hired, checked by the operator and the rigger. Full calculation report on request.",
+ ex:"Exclusion zone"}};
+const EN_REP=[["Guindaste todo-terreno","All-terrain crane"],["eixos","axles"],["tabela","chart"],["contrapeso","counterweight"],["folheto","brochure"],["do tombamento","of tipping"],
+ ["Asfalto sobre base compactada","Asphalt on compacted base"],["Brita / cascalho compactado","Compacted gravel"],["Argila rija","Stiff clay"],["Aterro / solo mole","Fill / soft soil"],["Piso de concreto (verificar a estrutura)","Concrete slab (check structure)"]];
+const tr=s=>{if(LANG==="pt")return s;let o=String(s);for(const[a,b]of EN_REP)o=o.split(a).join(b);return o;};
+const fm=(v,c=0)=>Number(v).toLocaleString(LANG==="pt"?"pt-BR":"en-US",{minimumFractionDigits:c,maximumFractionDigits:c});
+const t_=T_[LANG];
+const GD=D.guindaste,L=D.L,e=GD.prem_pe_lanca_x_m,hp=GD.prem_pe_lanca_y_m,Lmin=GD.colunas[0],a_=GD.base_transv_m,b_=GD.prem_base_long_m;
+const vp=D.vp,vd=D.vd,VG=D.gov==="destino"?vd:vp,G=VG.G,cg=D.carga,dim=cg.dim,HL=2.5,PL=VG.solo.placa_m;
+const Lc=GD.comprimento_m,Wc=GD.largura_m;
+
+/* ---------- cena ---------- */
+const box=document.getElementById("cena");
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.shadowMap.enabled=true;box.appendChild(ren.domElement);
+const lab=new CSS2DRenderer();lab.domElement.style.cssText="position:absolute;top:0;left:0;pointer-events:none";box.appendChild(lab.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,0.1,800);
+const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.49;
+sc.add(new THREE.HemisphereLight(0xfff8ee,0x7d7466,1.05));const sol=new THREE.DirectionalLight(0xffffff,1.7);sol.position.set(-25,45,30);sol.castShadow=true;
+sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-60,right:60,top:60,bottom:-60,far:200});sc.add(sol);
+const vis=(g,v)=>{g.visible=v;g.traverse(o=>{if(o.isCSS2DObject)o.visible=v;});};
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.15},o));
+const ACO=M(0x8a8f94,{metalness:.55,roughness:.4}),AMA=M(0xe0a81e,{metalness:.25,roughness:.45}),AMA2=M(0xc28f12,{metalness:.3,roughness:.45}),PRE=M(0x2a2d30,{roughness:.7}),
+ BR=M(0xf1efe9,{roughness:.6}),ASF=M(0x4b4e52,{roughness:1}),CAL=M(0xbdb6aa,{roughness:.95}),CONC=M(0xb9b2a6,{roughness:.95}),MAD=M(0x8b5a2b,{roughness:.9}),
+ VID=M(0x8fb3c4,{metalness:.3,roughness:.2}),CABO=M(0x6f767b,{metalness:.8,roughness:.3}),VERM=M(0xc0392b,{roughness:.5}),CINTA=M(0x7d3c98,{roughness:.8});
+function cx(w,hh,d,m,x,y,z,g){const o=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;(g||sc).add(o);return o;}
+function cil(p1,p2,r,m,g,seg=12){const a=new THREE.Vector3(...p1),b=new THREE.Vector3(...p2),l=Math.max(a.distanceTo(b),1e-4);const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,seg),m);
+ o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());o.castShadow=true;(g||sc).add(o);return o;}
+function cilSet(o,p1,p2){const a=new THREE.Vector3(...p1),b=new THREE.Vector3(...p2),l=Math.max(a.distanceTo(b),1e-4);o.position.copy(a).add(b).multiplyScalar(.5);
+ o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());o.scale.set(1,l/o.geometry.parameters.height,1);}
+function rot(txt,cls,x,y,z,g){const el=document.createElement("div");el.className="rot "+(cls||"");el.innerHTML=txt;const o=new CSS2DObject(el);o.position.set(x,y,z);(g||sc).add(o);return o;}
+
+/* rua, calçadas, prédio */
+const XR=90;cx(XR*2,.05,11,ASF,0,-.025,0);for(let x=-XR;x<XR;x+=6)cx(3,.012,.14,BR,x,.01,0);
+cx(XR*2,.18,2.5,CAL,0,.09,-6.75);cx(XR*2,.18,2.5,CAL,0,.09,6.75);cx(XR*2,.2,.15,CONC,0,.1,-5.5);cx(XR*2,.2,.15,CONC,0,.1,5.5);
+const chao=new THREE.Mesh(new THREE.PlaneGeometry(XR*2,120),M(0x9fae8c,{roughness:1}));chao.rotation.x=-Math.PI/2;chao.position.y=-.06;chao.receiveShadow=true;sc.add(chao);
+const P_=D.predio,z0=P_.z0,zf=z0-P_.prof,xm0=D.destino[0];
+if(P_.tipo==="muro"){cx(P_.larg+10,P_.h,.25,CONC,xm0,P_.h/2,z0-.15);cx(P_.larg+10,.1,P_.prof+4,M(0x9d9688,{roughness:1}),xm0,.05,z0-(P_.prof+4)/2-.3);
+ cx(dim[0]+1.2,D.h_destino,dim[2]+1.2,CONC,D.destino[0],D.h_destino/2,D.destino[1]);
+ for(const dx of [-6,6])cx(2.5,4.5,2.5,M(0x7f8c8d,{metalness:.4}),xm0+dx,2.25,z0-P_.prof+1);
+ for(let k=0;k<4;k++)cil([xm0-8+k*5,0,z0-P_.prof],[xm0-8+k*5,9,z0-P_.prof],.12,ACO);cil([xm0-8,8.5,z0-P_.prof],[xm0+7,8.5,z0-P_.prof],.05,ACO);}
+else{const h=P_.h,cor=P_.tipo==="laje"?CONC:M(0xe3ddd2,{roughness:.9});
+ if(P_.tipo==="laje"){for(const x of [-1,0,1])for(const z of [0,1])cx(.4,h,.4,CONC,xm0+x*(P_.larg/2-.4),h/2,z0-.4-z*(P_.prof-.8));cx(P_.larg,.3,P_.prof,CONC,xm0,h-.15,z0-P_.prof/2);
+  cx(P_.larg*.8,h-.3,P_.prof*.6,M(0xd8d2c6),xm0,(h-.3)/2,z0-P_.prof*.6);}
+ else{cx(P_.larg,h,P_.prof,cor,xm0,h/2,z0-P_.prof/2);const nA=Math.max(1,Math.floor(h/3.2));
+  for(let k=0;k<nA;k++)for(let x=-P_.larg/2+1.5;x<P_.larg/2-1;x+=2.6)cx(1.6,1.3,.05,VID,xm0+x,1.6+k*3.2,z0+.01);}
+ for(const [w,d,x,z] of [[P_.larg,.2,0,-.1],[P_.larg,.2,0,-P_.prof+.1],[.2,P_.prof,-P_.larg/2+.1,-P_.prof/2],[.2,P_.prof,P_.larg/2-.1,-P_.prof/2]])cx(w,1.1,d,cor,xm0+x,h+.55,z0+z);}
+/* carreta com a carga (pega) */
+const [px,pz]=D.pega;cx(8.5,.25,2.5,PRE,px+1,1.1,pz);for(const dx of [-1.5,-.4,2.6,3.6])for(const s of [-1,1])cil([px+dx,.5,pz+s*1.0],[px+dx,.5,pz+s*1.25],.5,PRE,sc,16);
+cx(2.4,2.8,2.5,M(0x1f5fa8,{roughness:.5}),px+6.6,1.7,pz);cx(.05,1,2,VID,px+7.82,2.3,pz);
+/* carga */
+const carga=new THREE.Group();sc.add(carga);
+const corC=cg.t>15?M(0x55636b,{metalness:.4,roughness:.5}):cg.nome.startsWith("Reserv")?M(0x2f7fb8,{roughness:.6}):M(0xd8d8d2,{roughness:.55});
+cx(dim[0],dim[1],dim[2],corC,0,dim[1]/2,0,carga);
+if(cg.t>15){for(let k=-2;k<=2;k++)cx(.08,dim[1]*.75,dim[2]+.3,ACO,k*dim[0]/5.5,dim[1]*.45,0,carga);for(const dx of [-.8,0,.8])cil([dx,dim[1],0],[dx,dim[1]+.6,0],.12,BR,carga);}
+else if(cg.nome.startsWith("Cond")){for(const dx of [-.55,.55]){const f=cil([dx,dim[1],0],[dx,dim[1]+.02,0],.45,PRE,carga,20);}}
+const ancC=[[-dim[0]/2+.15,dim[2]/2-.15],[dim[0]/2-.15,dim[2]/2-.15],[dim[0]/2-.15,-dim[2]/2+.15],[-dim[0]/2+.15,-dim[2]/2+.15]];
+/* ---------- guindaste ---------- */
+const car=new THREE.Group();sc.add(car);          // chassi (anda e sobe)
+const yCh=1.35,nE=GD.eixos,xEix=[];for(let i=0;i<nE;i++)xEix.push(Lc/2-2.2-i*(Lc-4.6)/Math.max(1,nE-1)*(nE>2?1:1));
+const rodas=new THREE.Group();car.add(rodas);
+for(const x of xEix)for(const s of [-1,1]){const r=cil([x,.66,s*(Wc/2-.35)],[x,.66,s*(Wc/2+.02)],.66,PRE,rodas,20);cil([x,.66,s*(Wc/2+.03)],[x,.66,s*(Wc/2+.04)],.3,ACO,rodas,16);}
+cx(Lc,.9,Wc-.3,AMA,0,yCh,0,car);cx(Lc-.4,.12,Wc,PRE,0,yCh+.5,0,car);
+cx(2.0,1.9,Wc,AMA,Lc/2-1.0,yCh+.9,0,car);cx(.05,1.0,Wc-.4,VID,Lc/2,yCh+1.2,0,car);cx(1.9,.05,Wc,PRE,Lc/2-1.0,yCh+1.86,0,car);
+/* patolas */
+const pat=[];const xs=[-b_/2,b_/2];
+for(const x of xs)for(const s of [-1,1]){const g={s,x};g.caixa=cx(.42,.42,Wc*.5,AMA2,x,yCh,s*Wc*.25,car);
+ g.viga=cx(.32,.32,1,AMA,x,yCh,0,car);g.mac=cil([0,0,0],[0,1,0],.13,ACO,car);g.sap=cil([0,0,0],[0,.08,0],GD.prem_sapata_m/2,PRE,sc,20);
+ g.placa=cx(PL,.15,PL,MAD,x,.075,s*a_/2,sc);g.placa.visible=false;pat.push(g);}
+/* superestrutura */
+const sup=new THREE.Group();car.add(sup);sup.position.y=yCh+.45;
+cil([0,0,0],[0,.35,0],1.05,PRE,sup,28);
+const rc=GD.prem_r_contrapeso_m,ncp=Math.max(2,Math.min(4,Math.round(GD.contrapeso_t/6))),wcp=Math.min(2.6,1.1+GD.contrapeso_t/20);
+for(let k=0;k<ncp;k++)cx(wcp,.42,2.4,AMA2,-rc+wcp/2-.4,.62+k*.45,0,sup);
+cx(rc+1.0,.55,2.2,AMA,-rc/2+.3,.62,0,sup);
+cx(1.9,1.55,.95,AMA,.7,1.2,-1.15,sup);cx(1.0,.9,.05,VID,1.62,1.35,-1.15,sup);
+const sh=hp-(yCh+.45);  // pino do pé da lança relativo à sup
+const lanca=new THREE.Group();sup.add(lanca);lanca.position.set(-e,sh,0);
+cil([-e+.2,.35,0],[-e+.2,sh,0],.25,ACO,sup);
+const NS=Math.min(6,Math.max(4,Math.round(L/9))),secs=[];
+for(let i=0;i<NS;i++){const hh=.95-i*.11,ww=.72-i*.08;const s=cx(Lmin,hh,ww,i===0?AMA:AMA2,Lmin/2,0,0,lanca);secs.push(s);}
+const cab=cx(.8,.7,.55,AMA,0,0,0,lanca);
+/* cilindro de elevação */
+const cilE=cil([0,0,0],[0,1,0],.16,ACO,sup);
+/* cabo de içamento + moitão */
+const cabo=cil([0,0,0],[0,1,0],.022,CABO,sc,6);
+const mo=new THREE.Group();sc.add(mo);const sMo=.45+.25*Math.sqrt(VG.moitao_t/50);
+cx(sMo*1.1,sMo*1.5,sMo*.6,AMA,0,sMo*.75,0,mo);cil([0,-.3,0],[0,0,0],.08,PRE,mo);
+const pernas=ancC.map(()=>cil([0,0,0],[0,1,0],.035,CINTA,sc,6));
+/* pessoas (sinaleiro/rigger) */
+const ld=new GLTFLoader();const dr=new DRACOLoader();dr.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/");ld.setDRACOLoader(dr);
+ld.load("../pete/pete_em_pe.glb?v="+V,g=>{const o=g.scene;o.traverse(m=>{if(m.isMesh)m.castShadow=true;});o.scale.setScalar(.8);o.position.set(px-3.5,.18,6.6);o.rotation.y=Math.PI*.85;sc.add(o);
+ const o2=o.clone();o2.position.set(xm0+P_.larg/2-2.5,P_.tipo==="muro"?0:P_.h,z0-P_.prof+2);o2.rotation.y=Math.PI*.2;sc.add(o2);});
+/* ---------- camadas ---------- */
+const gA=new THREE.Group(),gP=new THREE.Group(),gX=new THREE.Group();sc.add(gA,gP,gX);
+function anel(r,cor,g,y=.04){const pts=[];for(let k=0;k<=128;k++){const a=k/128*Math.PI*2;pts.push(new THREE.Vector3(r*Math.cos(a),y,r*Math.sin(a)));}
+ const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:cor,dashSize:.6,gapSize:.35}));l.computeLineDistances();g.add(l);return l;}
+anel(D.Rp,0x3f9b5a,gA,.25);anel(D.Rd,0xc9a84c,gA,.25);
+const rA=cil([0,0,0],[0,1,0],.06,M(0xc9a84c,{emissive:0x332200}),gA);const lA=rot("","z",0,0,0,gA);
+rot(`R ${fm(D.Rp,1)} m`,"ok",D.pega[0]*1.02,.6,D.pega[1]*1.02+.8,gA);rot(`R ${fm(D.Rd,1)} m`,"z",D.destino[0],.6+(P_.tipo==="muro"?0:0),D.destino[1]+1.2,gA);
+const ex=new THREE.Mesh(new THREE.RingGeometry(0,Math.max(D.Rp,D.Rd)+2,72),new THREE.MeshBasicMaterial({color:0xc0392b,transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false}));
+ex.rotation.x=-Math.PI/2;ex.position.y=.21;gX.add(ex);anel(Math.max(D.Rp,D.Rd)+2,0xc0392b,gX,.22);anel(rc+1.0,0xc0392b,gX,.23);
+rot(`${t_.ex} · R ${fm(Math.max(D.Rp,D.Rd)+2,0)} m`,"f",-(Math.max(D.Rp,D.Rd)+2)*.7,.5,(Math.max(D.Rp,D.Rd)+2)*.7,gX);
+const lP=pat.map(()=>rot("","z",0,0,0,gP));
+let cA=false,cP=true,cX=false;vis(gA,cA);vis(gP,cP);vis(gX,cX);
+
+/* ---------- linha do tempo ---------- */
+const DUR=[3,2.2,1.5,3.5,2.5,2.5,2.5,3.8,2.6,1.5],T0=[0];for(const d of DUR)T0.push(T0[T0.length-1]+d);const TT=T0[T0.length-1];
+const ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
+const az=(x,z)=>Math.atan2(-z,x),angR=R=>Math.acos(Math.min(1,(R+e)/L));
+const psiP=az(...D.pega),psiD=az(...D.destino);let dPsi=psiD-psiP;while(dPsi>Math.PI)dPsi-=2*Math.PI;while(dPsi<-Math.PI)dPsi+=2*Math.PI;
+const aP=angR(D.Rp),aD=angR(D.Rd),yCarreta=1.23,hHookPega=yCarreta+dim[1]+HL,hTrans=D.h_nec,hHookDest=D.h_destino+dim[1]+HL;
+function estado(t){const f=i=>ease((t-T0[i])/DUR[i]);const s={};
+ s.x=-38*(1-f(0));s.ext=f(1);s.lev=f(2);s.mats=t>T0[1]-.01;
+ s.a=aP*f(3);s.Lc=Lmin+(L-Lmin)*f(3);s.psi=psiP*f(4);
+ if(t>=T0[7]){s.psi=psiP+dPsi*f(7);s.a=aP+(aD-aP)*f(7);}
+ const tipY=hp+.15*s.lev+s.Lc*Math.sin(s.a);s.tipY=tipY;
+ let hk=tipY-D.folga_gancho;
+ if(t>=T0[5])hk=hk+(hHookPega-hk)*f(5);
+ if(t>=T0[6])hk=hHookPega+(hTrans-hHookPega)*f(6);
+ if(t>=T0[7])hk=hTrans;
+ if(t>=T0[8])hk=hTrans+(hHookDest-hTrans)*f(8);
+ s.hk=hk;s.leva=t>=T0[6];s.solta=t>=T0[9]-.3;s.fase=Math.min(9,T0.findIndex((v,i)=>t<T0[i+1]));if(s.fase<0)s.fase=9;return s;}
+function aplica(t){const s=estado(t);car.position.x=s.x;car.position.y=.15*s.lev;
+ for(const g of pat){const zb=g.s*(Wc/2+(a_/2-Wc/2)*s.ext),zc=g.s*Wc*.25;g.viga.scale.z=Math.max(.05,Math.abs(zb-zc)+.4);g.viga.position.set(g.x,yCh,(zb+zc)/2+g.s*.2);
+  const yb=yCh+car.position.y,yPad=.15+.08,ym=yPad+(yb-.2-yPad)*(1-s.lev);
+  cilSet(g.mac,[g.x,yCh-.1,zb],[g.x,ym-car.position.y,zb]);g.sap.position.set(g.x+s.x,ym-.08,zb);g.placa.visible=s.mats;}
+ sup.rotation.y=s.psi;lanca.rotation.z=s.a;
+ const n=secs.length;for(let i=0;i<n;i++){const off=i/(n-1)*(s.Lc-Lmin);secs[i].position.x=Lmin/2+off;}cab.position.x=s.Lc-.25;
+ /* cilindro de elevação: da sup (1,.4) até 35 % da lança */
+ const pc=new THREE.Vector3(Lmin*.38,-.45,0).applyAxisAngle(new THREE.Vector3(0,0,1),s.a).add(lanca.position);cilSet(cilE,[1.4,.4,0],[pc.x,pc.y,0]);
+ car.updateMatrixWorld(true);
+ const tip=new THREE.Vector3(s.Lc,0,0).applyMatrix4(lanca.matrixWorld);
+ const R=Math.hypot(tip.x-s.x,tip.z);const dir=new THREE.Vector3(Math.cos(s.psi),0,-Math.sin(s.psi));
+ const hook=new THREE.Vector3(tip.x,s.hk,tip.z);mo.position.set(hook.x,hook.y,hook.z);mo.rotation.y=s.psi;cilSet(cabo,[tip.x,tip.y-.2,tip.z],[hook.x,hook.y+sMo*1.3,hook.z]);
+ let cP_;if(s.leva&&!s.solta){cP_=new THREE.Vector3(hook.x,s.hk-HL-dim[1],hook.z);carga.rotation.y=s.psi-psiP;}
+ else if(s.solta){cP_=new THREE.Vector3(D.destino[0],D.h_destino,D.destino[1]);carga.rotation.y=dPsi;}
+ else{cP_=new THREE.Vector3(D.pega[0],yCarreta,D.pega[1]);carga.rotation.y=0;}
+ carga.position.copy(cP_);carga.updateMatrixWorld(true);
+ const lig=t>=T0[5]+DUR[5]*.85&&!s.solta;
+ ancC.forEach((c,i)=>{const p=new THREE.Vector3(c[0],dim[1],c[1]).applyMatrix4(carga.matrixWorld);pernas[i].visible=lig;if(lig)cilSet(pernas[i],[hook.x,hook.y-.3,hook.z],[p.x,p.y,p.z]);});
+ /* camada alavanca */
+ const Rr=Math.hypot(hook.x,hook.z);cilSet(rA,[0,.3,0],[hook.x,.3,hook.z]);
+ const Gv=s.leva&&!s.solta?G:VG.moitao_peso_t;lA.position.set(hook.x/2,1.2,hook.z/2);
+ lA.element.innerHTML=`R ${fm(Rr,1)} m · G ${fm(Gv,1)} t · M = G·R ${fm(Gv*Rr,0)} t·m`;
+ /* reações nas patolas (corpo rígido) */
+ const ang=s.a,xl=s.Lc*Math.cos(ang)/2-e,Mn=Gv*Rr+GD.prem_lanca_t*xl-GD.contrapeso_t*rc,Vt=GD.peso_total_t+(s.leva&&!s.solta?G:0);
+ const Rs=pat.map(g=>{const xi=g.x,zi=g.s*a_/2;return Vt/4+Mn*(dir.x*xi/(b_*b_)+dir.z*zi/(a_*a_));});const mx=Math.max(...Rs);
+ pat.forEach((g,i)=>{const zb=g.s*a_/2;lP[i].position.set(g.x+s.x,.9,zb+g.s*.9);lP[i].element.className="rot "+(Rs[i]===mx&&s.lev>.99?"f":"z");
+  lP[i].element.textContent=s.lev>.99?`${fm(Math.max(Rs[i],0),1)} t`:(s.ext>.99?(LANG==="pt"?"apoiando":"setting"):"");});
+ return s;}
+/* ---------- câmera ---------- */
+function enquadra(){const pts=[new THREE.Vector3(-Lc/2-2,-3,8),new THREE.Vector3(D.pega[0]+8,0,D.pega[1]+2),new THREE.Vector3(xm0,P_.h+2,z0-P_.prof),
+  new THREE.Vector3(0,hp+L*Math.sin(Math.max(aP,aD))+1,0),new THREE.Vector3(D.destino[0],D.h_destino,D.destino[1])];
+ const BB=new THREE.Box3().setFromPoints(pts),sp=BB.getBoundingSphere(new THREE.Sphere()),vf=cam.fov*Math.PI/360,hf=Math.atan(Math.tan(vf)*cam.aspect);
+ const dist=sp.radius/Math.sin(Math.min(vf,hf))*.85,dir=Q.get("vista")==="topo"?new THREE.Vector3(0,1,.001):Q.get("vista")==="lado"?new THREE.Vector3(0,.15,1).normalize():new THREE.Vector3(.3,.42,1).normalize();
+ ctl.target.copy(sp.center);cam.position.copy(sp.center).addScaledVector(dir,dist);cam.near=dist/60;cam.far=dist*8;cam.updateProjectionMatrix();ctl.update();}
+function tam(){const w=box.clientWidth,hh=box.clientHeight;ren.setSize(w,hh);lab.setSize(w,hh);cam.aspect=w/hh;cam.updateProjectionMatrix();}
+addEventListener("resize",()=>{tam();enquadra();});tam();enquadra();
+/* ---------- laço ---------- */
+let tempo=Q.has("t")?Math.min(TT,parseFloat(Q.get("t"))):0,tocando=!Q.has("t"),ult=performance.now();
+const elF=document.getElementById("fase"),elP=document.getElementById("prog");
+(function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-ult)/1000);ult=now;if(tocando){tempo+=dt;if(tempo>=TT){tempo=TT;tocando=false;ferr();}}
+ const s=aplica(tempo);elF.innerHTML=`<b>${s.fase+1}/10</b> · ${t_.fases[s.fase]}`;elP.style.width=(tempo/TT*100)+"%";
+ ctl.update();ren.render(sc,cam);lab.render(sc,cam);})(performance.now());
+/* ---------- interface ---------- */
+function ferr(){document.getElementById("ferr").innerHTML=
+ `<button class="bt on" data-a="p">${tocando?t_.pause:(tempo>=TT?t_.rep:t_.play)}</button>`+
+ `<button class="bt ${cA?"on":""}" data-c="A">${t_.alav}</button><button class="bt ${cP?"on":""}" data-c="P">${t_.pat}</button><button class="bt ${cX?"on":""}" data-c="X">${t_.exc}</button>`;
+ document.querySelector("[data-a]").onclick=()=>{if(tempo>=TT){tempo=0;tocando=true;}else tocando=!tocando;ferr();};
+ document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(c==="A"){cA=!cA;vis(gA,cA);}else if(c==="P"){cP=!cP;vis(gP,cP);}else{cX=!cX;vis(gX,cX);}ferr();});}
+function grafico(){const C=D.curva,W=340,H=190,ml=34,mb=26,mt=10,mr=8;const rx=[C[0][0],C[C.length-1][0]],cmax=Math.max(...C.map(p=>p[1]))*1.08;
+ const X=r=>ml+(r-rx[0])/(rx[1]-rx[0])*(W-ml-mr),Y=c=>H-mb-c/cmax*(H-mb-mt);
+ const pl=C.map((p,i)=>`${i?"L":"M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(""),pl75=C.map((p,i)=>`${i?"L":"M"}${X(p[0]).toFixed(1)},${Y(p[1]*D.lim[0]).toFixed(1)}`).join("");
+ let gx="",gy="";const sr=rx[1]-rx[0]>20?5:2;for(let r=Math.ceil(rx[0]/sr)*sr;r<=rx[1];r+=sr)gx+=`<line x1="${X(r)}" y1="${mt}" x2="${X(r)}" y2="${H-mb}" stroke="#4a3426"/><text x="${X(r)}" y="${H-mb+13}" fill="#c9b79f" font-size="10" text-anchor="middle">${r}</text>`;
+ const sy=cmax>60?20:cmax>25?10:cmax>12?5:2;for(let c=0;c<=cmax;c+=sy)gy+=`<line x1="${ml}" y1="${Y(c)}" x2="${W-mr}" y2="${Y(c)}" stroke="#4a3426"/><text x="${ml-4}" y="${Y(c)+3}" fill="#c9b79f" font-size="10" text-anchor="end">${c}</text>`;
+ const pt=(R,v,cor,txt,bx)=>`<circle cx="${X(R)}" cy="${Y(v.G)}" r="4.5" fill="${cor}" stroke="#fff"/><text x="${X(R)+(bx?-6:6)}" y="${Y(v.G)+(bx?16:-8)}" fill="${cor}" font-size="10" font-weight="700" text-anchor="${bx?"end":"start"}">${txt} ${fm(v.u*100)} %</text>`;
+ return `<div class="graf"><svg viewBox="0 0 ${W} ${H}">${gx}${gy}<path d="${pl}" fill="none" stroke="#C9A84C" stroke-width="2.2"/><path d="${pl75}" fill="none" stroke="#9fe3b6" stroke-width="1.4" stroke-dasharray="5 4"/>
+ <line x1="${ml}" y1="${Y(G)}" x2="${W-mr}" y2="${Y(G)}" stroke="#e67e22" stroke-dasharray="2 3"/>${pt(D.Rp,vp,"#3f9b5a",t_.pega,1)}${pt(D.Rd,vd,"#e0bf1f",t_.dest)}
+ <text x="${W-mr}" y="${mt+10}" fill="#C9A84C" font-size="10" text-anchor="end">${t_.la} ${fm(L,1)} m — ${t_.cap}</text><text x="${W-mr}" y="${mt+22}" fill="#9fe3b6" font-size="10" text-anchor="end">${t_.lim}</text>
+ <text x="${(W+ml)/2}" y="${H-2}" fill="#c9b79f" font-size="10" text-anchor="middle">${t_.rx}</text></svg></div>`;}
+function lado(){const tx=D[LANG];document.getElementById("tit").textContent=tx[0];document.getElementById("dica").textContent=t_.dica;
+ const cor=u=>u<=.75?"#3f9b5a":u<=.85?"#e0bf1f":u<=1?"#e08a1f":"#c0392b";
+ const lin=(n,u,r,txt)=>`<tr><td>${n}<div class="barra"><i style="width:${Math.min(u,1)*100}%;background:${cor(u)}"></i></div></td><td class="u">${txt||fm(u*100)+" %"}</td><td>${r}</td></tr>`;
+ const lg=VG.lingas,so=VG.solo,pa=VG.patola;
+ let rows=lin(`${t_.tab} — ${t_.pega} (R ${fm(D.Rp,1)} m)`,vp.u,GD.norma_tab)+lin(`${t_.tab} — ${t_.dest} (R ${fm(D.Rd,1)} m)`,vd.u,GD.norma_tab)
+  +lin(t_.alt,D.h_nec/VG.h_gancho_max,"ASME B30.5 · NBR ISO 12480-1",`${fm(D.h_nec,1)} / ${fm(VG.h_gancho_max,1)} m`)
+  +(vd.folga_lanca!=null?lin(t_.fl,D.folga_min/Math.max(vd.folga_lanca,.01),"NBR ISO 12480-1 · ASME P30.1",`${fm(vd.folga_lanca,1)} m ≥ ${fm(D.folga_min,1)} m`):"")
+  +lin(`${t_.sol} ${fm(so.placa_m,1)} × ${fm(so.placa_m,1)} m`,so.uso,"CIRIA C703 · geotecnia",`${fm(so.p_placa_kPa)} / ${fm(so.padm_kPa)} kPa`)
+  +lin(`${t_.lin}: ${fm(lg.F_perna_t,2)} t`,lg.F_perna_t/lg.cinta_t,"EN 1492 · NBR 15637")+lin(`${t_.man}: ${fm(lg.F_perna_t,2)} t`,lg.F_perna_t/lg.manilha_t,"ASME B30.26");
+ const comp=D.alts.map(a=>`<tr${a.g===D.g?' style="background:#4a3426"':""}><td>${tr(a.nome)}${a.g===D.g?` <span class="tag" style="background:#C9A84C;color:#2b1d14">${t_.escolhido}</span>`:""}</td><td>${a.L?fm(a.L,1)+" m":"—"}</td><td class="u" style="color:${a.u?cor(a.u):"#c0392b"}">${a.u?fm(a.u*100)+" %"+(a.classe==="reprovado"?" · "+t_.nl:""):t_.nao_alcanca}</td></tr>`).join("");
+ const prem=LANG==="pt"?["Capacidade = tabela pública do fabricante (lança principal, patolas totalmente abertas, 360°, contrapeso total); inclui moitão e acessórios.","Raio entre linhas da tabela: vale o menor dos dois valores (sem interpolar para cima).",
+  `Massa da lança ${fm(GD.prem_lanca_t,1)} t, base longitudinal ${fm(b_,1)} m e raio do contrapeso ${fm(rc,1)} m: premissas (o folheto não publica). Reação nas patolas por corpo rígido, pior ângulo de giro.`,
+  `Solo: ${tr(D.solo_nome)}, ${fm(so.padm_kPa)} kPa (indicativo — confirmar com sondagem/geotecnia).`,"Lingas de 4 pernas: só 2 consideradas efetivas.","Vento: limite do manual do guindaste, medido na ponta da lança; operação suspensa acima dele."]
+ :["Capacity = manufacturer's public chart (main boom, fully extended outriggers, 360°, full counterweight); includes hook block and rigging.","Radius between chart rows: the lower of the two values governs (no upward interpolation).",
+  `Boom mass ${fm(GD.prem_lanca_t,1)} t, longitudinal base ${fm(b_,1)} m and counterweight radius ${fm(rc,1)} m: assumptions (not in the brochure). Outrigger reactions by rigid-body method, worst slew angle.`,
+  `Ground: ${tr(D.solo_nome)}, ${fm(so.padm_kPa)} kPa (indicative — confirm by site investigation).`,"4-leg slings: only 2 legs taken as effective.","Wind: crane manual limit, measured at the boom tip; operation stops above it."];
+ document.getElementById("lado").innerHTML=`<h2>${t_.prob}</h2><div class="cartao">${tx[1]}</div>
+ <h2>${t_.num}</h2><div class="num">
+ <div><small>${t_.gu}</small><b style="font-size:13.5px">${tr(GD.nome)}</b><i>${tr(GD.ref)}</i></div>
+ <div><small>${t_.la}</small><b>${fm(L,1)} m</b><i>${t_.ang} ${fm(VG.ang,0)}° · ${t_.cp} ${fm(GD.contrapeso_t,1)} t</i></div>
+ <div><small>${t_.gb}</small><b>${fm(G,2)} t</b><i>${t_.gbI}: ${fm(cg.t,1)} + ${fm(D.acess_t,2)} + ${fm(VG.moitao_peso_t,2)}</i></div>
+ <div><small>${t_.ra}</small><b>${fm(VG.R,1)} m</b><i>${t_.cap} ${fm(VG.cap,1)} t · ${t_.ut} ${fm(VG.u*100)} %</i></div>
+ <div><small>${t_.pa}</small><b>${fm(pa.Rmax_t,1)} t</b><i>${t_.placa} ${fm(so.placa_m,1)} × ${fm(so.placa_m,1)} m · ${fm(so.p_placa_kPa)} kPa</i></div>
+ <div><small>${t_.al}</small><b>${fm(VG.h_gancho_max,1)} m</b><i>${t_.nec} ${fm(D.h_nec,1)} m</i></div></div>
+ <div class="selo ${VG.classe==="critico"?"crit":""}">✔ ${t_[VG.classe]}</div>
+ <h2>${t_.curva}</h2>${grafico()}
+ <h2>${t_.ver}</h2><table><tr><th>${t_.item}</th><th>${t_.uso}</th><th>${t_.ref}</th></tr>${rows}</table>
+ <h2>${t_.comp}</h2><table><tr><th>${t_.gu}</th><th>${t_.la}</th><th>${t_.ut}</th></tr>${comp}</table>
+ <h2>${t_.pec}</h2><ul><li>${LANG==="pt"?"Moitão":"Hook block"} ${fm(VG.moitao_t)} t (${fm(VG.moitao_peso_t*1000)} kg)</li>
+ <li>${lg.n} × ${LANG==="pt"?"cinta":"sling"} ${fm(lg.cinta_t)} t · β ${lg.beta}° · ${fm(lg.F_perna_t,2)} t/${LANG==="pt"?"perna":"leg"}</li>
+ <li>${lg.n} × ${LANG==="pt"?"manilha":"shackle"} ${fm(lg.manilha_t,2)} t</li><li>4 × ${LANG==="pt"?"placa de apoio":"outrigger mat"} ${fm(so.placa_m,1)} × ${fm(so.placa_m,1)} m</li></ul>
+ <h2>${t_.prem}</h2><ul>${prem.map(p=>`<li>${p}</li>`).join("")}</ul>
+ <h2>${t_.nor}</h2><ul>${["NR-11 · NR-12 · NR-18","ABNT NBR ISO 12480-1 (uso seguro de guindastes) · NBR ISO 4309","ASME B30.5 · ASME P30.1 (planejamento de içamento) · ASME B30.26","EN 13000 (guindastes móveis) · EN 1492-1/-2 (cintas)","CIRIA C703 (estabilidade e apoio no solo)"].map(r=>`<li>${LANG==="pt"?r:r.replace("uso seguro de guindastes","safe use of cranes").replace("planejamento de içamento","lift planning").replace("guindastes móveis","mobile cranes").replace("cintas","slings").replace("estabilidade e apoio no solo","crane stability on site")}</li>`).join("")}</ul>
+ <div class="rod">${t_.rod}</div>`;}
+document.getElementById("lpt").onclick=()=>{const u=new URL(location);u.searchParams.delete("lang");location=u;};
+document.getElementById("len").onclick=()=>{const u=new URL(location);u.searchParams.set("lang","en");location=u;};
+document.getElementById("lpt").className=LANG==="pt"?"on":"";document.getElementById("len").className=LANG==="en"?"on":"";
+const cq=Q.get("cam")||"";if(cq.includes("A")){cA=true;vis(gA,true);}if(cq.includes("X")){cX=true;vis(gX,true);}if(cq.includes("p")){cP=false;vis(gP,false);}
+lado();ferr();
+</script></body></html>
