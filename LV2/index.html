@@ -34,7 +34,10 @@ ul{margin:0;padding-left:18px;font-size:12px;line-height:1.55}
 .zl{display:flex;height:16px;border-radius:4px;overflow:hidden;margin:6px 0;font-size:10px}
 .zl span{display:flex;align-items:center;justify-content:center;color:#2b1d14;font-weight:700;overflow:hidden}
 .rod{font-size:11px;color:#a8957f;margin-top:16px;line-height:1.5}
-@media(max-width:860px){main{grid-template-columns:1fr;grid-template-rows:58vh auto;height:auto}aside{border-left:0;border-top:1px solid #6b4e35}#cena{height:58vh}}
+@media(max-width:860px){html,body{height:auto;overflow-x:hidden}main{grid-template-columns:minmax(0,1fr);grid-template-rows:58vh auto;height:auto}
+aside{border-left:0;border-top:1px solid #6b4e35;min-width:0;padding:12px}#cena{height:58vh}header{padding:8px 10px;gap:8px}header h1{font-size:12.5px;line-height:1.25}
+.lang{flex:none;white-space:nowrap}.dica{display:none}.ferr{left:8px;right:8px;bottom:8px;gap:5px}.bt{padding:6px 8px;font-size:11.5px}
+.num{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.num div{min-width:0;overflow-wrap:anywhere}.num b{font-size:15px}td{overflow-wrap:anywhere}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
