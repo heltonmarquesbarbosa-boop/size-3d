@@ -1,0 +1,132 @@
+{
+ "id": "LV4",
+ "cena": "viga",
+ "pt": [
+  "Manutenção em viga existente — corda sintética",
+  "Linha temporária em corda de poliamida entre duas vigas W existentes, presa por garras de viga, para 1 trabalhador."
+ ],
+ "en": [
+  "Maintenance on existing beams — synthetic rope",
+  "Temporary polyamide-rope line between two existing W beams, fixed with beam clamps, for 1 worker."
+ ],
+ "vao": 6.0,
+ "nv": 1,
+ "n": 1,
+ "h": 10.0,
+ "linha": {
+  "desc": "Corda poliamida capa+alma (semiestática) 11 mm",
+  "id": "CO-PA11",
+  "d_mm": 11.0,
+  "fu": 3060,
+  "tipo": "corda",
+  "flecha": 8.0,
+  "T": 943.7255143918227,
+  "Fadm": 994.5,
+  "uso": 0.9489447102984643,
+  "H": 894.7749468712414,
+  "V": 299.99273485482536,
+  "theta": 18.534845833180512,
+  "P": 600.0,
+  "f1": 0.48,
+  "f3": 1.440009775583557,
+  "zlq": 7.990009775583557,
+  "parcelas": [
+   [
+    "f3 — flecha dinâmica do cabo",
+    1.440009775583557
+   ],
+   [
+    "a — talabarte",
+    2.0
+   ],
+   [
+    "b — absorvedor aberto",
+    1.75
+   ],
+   [
+    "c — engate → pés",
+    1.8
+   ],
+   [
+    "d — distância de segurança",
+    1.0
+   ]
+  ]
+ },
+ "anc": {
+  "tipo": "viga",
+  "nome": "Viga metálica existente (garra / cinta / olhal)",
+  "ok": true,
+  "uso": 0.3774902057567291,
+  "linhas": [
+   [
+    "Viga — flexão/cortante/torção global",
+    "ELU (1,5 × carga; resistência de cálculo)",
+    0.11036864861792219,
+    "NBR 8800 (FLT anexo G) + AISC H3"
+   ],
+   [
+    "Mesa — flexão local sob a garra (linhas de ruptura)",
+    "ELU (1,5 × carga; resistência de cálculo)",
+    0.16775857736869898,
+    "linhas de ruptura — EN 1993-1-8 tab. 6.4 (leff)"
+   ],
+   [
+    "Garra — capacidade do produto (ruptura/certificado)",
+    "Guia CBIC (2 × carga; resistência característica)",
+    0.3774902057567291,
+    "Guia CBIC 2017 / NBR 16325-1"
+   ],
+   [
+    "Viga — flexão/cortante/torção global",
+    "Guia CBIC (2 × carga; resistência característica)",
+    0.13378018014293594,
+    "NBR 8800 (FLT anexo G) + AISC H3"
+   ],
+   [
+    "Mesa — flexão local sob a garra (linhas de ruptura)",
+    "Guia CBIC (2 × carga; resistência característica)",
+    0.20334373014387755,
+    "linhas de ruptura — EN 1993-1-8 tab. 6.4 (leff)"
+   ]
+  ],
+  "notas": [],
+  "refs": [
+   "ABNT NBR 8800:2008 — flexão e flambagem lateral com torção",
+   "EN 1993-1-8 tab. 6.4 — mesa sob força concentrada"
+  ],
+  "entrada": {
+   "dispositivo": "garra",
+   "perfil": "W310x52",
+   "L_m": 6,
+   "x_m": 3,
+   "Lb_m": 1.5,
+   "direcao": "vertical",
+   "cap_kgf": 5000,
+   "aco": "ASTM A36",
+   "F_kgf": 943.7255143918227,
+   "viga": {
+    "tipo": "I",
+    "d": 317,
+    "bf": 167,
+    "tf": 13.2,
+    "tw": 7.6
+   }
+  },
+  "F2T": 1887.4510287836454
+ },
+ "pecas": [
+  {
+   "nome": "Manilha 1/2\" tipo âncora, pino roscado",
+   "cap": 2000,
+   "dem": 1887.4510287836454,
+   "fonte": "Crosby G-209 (tipo âncora, pino roscado): CMT de catálogo; ruptura mín. 6 × CMT — NBR 13545"
+  }
+ ],
+ "grampos": null,
+ "notas_pecas": [
+  "Corda: terminal com olhal costurado de fábrica (preferível) ou nó oito duplo; tensionar com o dispositivo do fabricante (sem esticador de rosca)."
+ ],
+ "canto": null,
+ "intermediario": null
+}
