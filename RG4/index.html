@@ -69,7 +69,7 @@ const T_={pt:{dica:"Arraste para girar · role para aproximar",play:"▶ Operaç
  gu:"Guindaste",la:"Lança",ang:"ângulo",cp:"contrapeso",gb:"Carga bruta no gancho",gbI:"carga + acessórios + moitão",ra:"Raio governante",cap:"capacidade",ut:"utilização",
  pa:"Patola mais carregada",placa:"placa",al:"Altura do gancho",nec:"necessária",max:"máxima",item:"Verificação",uso:"Uso",ref:"Referência",
  normal:"ATENDE — IÇAMENTO NORMAL (≤ 75 %)",critico:"ATENDE — IÇAMENTO CRÍTICO (75–85 %): plano detalhado, ART e equipe dedicada",reprovado:"NÃO LIBERA",nao_alcanca:"não alcança",
- tab:"Tabela de carga",pega:"na pega",dest:"no destino",alt:"Altura do gancho (passa o obstáculo)",fl:"Folga lança × borda do obstáculo",nl:"não libera",sol:"Solo sob a placa",lin:"Linga (por perna)",man:"Manilha (por perna)",
+ tab:"Tabela de carga",pega:"na pega",dest:"no destino",alt:"Altura do gancho (passa o obstáculo)",fl:"Folga lança × borda do obstáculo",flat:"Folga lateral carga × obstáculo (descida)",nl:"não libera",sol:"Solo sob a placa",lin:"Linga (por perna)",man:"Manilha (por perna)",
  escolhido:"escolhido",rx:"Raio (m)",cy:"Capacidade (t)",lim:"75 % da tabela",
  rod:"Valores do motor de cálculo Size Engenharia. Tabelas de carga: folhetos públicos dos fabricantes, usados como referência de estudo — o plano executivo usa a tabela, o manual e o software do guindaste efetivamente contratado, conferidos pelo operador e pelo rigger. Memorial completo sob solicitação.",
  ex:"Área isolada"},
@@ -79,7 +79,7 @@ const T_={pt:{dica:"Arraste para girar · role para aproximar",play:"▶ Operaç
  gu:"Crane",la:"Boom",ang:"angle",cp:"counterweight",gb:"Gross hook load",gbI:"load + rigging + hook block",ra:"Governing radius",cap:"capacity",ut:"utilization",
  pa:"Most loaded outrigger",placa:"mat",al:"Hook height",nec:"required",max:"maximum",item:"Check",uso:"Use",ref:"Reference",
  normal:"PASSES — STANDARD LIFT (≤ 75 %)",critico:"PASSES — CRITICAL LIFT (75–85 %): detailed plan, sign-off and dedicated crew",reprovado:"NOT RELEASED",nao_alcanca:"cannot reach",
- tab:"Load chart",pega:"at pick",dest:"at set-down",alt:"Hook height (clears the obstacle)",fl:"Boom clearance to obstacle edge",nl:"not released",sol:"Ground under the mat",lin:"Sling (per leg)",man:"Shackle (per leg)",
+ tab:"Load chart",pega:"at pick",dest:"at set-down",alt:"Hook height (clears the obstacle)",fl:"Boom clearance to obstacle edge",flat:"Side clearance load × obstacle (lowering)",nl:"not released",sol:"Ground under the mat",lin:"Sling (per leg)",man:"Shackle (per leg)",
  escolhido:"selected",rx:"Radius (m)",cy:"Capacity (t)",lim:"75 % of chart",
  rod:"Values from the Size Engenharia calculation engine. Load charts: manufacturers' public brochures, used as study reference — the execution plan uses the chart, manual and software of the crane actually hired, checked by the operator and the rigger. Full calculation report on request.",
  ex:"Exclusion zone"}};
@@ -216,8 +216,8 @@ function aplica(t){const s=estado(t);car.position.x=s.x;car.position.y=.15*s.lev
  const tip=new THREE.Vector3(s.Lc,0,0).applyMatrix4(lanca.matrixWorld);
  const R=Math.hypot(tip.x-s.x,tip.z);const dir=new THREE.Vector3(Math.cos(s.psi),0,-Math.sin(s.psi));
  const hook=new THREE.Vector3(tip.x,s.hk,tip.z);mo.position.set(hook.x,hook.y,hook.z);mo.rotation.y=s.psi;cilSet(cabo,[tip.x,tip.y-.2,tip.z],[hook.x,hook.y+sMo*1.3,hook.z]);
- let cP_;if(s.leva&&!s.solta){cP_=new THREE.Vector3(hook.x,s.hk-HL-dim[1],hook.z);carga.rotation.y=s.psi-psiP;}
- else if(s.solta){cP_=new THREE.Vector3(D.destino[0],D.h_destino,D.destino[1]);carga.rotation.y=dPsi;}
+ let cP_;if(s.leva&&!s.solta){cP_=new THREE.Vector3(hook.x,s.hk-HL-dim[1],hook.z);carga.rotation.y=0;}
+ else if(s.solta){cP_=new THREE.Vector3(D.destino[0],D.h_destino,D.destino[1]);carga.rotation.y=0;}
  else{cP_=new THREE.Vector3(D.pega[0],yCarreta,D.pega[1]);carga.rotation.y=0;}
  carga.position.copy(cP_);carga.updateMatrixWorld(true);
  const lig=t>=T0[5]+DUR[5]*.85&&t<T0[9]+DUR[9]*.7;
@@ -285,6 +285,7 @@ function lado(){const tx=D[LANG];document.getElementById("tit").textContent=tx[0
  let rows=lin(`${t_.tab} — ${t_.pega} (R ${fm(D.Rp,1)} m)`,vp.u,GD.norma_tab)+lin(`${t_.tab} — ${t_.dest} (R ${fm(D.Rd,1)} m)`,vd.u,GD.norma_tab)
   +lin(t_.alt,D.h_nec/VG.h_gancho_max,"ASME B30.5 · NBR ISO 12480-1",`${fm(D.h_nec,1)} / ${fm(VG.h_gancho_max,1)} m`)
   +(vd.folga_lanca!=null?lin(t_.fl,D.folga_min/Math.max(vd.folga_lanca,.01),"NBR ISO 12480-1 · ASME P30.1",`${fm(vd.folga_lanca,1)} m ≥ ${fm(D.folga_min,1)} m`):"")
+  +lin(t_.flat,D.folga_lat_min/Math.max(D.folga_lat,.01),"NBR ISO 12480-1 · ASME P30.1",`${fm(D.folga_lat,2)} m ≥ ${fm(D.folga_lat_min,1)} m`)
   +lin(`${t_.sol} ${fm(so.placa_m,1)} × ${fm(so.placa_m,1)} m`,so.uso,"CIRIA C703 · geotecnia",`${fm(so.p_placa_kPa)} / ${fm(so.padm_kPa)} kPa`)
   +lin(`${t_.lin}: ${fm(lg.F_perna_t,2)} t`,lg.F_perna_t/lg.cinta_t,"EN 1492 · NBR 15637")+lin(`${t_.man}: ${fm(lg.F_perna_t,2)} t`,lg.F_perna_t/lg.manilha_t,"ASME B30.26");
  const comp=D.alts.map(a=>`<tr${a.g===D.g?' style="background:#4a3426"':""}><td>${tr(a.nome)}${a.g===D.g?` <span class="tag" style="background:#C9A84C;color:#2b1d14">${t_.escolhido}</span>`:""}</td><td>${a.L?fm(a.L,1)+" m":"—"}</td><td class="u" style="color:${a.u?cor(a.u):"#c0392b"}">${a.u?fm(a.u*100)+" %"+(a.classe==="reprovado"?" · "+t_.nl:""):t_.nao_alcanca}</td></tr>`).join("");
