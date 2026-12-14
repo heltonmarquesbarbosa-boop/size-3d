@@ -1,0 +1,183 @@
+{
+ "id": "LV5",
+ "cena": "poste",
+ "pt": [
+  "Laje de cobertura — postes chumbados",
+  "Linha corrida de 3 vãos de 8 m sobre postes de 1,2 m chumbados na laje, para 2 trabalhadores."
+ ],
+ "en": [
+  "Concrete roof slab — anchored posts",
+  "3-span continuous line, 8 m spans, on 1.2 m posts anchored to the slab, for 2 workers."
+ ],
+ "vao": 8.0,
+ "nv": 3,
+ "n": 2,
+ "h": 8.0,
+ "linha": {
+  "desc": "Cabo de aço 6x19 AF EIPS 3/8\"",
+  "id": "CA-3/8",
+  "d_mm": 9.5,
+  "fu": 6100,
+  "tipo": "cabo",
+  "flecha": 8.0,
+  "T": 1826.5499006783264,
+  "Fadm": 2440.0,
+  "uso": 0.7485860248681665,
+  "H": 1788.2682197507288,
+  "V": 371.99638962974177,
+  "theta": 11.75110759202622,
+  "P": 744.0,
+  "f1": 0.64,
+  "f3": 1.0127958691220074,
+  "zlq": 7.562795869122007,
+  "parcelas": [
+   [
+    "f3 — flecha dinâmica do cabo",
+    1.0127958691220074
+   ],
+   [
+    "a — talabarte",
+    2.0
+   ],
+   [
+    "b — absorvedor aberto",
+    1.75
+   ],
+   [
+    "c — engate → pés",
+    1.8
+   ],
+   [
+    "d — distância de segurança",
+    1.0
+   ]
+  ]
+ },
+ "anc": {
+  "tipo": "poste",
+  "nome": "Poste (coluna engastada)",
+  "ok": true,
+  "uso": 0.9948055203122946,
+  "linhas": [
+   [
+    "Coluna (base) — Tubo 150×150×6.3",
+    "ELU NBR 8800 (1,5 × carga; fy/1,10)",
+    0.7153050614149545,
+    "NBR 8800 / AISC H3"
+   ],
+   [
+    "Coluna (base) — Tubo 150×150×6.3",
+    "Guia CBIC: resistência ≥ 2 × carga (fy, sem γ)",
+    0.8670364380787329,
+    "NBR 8800 / AISC H3"
+   ],
+   [
+    "Solda coluna × placa (contorno) — penetração total (CJP)",
+    "ELU NBR 8800 (1,5 × carga; fy/1,10)",
+    null,
+    "NBR 8800 6.2.5"
+   ],
+   [
+    "Placa de base + 4 chumbadores (Ø25, placa 25 mm)",
+    "ELU NBR 8800 (1,5 × carga; fy/1,10)",
+    0.9035769857494975,
+    "NBR 8800 6.3.3"
+   ],
+   [
+    "Solda coluna × placa (contorno) — penetração total (CJP)",
+    "Guia CBIC: resistência ≥ 2 × carga (fy, sem γ)",
+    null,
+    "NBR 8800 6.2.5"
+   ],
+   [
+    "Placa de base + 4 chumbadores (Ø25, placa 25 mm)",
+    "Guia CBIC: resistência ≥ 2 × carga (fy, sem γ)",
+    0.9948055203122946,
+    "NBR 8800 6.3.3"
+   ]
+  ],
+  "notas": [
+   "Massa de aço da estrutura: 34 kg",
+   "Deslocamento do ponto de ancoragem: 4 mm",
+   "Cada chumbador precisa resistir (característico): tração 62.8 kN · corte 8.8 kN — escolher no catálogo e ensaiar."
+  ],
+  "refs": [
+   "ABNT NBR 8800:2008 — barras, flexo-compressão, soldas, placa de base",
+   "AISC 360-16 H3-6 — torção de perfis tubulares",
+   "ACI 318-19 cap. 17 — chumbadores (forças por chumbador)",
+   "Guia CBIC/SESI 2017 — ELU com 1,5 × carga e resistência característica ≥ 2 × carga"
+  ],
+  "entrada": {
+   "tipo": "poste",
+   "estrutura": "bandeira",
+   "aco": "ASTM A36",
+   "modo": "linha",
+   "H_kgf": 1788.2682197507288,
+   "V_kgf": 371.99638962974177,
+   "H_m": 1.2,
+   "L_m": 0,
+   "B_m": 0,
+   "col": {
+    "tipo": "ret",
+    "h": 150,
+    "b": 150,
+    "t": 6.3
+   },
+   "braco": {
+    "tipo": "ret",
+    "h": 150,
+    "b": 150,
+    "t": 6.3
+   },
+   "viga": {
+    "tipo": "ret",
+    "h": 150,
+    "b": 150,
+    "t": 6.3
+   },
+   "placa": {
+    "B": 650,
+    "tp": 25,
+    "z": 550,
+    "d": 25,
+    "n_lado": 2,
+    "fub": 415
+   }
+  },
+  "F2T": 3653.0998013566527
+ },
+ "pecas": [
+  {
+   "nome": "Manilha 3/4\" tipo âncora, pino roscado",
+   "cap": 4750,
+   "dem": 3653.0998013566527,
+   "fonte": "Crosby G-209 (tipo âncora, pino roscado): CMT de catálogo; ruptura mín. 6 × CMT — NBR 13545"
+  },
+  {
+   "nome": "Esticador olho-olho forjado 3/4\"",
+   "cap": 2359,
+   "dem": 1826.5499006783264,
+   "fonte": "Crosby HG-228 (olho-olho, forjado): CMT de catálogo; ruptura 5 × CMT"
+  },
+  {
+   "nome": "Sapatilha 3/8\" (olhal do cabo)",
+   "cap": 6100,
+   "dem": 3653.0998013566527,
+   "fonte": "NBR 11900-1 — acompanha a ruptura do cabo"
+  }
+ ],
+ "grampos": {
+  "qtd": 3,
+  "min": 2,
+  "espac_mm": 57,
+  "torque_Nm": 61,
+  "retorno_mm": 165,
+  "fonte": "Crosby G-450 (grampo pesado forjado): nº mínimo, retorno e torque por bitola; espaçamento 6 × Ø / NBR 11099; Size adota mínimo + 1"
+ },
+ "notas_pecas": [],
+ "canto": null,
+ "intermediario": {
+  "n": 2,
+  "V": 744.0
+ }
+}
