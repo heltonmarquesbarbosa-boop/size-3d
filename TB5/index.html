@@ -268,6 +268,7 @@ if(TIPO==="calc"){
  const st=document.createElement("style");st.textContent=`.calc{position:absolute;right:12px;bottom:58px;width:272px;background:rgba(43,29,20,.92);border:1px solid #c9a84c;border-radius:10px;padding:10px 12px;color:#f6f1e7;font:12px "Segoe UI",Arial;z-index:4}
  .calc label{display:block;margin:7px 0 0}.calc label b{float:right;color:#e3c06a}.calc input{width:100%;accent-color:#c9a84c;margin:3px 0 0}.calc .nps{display:flex;gap:4px;margin-top:4px}.calc .nps button{flex:1;padding:4px 0;border:1px solid #c9a84c;background:transparent;color:#f6f1e7;border-radius:5px;cursor:pointer;font:600 11px "Segoe UI",Arial}
  .calc .nps button.on{background:#c9a84c;color:#2b1d14}.calc .res{margin-top:9px;border-top:1px solid rgba(201,168,76,.4);padding-top:8px;line-height:1.55}.calc .res big{display:block;font:800 19px "Segoe UI",Arial;color:#e3c06a}.calc .res .no{color:#ff8a7a}
+ .calc.cmp{width:226px;font-size:11px;padding:7px 9px}.calc.cmp .res big{font-size:16px}.calc.cmp label{margin-top:4px}
  @media(max-width:860px){.calc{left:12px;right:12px;width:auto;bottom:56px;padding:8px 10px}.calc .res{line-height:1.35}}`;document.head.appendChild(st);
  const L_=LANG==="pt"?{d:"Diâmetro",p:"Pressão",t:"Temperatura",c:"Corrosão",ne:"Nenhum schedule da tabela atende — parede especial ou material mais forte",tp:"pressão",tm:"mínima",pm:"PMTA",fl:"Flange",nf:"acima da classe 600",s:"S admissível",pr:"precisa ≥"}
   :{d:"Size",p:"Pressure",t:"Temperature",c:"Corrosion",ne:"No schedule in the table works — special wall or stronger material",tp:"pressure",tm:"minimum",pm:"MAWP",fl:"Flange",nf:"above class 600",s:"Allowable S",pr:"needs ≥"};
@@ -329,7 +330,8 @@ function gauge(fase,t){const g=X.gauge[fase];elG.style.opacity=g?1:0;if(!g)retur
 const cB={p:new THREE.Vector3(),t:new THREE.Vector3()},_T=new THREE.Vector3(),_P=new THREE.Vector3();
 function vistaDe(i,out){const [tg,az,el,d]=CAMS[i];out.t.set(...tg);out.p.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(d*(cam.aspect<1?1.5:1)).add(out.t);}
 function enquadra(){vistaDe(0,cB);ctl.target.copy(cB.t);cam.position.copy(cB.p);ctl.update();sujo=true;}
-function tam(){sujo=true;const w=box.clientWidth,h=box.clientHeight;ren.setSize(w,h);lab.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
+function tam(){sujo=true;const w=box.clientWidth,h=box.clientHeight;ren.setSize(w,h);lab.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();
+ if(TIPO==="calc"){const pc=document.querySelector(".calc"),off=w>620&&!matchMedia("(max-width:860px)").matches?Math.min(170,w*.2):0;if(pc)pc.classList.toggle("cmp",w<760);if(off)cam.setViewOffset(w,h,off,0,w,h);else cam.clearViewOffset();}}
 addEventListener("resize",()=>{tam();enquadra();});tam();enquadra();
 let tempo=Q.has("t")?Math.min(TT,parseFloat(Q.get("t"))):0,tocando=!Q.has("t"),ult=performance.now();
 let auto=(!Q.has("t")&&Q.get("ui")!=="0")||Q.get("auto")==="1",camMov=auto,snap=Q.has("t");
