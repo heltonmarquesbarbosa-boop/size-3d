@@ -385,6 +385,10 @@ const cq=Q.get("cam")||"";if(cq.includes("A")){cA=true;vis(gA,true);}if(cq.inclu
 lado();ferr();
 
 
+
+
+
+
 /*<UI_COMUM>*/
 /* Bloco comum Size Engenharia — linha do tempo clicável com capítulos, botão Rótulos (todos), rótulo clicável com cartão explicativo.
    Injetado no fim do <script type="module"> dos moldes (rigging, tubulação, linha de vida). Usa: tempo, tocando, TT, T0, sujo, lab, ferr, LANG. */
@@ -459,6 +463,72 @@ lab.domElement.addEventListener("click",ev=>{const r=ev.target.closest(".rot");i
  cena.appendChild(c);const b=cena.getBoundingClientRect(),rr=r.getBoundingClientRect();let x=rr.left-b.left,y=rr.bottom-b.top+8;x=Math.min(x,b.width-c.offsetWidth-10);if(y+c.offsetHeight>b.height-70)y=rr.top-b.top-c.offsetHeight-8;
  c.style.left=Math.max(8,x)+"px";c.style.top=Math.max(8,y)+"px";c.querySelector(".x").onclick=fecha;cart=c;});
 cena.addEventListener("pointerdown",ev=>{if(cart&&!cart.contains(ev.target)&&!ev.target.closest(".rot"))fecha();});
+/* ---------- chamada para ação no painel (WhatsApp público da Size + página de orçamento) ---------- */
+{const cc=document.createElement("style");cc.textContent=`.ctaSZ{margin:12px 0 4px;padding:11px 12px;border-radius:10px;background:linear-gradient(135deg,rgba(201,168,76,.22),rgba(201,168,76,.08));border:1px solid #c9a84c;color:#f6f1e7}
+ .ctaSZ b{display:block;color:#e3c06a;font-size:14px;margin-bottom:3px}.ctaSZ p{margin:0 0 9px;font-size:12px;line-height:1.4;color:#e8dcc8}.ctaSZ .bs{display:flex;gap:8px;flex-wrap:wrap}
+ .ctaSZ a{flex:1;min-width:120px;text-align:center;padding:8px 10px;border-radius:7px;font:700 12px "Segoe UI",Arial;text-decoration:none}.ctaSZ a.w{background:#25a55a;color:#fff}.ctaSZ a.o{background:transparent;color:#e3c06a;border:1px solid #c9a84c}`;document.head.appendChild(cc);
+ const tit=()=>(document.getElementById("tit")||{}).textContent||document.title;
+ const poe=()=>{const se=document.querySelector("#lado .selo");if(!se||se.parentElement.querySelector(".ctaSZ"))return;const d=document.createElement("div");d.className="ctaSZ";
+  const msg=EN?`Hello! I saw the 3D study "${tit()}" in the Size Engenharia portfolio and I would like a study like this for my project.`:`Olá! Vi o estudo 3D "${tit()}" no portfólio da Size Engenharia e quero um estudo assim para a minha obra.`;
+  d.innerHTML=EN?`<b>Want this study for your project?</b><p>We calculate, model and deliver the report with drawings — the same engine you just saw.</p><div class="bs"><a class="w" target="_blank" rel="noopener" href="https://wa.me/5584998572712?text=${encodeURIComponent(msg)}">WhatsApp</a><a class="o" target="_blank" rel="noopener" href="https://sizengenharia.com/solicitar-orcamento/">Request a quote</a></div>`
+   :`<b>Quer este estudo para a sua obra?</b><p>A Size calcula, modela e entrega o memorial com desenhos — com o mesmo motor que você acabou de ver.</p><div class="bs"><a class="w" target="_blank" rel="noopener" href="https://wa.me/5584998572712?text=${encodeURIComponent(msg)}">WhatsApp</a><a class="o" target="_blank" rel="noopener" href="https://sizengenharia.com/solicitar-orcamento/">Solicitar orçamento</a></div>`;
+  se.after(d);};poe();setInterval(poe,1500);}
+/* ---------- unidades SI ⇄ US (converte rótulos, painel, mostrador e fase na tela; o cálculo continua em SI) ---------- */
+{const Qs=new URLSearchParams(location.search);let US=Qs.get("u")==="us"||(Qs.get("u")!=="si"&&(()=>{try{return localStorage.getItem("szUn")==="us";}catch(e){return false;}})());
+ const dec=EN?".":",",mil=EN?",":".";
+ const num=s=>parseFloat(s.split(mil).join("").replace(dec,"."));
+ const out=(v,c)=>{const a=Math.abs(v);const cd=c!=null?c:a>=100?0:a>=10?1:2;return v.toLocaleString(EN?"en-US":"pt-BR",{minimumFractionDigits:cd,maximumFractionDigits:cd});};
+ const U=[["kgf/m²",v=>[v*.204816,"lbf/ft²"]],["kgf/m",v=>[v*.671969,"lbf/ft"]],["kg/m",v=>[v*.671969,"lb/ft"]],["m³/h",v=>[v*4.40287,"gpm"]],["m/s",v=>[v*3.28084,"ft/s"]],["kgf",v=>[v*2.20462,"lbf"]],["kN",v=>[v*.224809,"kip"]],
+  ["MPa",v=>[v*.145038,"ksi"]],["kPa",v=>[v*.145038,"psi"]],["bar",v=>[v*14.5038,"psi"]],["°C",v=>[v*1.8+32,"°F",0]],["mm",v=>[v/25.4,"in"]],["kWh",null],["m",v=>[v*3.28084,"ft"]],["t",v=>[v*1.10231,"US ton"]]];
+ const un=U.map(x=>x[0].replace(/[.*+?^${}()|[\]\\/]/g,"\\$&")).join("|");
+ const RX=new RegExp(`(-?\\d{1,3}(?:\\${mil}\\d{3})*(?:\\${dec}\\d+)?|-?\\d+(?:\\${dec}\\d+)?)(\\s?)(${un})(?![A-Za-zÀ-ÿ²³/])`,"g");
+ const NB=`(-?\\d{1,3}(?:\\${mil}\\d{3})*(?:\\${dec}\\d+)?|-?\\d+(?:\\${dec}\\d+)?)`;
+ const RX2=new RegExp(`${NB}(\\s?[/×]\\s?)${NB}(\\s?)(${un})(?![A-Za-zÀ-ÿ²³/])`,"g");
+ const conv=s=>s.replace(RX2,(m,n1,sep,n2,sp,u)=>{const f=U.find(x=>x[0]===u)[1];if(!f)return m;const [v1,,c1]=f(num(n1)),[v2,u2,c2]=f(num(n2));return out(v1,c1)+sep+out(v2,c2)+" "+u2;})
+  .replace(RX,(m,n,sp,u,o,S)=>{const f=U.find(x=>x[0]===u)[1];if(!f)return m;if(u==="t"&&/(guindaste|crane|todo-terreno|all-terrain|grua)[^\d]{0,14}$/i.test(S.slice(0,o)))return m;const [v,u2,cd]=f(num(n));return out(v,cd)+" "+u2;});
+ const alvo=n=>{const e=n.nodeType===3?n.parentElement:n;return e&&!e.closest(".grafSZ,.ctaSZ,script,style,button,input,svg")&&e.closest(".rot,#lado,#gauge,#fase,.fase,.gauge,.calc .res,.calc label,.cartaoR,.dicaT");};
+ const trata=t=>{if(!alvo(t))return;if(US){if(t.__c===t.data)return;t.__o=t.data;const c=conv(t.data);t.__c=c;if(c!==t.data)t.data=c;}};
+ const varre=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(US)trata(n);else if(n.__o!=null&&n.data===n.__c){n.data=n.__o;n.__c=null;}}};
+ new MutationObserver(ms=>{if(!US)return;for(const m of ms){if(m.type==="characterData")trata(m.target);else m.addedNodes.forEach(a=>a.nodeType===3?trata(a):varre(a));}}).observe(document.body,{subtree:true,childList:true,characterData:true});
+ const lg=document.getElementById("len");if(lg){const b=document.createElement("button");b.id="lun";const pinta=()=>{b.textContent=US?"US":"SI";b.className=US?"on":"";b.title=EN?"Units: SI / US customary":"Unidades: SI / americanas";};pinta();
+  b.onclick=()=>{US=!US;try{localStorage.setItem("szUn",US?"us":"si");}catch(e){}pinta();varre(document.body);sujo=true;};lg.after(b);}
+ if(US)setTimeout(()=>varre(document.body),300);}
+/* ---------- gráfico 2D sincronizado (o molde define globalThis.SZG = {def(fase,t) → {chave,tit,x,y,linhas,hl,barras,pt,cur,nota}}) ---------- */
+const GZ=globalThis.SZG;
+if(GZ){
+ const cs=document.createElement("style");cs.textContent=`.grafSZ{position:absolute;left:12px;bottom:110px;width:318px;background:rgba(43,29,20,.92);border:1px solid #c9a84c;border-radius:10px;padding:3px 4px 2px;z-index:3;pointer-events:none;transition:opacity .45s;opacity:0}
+ .grafSZ svg{display:block;width:100%;height:auto;font-family:"Segoe UI",Arial}.grafSZ .nt{color:#c9b79f;font:10px "Segoe UI",Arial;padding:0 4px 2px;line-height:1.25}
+ @media(max-width:860px){.grafSZ{width:min(300px,calc(100% - 24px))}}`;document.head.appendChild(cs);
+ const gd=document.createElement("div");gd.className="grafSZ";cena.appendChild(gd);
+ const W_=320,H_=188,pl=44,pr=12,pt_=36,pb=30;let gOn=!matchMedia("(max-width:860px)").matches,chaveG="",dAt=null;
+ const sx=(x,d)=>pl+(x-d.x[0])/(d.x[1]-d.x[0])*(W_-pl-pr);
+ const sy=(y,d)=>{const h=H_-pt_-pb;if(d.log){const a=Math.log10(d.y[0]),b=Math.log10(d.y[1]);return H_-pb-(Math.log10(Math.max(y,d.y[0]))-a)/(b-a)*h;}return H_-pb-(y-d.y[0])/(d.y[1]-d.y[0])*h;};
+ const passo=r=>{const e=10**Math.floor(Math.log10(r)),m=r/e;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*e;};const fmt=v=>Math.abs(v)>=100?Math.round(v).toLocaleString(EN?"en-US":"pt-BR"):Number(v).toLocaleString(EN?"en-US":"pt-BR",{maximumFractionDigits:Math.abs(v)<1?2:1});
+ function monta(d){let s=`<svg viewBox="0 0 ${W_} ${H_}"><text x="8" y="16" fill="#e3c06a" font-size="12" font-weight="700">${d.tit}</text>`;
+  const ty=d.log?(()=>{const r=[];for(let e=Math.ceil(Math.log10(d.y[0]));e<=Math.floor(Math.log10(d.y[1]));e++)r.push(10**e);return r;})():(()=>{const st=passo((d.y[1]-d.y[0])/4),r=[];for(let v=Math.ceil(d.y[0]/st)*st;v<=d.y[1]+1e-9;v+=st)r.push(v);return r;})();
+  ty.forEach(v=>{const y=sy(v,d);s+=`<line x1="${pl}" x2="${W_-pr}" y1="${y}" y2="${y}" stroke="#f6f1e7" stroke-opacity=".12"/><text x="${pl-5}" y="${y+3.5}" fill="#c9b79f" font-size="9.5" text-anchor="end">${fmt(v)}</text>`;});
+  if(!d.barras){(()=>{const st=passo((d.x[1]-d.x[0])/5),r=[];for(let v=Math.ceil(d.x[0]/st)*st;v<=d.x[1]+1e-9;v+=st)r.push(v);return r;})().forEach(v=>{const x=sx(v,d);s+=`<text x="${x}" y="${H_-pb+13}" fill="#c9b79f" font-size="9.5" text-anchor="middle">${fmt(v)}</text>`;});}
+  s+=`<text x="${W_-pr}" y="${H_-4}" fill="#c9b79f" font-size="9.5" text-anchor="end">${d.xl||""}</text><text x="8" y="${pt_-8}" fill="#c9b79f" font-size="9.5">${d.yl||""}</text>`;
+  s+=`<line x1="${pl}" x2="${pl}" y1="${pt_}" y2="${H_-pb}" stroke="#c9a84c" stroke-opacity=".6"/><line x1="${pl}" x2="${W_-pr}" y1="${H_-pb}" y2="${H_-pb}" stroke="#c9a84c" stroke-opacity=".6"/>`;
+  (d.hl||[]).forEach(h=>{const y=sy(h.y,d);if(y<pt_-2||y>H_-pb+1)return;s+=`<line x1="${pl}" x2="${W_-pr}" y1="${y}" y2="${y}" stroke="${h.cor}" stroke-width="1.3" stroke-dasharray="5 3"/><text x="${pl+4}" y="${y-3}" fill="${h.cor}" font-size="9.5" text-anchor="start" font-weight="600">${h.txt}</text>`;});
+  if(d.barras){const n=d.barras.length,bw=(W_-pl-pr)/n;d.barras.forEach((b,i)=>{const x=pl+i*bw+bw*.18,y=sy(b.v,d),y0=H_-pb;s+=`<rect x="${x}" y="${y}" width="${bw*.64}" height="${Math.max(1,y0-y)}" rx="2" fill="${b.cor}" fill-opacity="${b.dest===false?.35:1}" stroke="${b.dest?"#f6f1e7":"none"}" stroke-width="1.5"/>
+   <text x="${x+bw*.32}" y="${y-4}" fill="#f6f1e7" font-size="9.5" text-anchor="middle" font-weight="700">${fmt(b.v)}</text><text x="${x+bw*.32}" y="${H_-pb+12}" fill="${b.dest?"#e3c06a":"#c9b79f"}" font-size="9.5" text-anchor="middle" font-weight="${b.dest?700:400}">${b.nome}</text>`;});}
+  let legX=0;(d.linhas||[]).forEach(l=>{const p=l.pts.map(([x,y])=>`${sx(x,d).toFixed(1)},${sy(y,d).toFixed(1)}`).join(" ");s+=`<polyline points="${p}" fill="none" stroke="${l.cor}" stroke-width="${l.w||2}" stroke-linejoin="round"${l.tr?` stroke-dasharray="${l.tr}"`:""}/>`;
+   if(l.nome){s+=`<text x="${W_-pr-legX}" y="${pt_-8}" fill="${l.cor}" font-size="10" font-weight="700" text-anchor="end">■ ${l.nome}</text>`;legX+=l.nome.length*5.6+22;}});
+  s+=`<line id="gC" y1="${pt_}" y2="${H_-pb}" stroke="#f6f1e7" stroke-width="1.2" stroke-opacity=".7" visibility="hidden"/><circle id="gP" r="4.5" fill="#f6f1e7" stroke="#2b1d14" stroke-width="1.5" visibility="hidden"/><text id="gT" font-size="10.5" font-weight="700" fill="#f6f1e7" visibility="hidden"></text></svg>`;
+  if(d.nota)s+=`<div class="nt">${d.nota}</div>`;gd.innerHTML=s;}
+ const faseG=t=>{try{for(let i=0;i<T0.length-1;i++)if(t<T0[i+1])return i;return T0.length-2;}catch(e){return 0;}};
+ (function laco(){requestAnimationFrame(laco);const f=faseG(tempo);const d=GZ.def(f,tempo);const vis=gOn&&!!d;gd.style.opacity=vis?1:0;if(!d)return;dAt=d;
+  if(d.chave!==chaveG){chaveG=d.chave;monta(d);if(d.pos==="topo"){gd.style.top="46px";gd.style.bottom="auto";}else{gd.style.top="";posG();}}const c=gd.querySelector("#gC"),p=gd.querySelector("#gP"),tx=gd.querySelector("#gT");const k=d.cur;
+  if(k&&k.x!=null){const x=sx(Math.min(d.x[1],Math.max(d.x[0],k.x)),d);c.setAttribute("x1",x);c.setAttribute("x2",x);c.setAttribute("visibility","visible");
+   if(k.y!=null){const y=sy(k.y,d);p.setAttribute("cx",x);p.setAttribute("cy",y);p.setAttribute("fill",k.cor||"#f6f1e7");p.setAttribute("visibility","visible");
+    if(k.txt){tx.textContent=k.txt;const dir=x>W_*.62;tx.setAttribute("x",dir?x-8:x+8);tx.setAttribute("y",Math.max(pt_+10,y-7));tx.setAttribute("text-anchor",dir?"end":"start");tx.setAttribute("visibility","visible");}else tx.setAttribute("visibility","hidden");}
+   else{p.setAttribute("visibility","hidden");tx.setAttribute("visibility","hidden");}}else{c.setAttribute("visibility","hidden");p.setAttribute("visibility","hidden");tx.setAttribute("visibility","hidden");}})();
+ function posG(){const l=document.querySelector(".linha_t");if(dAt&&dAt.pos==="topo")return;if(l)gd.style.bottom=(parseFloat(l.style.bottom||getComputedStyle(l).bottom)+22)+"px";}
+ const ferr2=ferr;ferr=function(){ferr2.apply(this,arguments);const f=document.getElementById("ferr");if(!f)return;let b=f.querySelector('[data-c="G"]');
+  if(!b){b=document.createElement("button");b.dataset.c="G";b.textContent=EN?"📈 Chart":"📈 Gráfico";const r=f.querySelector('[data-c="R"]');r?f.insertBefore(b,r.nextSibling):f.appendChild(b);}
+  b.className="bt "+(gOn?"on":"");b.onclick=ev=>{ev.stopPropagation();gOn=!gOn;sujo=true;ferr();};posG();};
+ addEventListener("resize",()=>setTimeout(posG,50));ferr();}
 })();
 /*</UI_COMUM>*/
 </script></body></html>
