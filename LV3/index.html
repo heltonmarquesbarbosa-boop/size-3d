@@ -10,11 +10,16 @@ header .marca{font-weight:800;letter-spacing:3px;color:var(--ouro)}header h1{fon
 .lang button.on{background:var(--ouro);color:var(--cafe)}
 main{display:grid;grid-template-columns:minmax(0,1fr) 370px;height:calc(100% - 50px)}
 #cena{position:relative;background:radial-gradient(circle at 50% 35%,#f3ede2,#d6ccbb);min-height:0;min-width:0;overflow:hidden}
-#cena canvas{display:block}
-.ferr{position:absolute;left:12px;bottom:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap}
+#cena canvas{display:block}#cena::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 140px rgba(20,12,6,.25)}
+.fase{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:rgba(43,29,20,.9);color:var(--creme);border:1px solid var(--ouro);border-radius:20px;padding:6px 16px;font-size:13.5px;font-weight:600;white-space:nowrap;z-index:2}.fase b{color:var(--ouro)}
+.gauge{position:absolute;right:12px;top:52px;width:168px;background:rgba(43,29,20,.9);border:1px solid var(--ouro);border-radius:12px;padding:8px 10px 10px;text-align:center;color:var(--creme);transition:opacity .5s;pointer-events:none;z-index:2}
+.gauge small{display:block;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--ouro)}.gauge .gt{font-size:12px;margin-top:2px}
+.gauge .gb{height:8px;border-radius:4px;background:#4a3426;margin-top:6px;overflow:hidden;position:relative}.gauge .gb i{display:block;height:100%}.gauge .gb s{position:absolute;top:0;bottom:0;width:1px;background:rgba(246,241,231,.55)}
+.linha_t{position:absolute;left:12px;right:12px;bottom:58px;height:5px;background:rgba(43,29,20,.35);border-radius:3px;overflow:hidden;z-index:2}.linha_t i{display:block;height:100%;background:var(--ouro)}
+.ferr{position:absolute;left:12px;bottom:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;z-index:2}
 .bt{background:var(--cafe2);color:var(--creme);border:1px solid var(--ouro);border-radius:6px;padding:8px 12px;cursor:pointer;font-size:13px}
 .bt:hover{background:var(--cafe3)}.bt.on{background:var(--ouro);color:var(--cafe);font-weight:700}
-.dica{position:absolute;left:12px;top:10px;color:#5a4636;font-size:12px;right:12px}
+.dica{position:absolute;left:12px;top:52px;color:#5a4636;font-size:12px;right:12px}
 .rot{font:600 11.5px "Segoe UI",Arial;color:#2b1d14;background:rgba(246,241,231,.92);border:1px solid #c9a84c;border-radius:5px;padding:2px 6px;white-space:nowrap;pointer-events:none}
 .rot.f{color:#fff;background:rgba(192,57,43,.92);border-color:#7a1f14}.rot.z{background:rgba(43,29,20,.88);color:#f6f1e7;border-color:#c9a84c}
 .rot.ok{background:rgba(63,155,90,.95);color:#fff;border-color:#215c34}
@@ -36,13 +41,13 @@ ul{margin:0;padding-left:18px;font-size:12px;line-height:1.55}
 .rod{font-size:11px;color:#a8957f;margin-top:16px;line-height:1.5}
 @media(max-width:860px){html,body{height:auto;overflow-x:hidden}main{grid-template-columns:minmax(0,1fr);grid-template-rows:58vh auto;height:auto}
 aside{border-left:0;border-top:1px solid #6b4e35;min-width:0;padding:12px}#cena{height:58vh}header{padding:8px 10px;gap:8px}header h1{font-size:12.5px;line-height:1.25}
-.lang{flex:none;white-space:nowrap}.dica{display:none}.ferr{left:8px;right:8px;bottom:8px;gap:5px}.bt{padding:6px 8px;font-size:11.5px}
+.lang{flex:none;white-space:nowrap}.dica{display:none}.fase{font-size:11.5px;padding:4px 10px;top:8px;max-width:92%;overflow:hidden;text-overflow:ellipsis}.gauge{width:122px;top:40px;right:6px;padding:5px 6px 7px}.linha_t{bottom:46px;left:8px;right:8px}.ferr{left:8px;right:8px;bottom:8px;gap:5px}.bt{padding:6px 8px;font-size:11.5px}
 .num{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.num div{min-width:0;overflow-wrap:anywhere}.num b{font-size:15px}td{overflow-wrap:anywhere}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
 <header><span class="marca">SIZE</span><h1 id="tit">…</h1><div class="lang"><button id="lpt">PT</button> <button id="len">EN</button></div></header>
-<main><div id="cena"><div class="dica" id="dica"></div>
+<main><div id="cena"><div class="fase" id="fase"></div><div class="gauge" id="gauge" style="opacity:0"></div><div class="dica" id="dica"></div><div class="linha_t"><i id="prog"></i></div>
 <div class="ferr" id="ferr"></div></div>
 <aside id="lado"></aside></main>
 <script type="module">
@@ -51,6 +56,7 @@ import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 import {DRACOLoader} from "three/addons/loaders/DRACOLoader.js";
 import {CSS2DRenderer,CSS2DObject} from "three/addons/renderers/CSS2DRenderer.js";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
 const Q=new URLSearchParams(location.search),V=Q.get("v")||"1";let LANG=Q.get("lang")==="en"?"en":"pt";
 const D=await (await fetch("dados.json?v="+V)).json();
 const PETE_E=await (await fetch("../pete/pete_em_pe.json?v="+V)).json(),PETE_S=await (await fetch("../pete/pete_suspenso.json?v="+V)).json();
@@ -82,11 +88,12 @@ const a_=par[1][1],b_=par[2][1];
 
 /* ---------- cena ---------- */
 const box=document.getElementById("cena");
-const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.shadowMap.enabled=true;box.appendChild(ren.domElement);
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.0;box.appendChild(ren.domElement);
+if(Q.get("ui")==="0"){const st=document.createElement("style");st.textContent=".fase,.gauge,.ferr,.linha_t,.dica{display:none!important}";document.head.appendChild(st);}
 const lab=new CSS2DRenderer();lab.domElement.style.cssText="position:absolute;top:0;left:0;pointer-events:none";box.appendChild(lab.domElement);
 const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,0.1,400);
-const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;
-sc.add(new THREE.HemisphereLight(0xfff6e6,0x8a7a66,1.05));const sol=new THREE.DirectionalLight(0xffffff,1.6);sol.position.set(-12,24,18);sol.castShadow=true;
+const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;sc.environment=new THREE.PMREMGenerator(ren).fromScene(new RoomEnvironment(),.04).texture;let sujo=true;const setH=(el,h_)=>{if(el._h!==h_){el._h=h_;el.innerHTML=h_;}};
+sc.add(new THREE.HemisphereLight(0xfff6e6,0x8a7a66,.6));const sol=new THREE.DirectionalLight(0xffffff,1.6);sol.position.set(-12,24,18);sol.castShadow=true;
 sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-40,right:40,top:40,bottom:-40});sc.add(sol);
 const vis=(g,v)=>{g.visible=v;g.traverse(o=>{if(o.isCSS2DObject)o.visible=v;});};
 const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.15},o));
@@ -152,15 +159,30 @@ for(const x of [0,Ltot]){const m=new THREE.Mesh(new THREE.TorusGeometry(.05,.014
 /* ---------- personagem ---------- */
 const ld=new GLTFLoader();const dr=new DRACOLoader();dr.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/");ld.setDRACOLoader(dr);
 const carrega=u=>new Promise(r=>ld.load(u,g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;}});r(g.scene);}));
-const xm=vao/2,yA=h-f3-a_-b_;let pE=null,pS=null,talE=null;
-const gS=new THREE.Group();sc.add(gS);gS.visible=false;
-cil([xm,h-f3,zl],[xm,h-f3-a_,zl+.15],.018,M(0x1f5fa8),gS);cil([xm,h-f3-a_,zl+.15],[xm,yA,zl+.35],.05,M(0x2b2b2b),gS);
-const yC=h-4*f1*((xm-.6)/vao)*(1-(xm-.6)/vao);
-carrega("../pete/pete_em_pe.glb?v="+V).then(o=>{pE=o;pE.rotation.y=Math.PI/2;pE.position.set(xm-.6,yw,-.62);sc.add(pE);
- const g=new THREE.Vector3(...PETE_E.argola).applyAxisAngle(new THREE.Vector3(0,1,0),Math.PI/2).add(pE.position);
- talE=cil([g.x,g.y,g.z],[xm-.6,yC,zl],.018,M(0x1f5fa8));pE.visible=talE.visible=tAlvo<.5;});
-carrega("../pete/pete_suspenso.glb?v="+V).then(o=>{pS=o;pS.rotation.y=Math.PI/2;
- const g=new THREE.Vector3(...PETE_S.argola).applyAxisAngle(new THREE.Vector3(0,1,0),Math.PI/2);pS.position.set(xm-g.x,yA-g.y,zl+.35-g.z);sc.add(pS);pS.visible=tAlvo>.5;});
+const xm=vao/2,yA=h-f3-a_-b_;let pE=null,pS=null;
+const TAL=M(0x1f5fa8,{roughness:.6}),ABS=M(0x2b2b2b,{roughness:.7}),ABSO=M(0xe0bf1f,{roughness:.6,emissive:0x221a00});
+const UP_=new THREE.Vector3(0,1,0),_a=new THREE.Vector3(),_b=new THREE.Vector3();
+function liga(o,a,b){_a.copy(a);_b.copy(b);const l=Math.max(_a.distanceTo(_b),1e-4);o.position.copy(_a).add(_b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(UP_,_b.sub(_a).normalize());o.scale.set(1,l,1);}
+const tal=cil([0,0,0],[0,1,0],.018,TAL),absC=cil([0,0,0],[0,1,0],.055,ABS),absF=cil([0,0,0],[0,1,0],.03,ABSO);absF.visible=false;
+const argE=new THREE.Vector3(...PETE_E.argola).applyAxisAngle(UP_,Math.PI/2),argS=new THREE.Vector3(...PETE_S.argola).applyAxisAngle(UP_,Math.PI/2);
+const semTal=o=>{o.traverse(m=>{if(["talabarte_base","Cylinder","talabarte_perna","Torus.001"].includes(m.name))m.visible=false;});return o;};
+carrega("../pete/pete_em_pe.glb?v="+V).then(o=>{pE=semTal(o);pE.rotation.y=Math.PI/2;sc.add(pE);sujo=true;});
+carrega("../pete/pete_suspenso.glb?v="+V).then(o=>{pS=semTal(o);pS.rotation.y=Math.PI/2;pS.visible=false;sc.add(pS);sujo=true;});
+const yLinha=x=>{const u=Math.min(1,Math.max(0,x/vao));return h-4*f1*u*(1-u);};
+const rF=rot("","f",xm+.5,h-1,.6),rQ=rot("","z",xm-1.2,yw+.3,.4);rF.visible=rQ.visible=false;
+const yR2=h-f1-a_-.25;
+/* posição do anel dorsal, do ponto na linha e do absorvedor em cada instante */
+function pose(t,f,u,bounce){const R=new THREE.Vector3(),C=new THREE.Vector3();let b=.25,emPe=true,tilt=0,xw=xm-.3;
+ if(f===0){xw=lerp(xm-3.6,xm-.3,ease(u));}
+ if(f<=1){tilt=f===1?ease(u)*.55:0;const pz=f===1?lerp(-.62,-.3,ease(u)):-.62;
+  if(pE){pE.position.set(xw,yw,pz);pE.rotation.set(tilt,Math.PI/2,0,"XYZ");pE.updateMatrixWorld(true);}
+  R.copy(argE).applyAxisAngle(new THREE.Vector3(1,0,0),tilt).add(new THREE.Vector3(xw,yw,pz));C.set(xw,yLinha(xw),zl);}
+ else{emPe=false;const R1=new THREE.Vector3(xm-.3,yw+argE.y*.9,-.1).add(new THREE.Vector3(argE.x,0,0)),R2=new THREE.Vector3(xm,yR2,.35),R3=new THREE.Vector3(xm,yA,.35);
+  if(f===2){R.lerpVectors(R1,R2,u*u);}else if(f===3){R.lerpVectors(R2,R3,1-(1-u)*(1-u));b=lerp(.25,b_,1-(1-u)*(1-u));}else{R.copy(R3);b=b_;R.y+=bounce;}
+  const tq=f===2?0:f===3?1-(1-u)*(1-u):1+bounce*.4;C.set(xm,h-lerp(f1,f3,tq),zl);}
+ return {R,C,b,emPe};}
+const lerp=(a,b,u)=>a+(b-a)*u,ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
+const xz_dummy=0;
 /* ---------- camada ZLQ ---------- */
 const gZ=new THREE.Group();sc.add(gZ);const CZ=[0xd4af37,0x1f5fa8,0x2b2b2b,0x9aa4ad,0x6b5230];let yy=h,xz=xm+1.3;
 par.forEach((p,i)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(.18,p[1],.18),M(CZ[i],{roughness:.5}));o.position.set(xz,yy-p[1]/2,zl+.35);gZ.add(o);
@@ -185,16 +207,62 @@ function enquadra(){const sp=BB.getBoundingSphere(new THREE.Sphere()),vf=cam.fov
  ctl.target.copy(sp.center);cam.position.copy(sp.center).addScaledVector(dir,dist);cam.near=dist/50;cam.far=dist*6;cam.updateProjectionMatrix();ctl.update();}
 function tam(){const w=box.clientWidth,hh=box.clientHeight;ren.setSize(w,hh);lab.setSize(w,hh);cam.aspect=w/hh;cam.updateProjectionMatrix();}
 addEventListener("resize",()=>{tam();enquadra();});tam();enquadra();
-let tA=0,tAlvo=0;
-(function loop(){requestAnimationFrame(loop);if(Math.abs(tA-tAlvo)>1e-3){tA+=(tAlvo-tA)*.12;desenhaLinha(tA);const q=tA>.5;gS.visible=q;if(pS)pS.visible=q;if(pE)pE.visible=!q;if(talE)talE.visible=!q;}
- ctl.update();ren.render(sc,cam);lab.render(sc,cam);})();
+/* ---------- linha do tempo ---------- */
+const FT=LANG==="pt"?["Trabalhando — conectado à linha de vida","Desequilíbrio na borda","Queda livre (câmera lenta) — o talabarte estica","Absorvedor abre e o cabo deflete","Queda retida — o corpo oscila e para",
+ "Forças nas ancoragens","Zona livre de queda: sobra folga até o piso","Resgate imediato — plano de resgate (NR-35)"]
+:["Working — tied off to the lifeline","Loss of balance at the edge","Free fall (slow motion) — the lanyard goes taut","Absorber deploys and the cable deflects","Fall arrested — the body swings and stops",
+ "Forces on the anchorages","Fall clearance: margin left to the floor","Prompt rescue — rescue plan (NR-35)"];
+const DUR=[3.5,1.4,1.3,2.0,2.6,3.6,3.6,3.0],T0=[0];for(const d of DUR)T0.push(T0[T0.length-1]+d);const TT=T0[T0.length-1];
+const faseDe=t=>{for(let i=0;i<DUR.length;i++)if(t<T0[i+1])return i;return DUR.length-1;};
+const GTX=LANG==="pt"?{tr:"Tração no cabo",zl:"Zona livre usada",fr:"Força de frenagem",lim:"do admissível",alt:"da altura livre",pico:"pico de frenagem",res:"retirar o trabalhador o quanto antes"}
+ :{tr:"Cable tension",zl:"Clearance used",fr:"Arrest force",lim:"of allowable",alt:"of available height",pico:"peak arrest force",res:"get the worker down as soon as possible"};
+const elG=document.getElementById("gauge");let gK="";
+const arco=(r,a0,a1)=>{const p=a=>[60+r*Math.cos(a),60+r*Math.sin(a)];const [x0,y0]=p(a0),[x1,y1]=p(a1);return `M${x0.toFixed(2)},${y0.toFixed(2)}A${r},${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1.toFixed(2)},${y1.toFixed(2)}`;};
+const A0=Math.PI*.75,AV=Math.PI*1.5,ang_=u=>A0+AV*Math.min(1,Math.max(0,u)),corU=u=>u<=.75?"#3f9b5a":u<=.95?"#e0bf1f":u<=1?"#e08a1f":"#c0392b";
+const trilha=[[0,.75,"#3f9b5a"],[.75,.95,"#e0bf1f"],[.95,1,"#c0392b"]].map(([a,b,c])=>`<path d="${arco(48,ang_(a),ang_(b))}" stroke="${c}" stroke-opacity=".28" stroke-width="11" fill="none"/>`).join("");
+function gauge(g){elG.style.opacity=g?1:0;if(!g)return;const [u,tit,sub,val]=g;const k=Math.round(u*400)+tit+val;if(k===gK)return;gK=k;const cor=corU(u),a1=ang_(u),pt=[60+48*Math.cos(a1),60+48*Math.sin(a1)];
+ elG.innerHTML=`<small>${tit}</small><svg viewBox="0 0 120 92" width="100%">${trilha}<path d="${arco(48,A0,Math.max(A0+.001,a1))}" stroke="${cor}" stroke-width="11" stroke-linecap="round" fill="none"/>
+ <circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="4" fill="#f6f1e7"/><text x="60" y="64" fill="${cor}" font-size="25" font-weight="800" text-anchor="middle">${fm(u*100)}%</text>
+ <text x="60" y="82" fill="#c9b79f" font-size="9" text-anchor="middle">${sub}</text></svg><div class="gt"><b style="color:${cor}">${val}</b></div>
+ <div class="gb"><i style="width:${Math.min(100,u*100)}%;background:${cor}"></i><s style="left:75%"></s></div>`;}
+let tempo=Q.has("t")?Math.min(TT,parseFloat(Q.get("t"))):Q.get("modo")==="queda"?T0[5]-.01:0,tocando=!Q.has("t")&&Q.get("modo")!=="queda",ult=performance.now();
+let cF=false,cZ=false,vF=null,vZ=null,ultTA=-1;
+function aplica(t){const f=faseDe(t),u=Math.min(1,Math.max(0,(t-T0[f])/DUR[f]));const tau=t-T0[4];const bounce=f===4?-.16*Math.exp(-1.6*tau)*Math.cos(7.5*tau):0;
+ const P_=pose(t,f,u,bounce);const tA=f<=2?0:f===3?1-(1-u)*(1-u):1+bounce*.4;if(Math.abs(tA-ultTA)>1e-4){desenhaLinha(tA);ultTA=tA;}
+ if(pE)pE.visible=P_.emPe;if(pS){pS.visible=!P_.emPe;if(!P_.emPe){pS.position.copy(P_.R).sub(argS);pS.rotation.set(f===2?-.5*(1-u):0,Math.PI/2,f===2?.25*Math.sin(u*3):0,"XYZ");}}
+ const d=P_.C.clone().sub(P_.R).normalize(),Qp=P_.R.clone().addScaledVector(d,P_.b);
+ liga(tal,P_.C,Qp);const pc=P_.R.clone().addScaledVector(d,Math.min(.25,P_.b));liga(absC,P_.R,pc);absF.visible=P_.b>.26;if(absF.visible)liga(absF,pc,Qp);
+ /* forças e mostrador */
+ const k=f<3?0:f===3?Math.min(1,u*1.25):1;const Tt=L.T*k*(f===4?1+bounce*.6:1),Fp=L.P*(f===3?Math.sin(Math.min(1,u*1.25)*Math.PI/2):f===4?Math.max(.15,1-tau/1.2):0);
+ rF.visible=f===3||(f===4&&tau<1.5);rF.position.set(P_.R.x+.45,P_.R.y+.4,P_.R.z+.3);setH(rF.element,`${fm(Fp)} kgf${f===3&&u>.75?" · "+GTX.pico:""}`);
+ rQ.visible=f===2;rQ.position.set(P_.R.x-.9,P_.R.y,P_.R.z);setH(rQ.element,`${fm(a_*Math.min(1,u*u),2)} m`);
+ const g=f===3||f===4||f===5?[Tt/L.Fadm,GTX.tr,GTX.lim,`${fm(Tt)} / ${fm(L.Fadm)} kgf`]:f===6?[L.zlq/h*ease(Math.min(1,u*1.6)),GTX.zl,GTX.alt,`${fm(L.zlq,2)} / ${fm(h,2)} m`]:null;
+ const wF=cF||f===5,wZ=cZ||f===6||f===7;if(wF!==vF){vis(gF,wF);vF=wF;}if(wZ!==vZ){vis(gZ,wZ);vZ=wZ;}
+ return {f,g,R:P_.R};}
+/* ---------- câmera ---------- */
+const cB={p:new THREE.Vector3(),t:new THREE.Vector3()},vw={p:new THREE.Vector3(),t:new THREE.Vector3()};
+const CAMS=[[[xm-1.8,yw+.6,-.3],-.75,.22,8],[[xm-.2,yw+.4,0],1.05,.12,6],[[xm,yw-1,.3],1.25,.08,8.5],[[xm,h-3.4,.3],.75,.1,12],[[xm,h-3.6,.3],.45,.15,10.5],null,[[xm+1.3,h/2,.35],.75,.12,h*1.45],null];
+function vistaDe(f,R){const c=CAMS[f];if(!c){vw.p.copy(cB.p);vw.t.copy(cB.t);return;}const [tg,az,el,dd]=c;vw.t.set(...tg);const d=dd*(cam.aspect<1?1.45:1);
+ vw.p.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(d).add(vw.t);}
+let auto=(!Q.has("t")&&Q.get("ui")!=="0"&&Q.get("modo")!=="queda")||Q.get("auto")==="1",camMov=auto,snap=Q.has("t");
+const paraAuto=()=>{if(auto){auto=false;ferr();}};ren.domElement.addEventListener("pointerdown",paraAuto);ren.domElement.addEventListener("wheel",paraAuto,{passive:true});ctl.addEventListener("change",()=>{sujo=true;});
+function cine(f,dt,R){if(!auto)return false;if(!tocando&&tempo>=TT)vistaDe(7,R);else vistaDe(f,R);const k=snap?1:1-Math.exp(-dt*1.4);snap=false;
+ if(cam.position.distanceTo(vw.p)+ctl.target.distanceTo(vw.t)<.01)return false;ctl.target.lerp(vw.t,k);cam.position.lerp(vw.p,k);cam.lookAt(ctl.target);return true;}
+const _enq=enquadra;
+const elF=document.getElementById("fase"),elP=document.getElementById("prog");let nQ=0,sQ=0;
+cB.p.copy(cam.position);cB.t.copy(ctl.target);addEventListener("resize",()=>{cB.p.copy(cam.position);cB.t.copy(ctl.target);sujo=true;});
+(function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-ult)/1000);ult=now;if(tocando){tempo+=dt;if(tempo>=TT){tempo=TT;tocando=false;ferr();}}
+ const mov=ctl.update();if(!(tocando||sujo||mov||camMov))return;sujo=false;
+ if(tocando){nQ++;sQ+=dt;if(nQ>=60){const pr=ren.getPixelRatio();if(sQ/nQ>.028&&pr>1){ren.setPixelRatio(Math.max(1,pr-.25));tam();}nQ=0;sQ=0;}}
+ const s=aplica(tempo);gauge(s.g);setH(elF,`<b>${s.f+1}/${DUR.length}</b> · ${FT[s.f]}`);elP.style.width=(tempo/TT*100)+"%";camMov=cine(s.f,dt,s.R);
+ ren.render(sc,cam);lab.render(sc,cam);})(performance.now());
 /* ---------- interface ---------- */
-let modo="trab",cF=false,cZ=false;
-function ferr(){const t=T_[LANG];document.getElementById("ferr").innerHTML=
- `<button class="bt ${modo==="trab"?"on":""}" data-m="trab">${t.trab}</button><button class="bt ${modo==="queda"?"on":""}" data-m="queda">${t.queda}</button>`+
- `<button class="bt ${cF?"on":""}" data-c="F">${t.forcas}</button><button class="bt ${cZ?"on":""}" data-c="Z">${t.zlq}</button>`;
- document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{modo=b.dataset.m;tAlvo=modo==="queda"?1:0;if(modo==="queda"&&!cZ){cZ=true;vis(gZ,true);}ferr();});
- document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{if(b.dataset.c==="F"){cF=!cF;vis(gF,cF);}else{cZ=!cZ;vis(gZ,cZ);}ferr();});}
+function ferr(){const t=T_[LANG];const tp=LANG==="pt"?{play:"▶ Queda",pause:"❚❚ Pausar",rep:"↺ Recomeçar",cine:"Câmera auto"}:{play:"▶ Fall",pause:"❚❚ Pause",rep:"↺ Restart",cine:"Auto camera"};
+ document.getElementById("ferr").innerHTML=`<button class="bt on" data-a="p">${tocando?tp.pause:(tempo>=TT?tp.rep:tp.play)}</button>`+
+ `<button class="bt ${cF?"on":""}" data-c="F">${t.forcas}</button><button class="bt ${cZ?"on":""}" data-c="Z">${t.zlq}</button><button class="bt ${auto?"on":""}" data-c="C">🎬 ${tp.cine}</button>`;sujo=true;
+ document.querySelector("[data-a]").onclick=()=>{if(tempo>=TT){tempo=0;tocando=true;}else tocando=!tocando;sujo=true;ferr();};
+ document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(c==="F")cF=!cF;else if(c==="Z")cZ=!cZ;else{auto=!auto;camMov=auto;}sujo=true;ferr();});}
+
 function lado(){const t=T_[LANG],tx=D[LANG];document.getElementById("tit").textContent=tx[0];document.getElementById("dica").textContent=t.dica;
  const cor=u=>u<=.75?"#3f9b5a":u<=.95?"#e0bf1f":u<=1?"#e08a1f":"#c0392b";
  const lin=(n,u,r)=>`<tr><td>${tr(n)}<div class="barra"><i style="width:${Math.min(u,1)*100}%;background:${cor(u)}"></i></div></td><td class="u">${fm(u*100)} %</td><td>${tr(r)}</td></tr>`;
@@ -217,7 +285,6 @@ function lado(){const t=T_[LANG],tx=D[LANG];document.getElementById("tit").textC
 document.getElementById("lpt").onclick=()=>{const u=new URL(location);u.searchParams.delete("lang");location=u;};
 document.getElementById("len").onclick=()=>{const u=new URL(location);u.searchParams.set("lang","en");location=u;};
 document.getElementById("lpt").className=LANG==="pt"?"on":"";document.getElementById("len").className=LANG==="en"?"on":"";
-if(Q.get("modo")==="queda"){modo="queda";tA=tAlvo=.999;desenhaLinha(1);gS.visible=true;cZ=true;vis(gZ,true);}
 if((Q.get("cam")||"").includes("F")){cF=true;vis(gF,true);}
 lado();ferr();
 </script></body></html>
