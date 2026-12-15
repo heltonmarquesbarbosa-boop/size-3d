@@ -80,7 +80,7 @@ const EN_REP=[["Coluna (base)","Column (base)"],["Coluna","Column"],["Braço","A
  ["Manilha","Shackle"],["tipo âncora, pino roscado","bow type, screw pin"],["Esticador olho-olho forjado","Forged eye-eye turnbuckle"],["Sapatilha","Thimble"],["(olhal do cabo)","(rope eye)"],
  ["Poste (coluna engastada)","Post (fixed column)"],["Bandeira (Γ — coluna + braço)","Cantilever post (Γ)"],["Pórtico Π (2 colunas + viga)","Portal frame (2 columns + beam)"],
  ["Olhal de chapa soldado","Welded eye plate"],["Viga metálica existente (garra / cinta / olhal)","Existing steel beam (clamp / sling / eye)"],["Cabo de aço","Steel wire rope"],
- ["Corda poliamida capa+alma (semiestática)","Polyamide kernmantle rope (semi-static)"],["alma de fibra","fibre core"],["com","with"],["sem","without"]];
+ ["Corda poliamida capa+alma (semiestática)","Polyamide kernmantle rope (semi-static)"],["alma de fibra","fibre core"],["(meio do vão)","(midspan)"],["meio do vão","midspan"],["com","with"],["sem","without"]];
 const tr=s=>{if(LANG==="pt")return s;let o=String(s);for(const[a,b]of EN_REP)o=o.split(a).join(b);return o;};
 const fm=(v,c=0)=>Number(v).toLocaleString(LANG==="pt"?"pt-BR":"en-US",{minimumFractionDigits:c,maximumFractionDigits:c});
 const L=D.linha,h=D.h,yw=h-1.2,vao=D.vao,nv=D.nv,Ltot=vao*nv,f1=vao*L.flecha/100,f3=L.f3,par=L.parcelas;
