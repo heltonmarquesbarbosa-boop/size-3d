@@ -390,6 +390,15 @@ lado();ferr();
 
 
 
+/* gráfico 2D: capacidade × raio (tabela do guindaste), cursor = raio atual e carga */
+let _sG=null;{const g0=gauge;gauge=function(s){_sG=s;return g0(s);};}
+{const cv=D.curva,Rx=[cv[0][0],cv[cv.length-1][0]],cmax=Math.max(...cv.map(p=>p[1])),EN_=LANG==="en",lim=D.lim[0],Gb=D.vp.G;
+ globalThis.SZG={def(f,t){if(f<3)return null;const s=_sG,R=s&&s.Rr!=null?s.Rr:null,G=s&&s.Gv&&s.tens>.004?s.Gv:null;let cur=null;
+  if(R!=null){const u=G?G/capR(R):0;cur={x:R,y:G==null?null:G,txt:G?fm(u*100)+" %":"R "+fm(R,1)+" m",cor:G?corU(u):"#f6f1e7"};}
+  return {chave:"rg",tit:EN_?"Load chart: capacity × radius":"Tabela de carga: capacidade × raio",x:Rx,y:[0,Math.ceil(cmax*1.1)],xl:EN_?"radius (m)":"raio (m)",yl:"t",
+   linhas:[{pts:cv.map(p=>[p[0],p[1]]),cor:"#e3c06a",nome:EN_?"chart":"tabela",w:2.2},{pts:cv.map(p=>[p[0],p[1]*lim]),cor:"#3f9b5a",nome:Math.round(lim*100)+" %",w:1.5,tr:"4 3"}],
+   hl:[{y:Gb,txt:(EN_?"gross load ":"carga bruta ")+fm(Gb,2)+" t",cor:"#f6f1e7"}],cur,
+   nota:EN_?"Pick at "+fm(D.vp.R,1)+" m, set at "+fm(D.vd.R,1)+" m. The farther from the crane, the less the same boom lifts.":"Pega a "+fm(D.vp.R,1)+" m, destino a "+fm(D.vd.R,1)+" m. Quanto mais longe do guindaste, menos a mesma lança levanta."};}};}
 /*<UI_COMUM>*/
 /* Bloco comum Size Engenharia — linha do tempo clicável com capítulos, botão Rótulos (todos), rótulo clicável com cartão explicativo.
    Injetado no fim do <script type="module"> dos moldes (rigging, tubulação, linha de vida). Usa: tempo, tocando, TT, T0, sujo, lab, ferr, LANG. */
