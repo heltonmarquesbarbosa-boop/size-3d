@@ -184,11 +184,11 @@ function pose(t,f,u,bounce){const R=new THREE.Vector3(),C=new THREE.Vector3();le
 const lerp=(a,b,u)=>a+(b-a)*u,ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
 const xz_dummy=0;
 /* ---------- camada ZLQ ---------- */
-const gZ=new THREE.Group();sc.add(gZ);const CZ=[0xd4af37,0x1f5fa8,0x2b2b2b,0x9aa4ad,0x6b5230];let yy=h,xz=xm+1.3;
+const gZ=new THREE.Group();sc.add(gZ);const CZ=[0xd4af37,0x1f5fa8,0x2b2b2b,0x9aa4ad,0x6b5230];let yy=h,xz=xm+2.2;const rotD=(txt,cls,x,y,z,g)=>{const e=document.createElement("div");e.style.cssText="width:0;height:0;pointer-events:none";e.innerHTML=`<span class="rot ${cls}" style="position:absolute;left:16px;top:-11px">${txt}</span>`;const o=new CSS2DObject(e);o.position.set(x,y,z);g.add(o);return o;};
 par.forEach((p,i)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(.18,p[1],.18),M(CZ[i],{roughness:.5}));o.position.set(xz,yy-p[1]/2,zl+.35);gZ.add(o);
- rot(`${T_[LANG].parc[i]} ${fm(p[1],2)} m`,"z",xz+.25,yy-p[1]/2,zl+.35,gZ).element.style.transform+=" translateX(50%)";yy-=p[1];});
+ rotD(`${T_[LANG].parc[i]} ${fm(p[1],2)} m`,"z",xz+.09,yy-p[1]/2,zl+.35,gZ);yy-=p[1];});
 const fol=h-L.zlq;if(fol>0.01){const o=new THREE.Mesh(new THREE.BoxGeometry(.18,fol,.18),M(0x3f9b5a,{transparent:true,opacity:.6}));o.position.set(xz,fol/2,zl+.35);gZ.add(o);
- rot(`${T_[LANG].folga} ${fm(fol,2)} m`,"ok",xz+.25,fol/2,zl+.35,gZ);}
+ rotD(`${T_[LANG].folga} ${fm(fol,2)} m`,"ok",xz+.09,fol/2,zl+.35,gZ);}
 rot(`ZLQ ${fm(L.zlq,2)} m ≤ ${fm(h,2)} m`,"z",xz,h+.55,zl+.35,gZ);vis(gZ,false);
 /* ---------- camada forças ---------- */
 const gF=new THREE.Group();sc.add(gF);gF.visible=false;
@@ -226,7 +226,7 @@ function gauge(g){elG.style.opacity=g?1:0;if(!g)return;const [u,tit,sub,val]=g;c
  <text x="60" y="82" fill="#c9b79f" font-size="9" text-anchor="middle">${sub}</text></svg><div class="gt"><b style="color:${cor}">${val}</b></div>
  <div class="gb"><i style="width:${Math.min(100,u*100)}%;background:${cor}"></i><s style="left:75%"></s></div>`;}
 let tempo=Q.has("t")?Math.min(TT,parseFloat(Q.get("t"))):Q.get("modo")==="queda"?T0[5]-.01:0,tocando=!Q.has("t")&&Q.get("modo")!=="queda",ult=performance.now();
-let cF=false,cZ=false,vF=null,vZ=null,ultTA=-1;
+let cF=null,cZ=null,vF=null,vZ=null,ultTA=-1;
 function aplica(t){const f=faseDe(t),u=Math.min(1,Math.max(0,(t-T0[f])/DUR[f]));const tau=t-T0[4];const bounce=f===4?-.16*Math.exp(-1.6*tau)*Math.cos(7.5*tau):0;
  const P_=pose(t,f,u,bounce);const tA=f<=2?0:f===3?1-(1-u)*(1-u):1+bounce*.4;if(Math.abs(tA-ultTA)>1e-4){desenhaLinha(tA);ultTA=tA;}
  if(pE)pE.visible=P_.emPe;if(pS){pS.visible=!P_.emPe;if(!P_.emPe){pS.position.copy(P_.R).sub(argS);pS.rotation.set(f===2?-.5*(1-u):0,Math.PI/2,f===2?.25*Math.sin(u*3):0,"XYZ");}}
@@ -237,11 +237,11 @@ function aplica(t){const f=faseDe(t),u=Math.min(1,Math.max(0,(t-T0[f])/DUR[f]));
  rF.visible=f===3||(f===4&&tau<1.5);rF.position.set(P_.R.x+.45,P_.R.y+.4,P_.R.z+.3);setH(rF.element,`${fm(Fp)} kgf${f===3&&u>.75?" · "+GTX.pico:""}`);
  rQ.visible=f===2;rQ.position.set(P_.R.x-.9,P_.R.y,P_.R.z);setH(rQ.element,`${fm(a_*Math.min(1,u*u),2)} m`);
  const g=f===3||f===4||f===5?[Tt/L.Fadm,GTX.tr,GTX.lim,`${fm(Tt)} / ${fm(L.Fadm)} kgf`]:f===6?[L.zlq/h*ease(Math.min(1,u*1.6)),GTX.zl,GTX.alt,`${fm(L.zlq,2)} / ${fm(h,2)} m`]:null;
- const wF=cF||f===5,wZ=cZ||f===6||f===7;if(wF!==vF){vis(gF,wF);vF=wF;}if(wZ!==vZ){vis(gZ,wZ);vZ=wZ;}
+ const wF=cF===null?f===5:cF,wZ=cZ===null?(f===6||f===7):cZ;let mud=false;if(wF!==vF){vis(gF,wF);vF=wF;mud=true;}if(wZ!==vZ){vis(gZ,wZ);vZ=wZ;mud=true;}if(mud)marca();
  return {f,g,R:P_.R};}
 /* ---------- câmera ---------- */
 const cB={p:new THREE.Vector3(),t:new THREE.Vector3()},vw={p:new THREE.Vector3(),t:new THREE.Vector3()};
-const CAMS=[[[xm-1.8,yw+.6,-.3],-.75,.22,8],[[xm-.2,yw+.4,0],1.05,.12,6],[[xm,yw-1,.3],1.25,.08,8.5],[[xm,h-3.4,.3],.75,.1,12],[[xm,h-3.6,.3],.45,.15,10.5],null,[[xm+1.3,h/2,.35],.75,.12,h*1.45],null];
+const CAMS=[[[xm-1.8,yw+.6,-.3],-.75,.22,8],[[xm-.2,yw+.4,0],1.05,.12,6],[[xm,yw-1,.3],1.25,.08,8.5],[[xm,h-3.4,.3],.75,.1,12],[[xm,h-3.6,.3],.45,.15,10.5],null,[[xm+1.4,h/2,.35],.75,.12,h*1.45],null];
 function vistaDe(f,R){const c=CAMS[f];if(!c){vw.p.copy(cB.p);vw.t.copy(cB.t);return;}const [tg,az,el,dd]=c;vw.t.set(...tg);const d=dd*(cam.aspect<1?1.45:1);
  vw.p.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(d).add(vw.t);}
 let auto=(!Q.has("t")&&Q.get("ui")!=="0"&&Q.get("modo")!=="queda")||Q.get("auto")==="1",camMov=auto,snap=Q.has("t");
@@ -257,11 +257,12 @@ cB.p.copy(cam.position);cB.t.copy(ctl.target);addEventListener("resize",()=>{cB.
  const s=aplica(tempo);gauge(s.g);setH(elF,`<b>${s.f+1}/${DUR.length}</b> · ${FT[s.f]}`);elP.style.width=(tempo/TT*100)+"%";camMov=cine(s.f,dt,s.R);
  ren.render(sc,cam);lab.render(sc,cam);})(performance.now());
 /* ---------- interface ---------- */
+function marca(){const a=document.querySelector('[data-c="F"]'),b=document.querySelector('[data-c="Z"]');if(a)a.classList.toggle("on",!!vF);if(b)b.classList.toggle("on",!!vZ);}
 function ferr(){const t=T_[LANG];const tp=LANG==="pt"?{play:"▶ Queda",pause:"❚❚ Pausar",rep:"↺ Recomeçar",cine:"Câmera auto"}:{play:"▶ Fall",pause:"❚❚ Pause",rep:"↺ Restart",cine:"Auto camera"};
  document.getElementById("ferr").innerHTML=`<button class="bt on" data-a="p">${tocando?tp.pause:(tempo>=TT?tp.rep:tp.play)}</button>`+
- `<button class="bt ${cF?"on":""}" data-c="F">${t.forcas}</button><button class="bt ${cZ?"on":""}" data-c="Z">${t.zlq}</button><button class="bt ${auto?"on":""}" data-c="C">🎬 ${tp.cine}</button>`;sujo=true;
- document.querySelector("[data-a]").onclick=()=>{if(tempo>=TT){tempo=0;tocando=true;}else tocando=!tocando;sujo=true;ferr();};
- document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(c==="F")cF=!cF;else if(c==="Z")cZ=!cZ;else{auto=!auto;camMov=auto;}sujo=true;ferr();});}
+ `<button class="bt ${vF?"on":""}" data-c="F">${t.forcas}</button><button class="bt ${vZ?"on":""}" data-c="Z">${t.zlq}</button><button class="bt ${auto?"on":""}" data-c="C">🎬 ${tp.cine}</button>`;sujo=true;
+ document.querySelector("[data-a]").onclick=()=>{if(tempo>=TT){tempo=0;tocando=true;cF=cZ=null;}else tocando=!tocando;sujo=true;ferr();};
+ document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(c==="F")cF=!vF;else if(c==="Z")cZ=!vZ;else{auto=!auto;camMov=auto;}sujo=true;ferr();});}
 
 function lado(){const t=T_[LANG],tx=D[LANG];document.getElementById("tit").textContent=tx[0];document.getElementById("dica").textContent=t.dica;
  const cor=u=>u<=.75?"#3f9b5a":u<=.95?"#e0bf1f":u<=1?"#e08a1f":"#c0392b";
