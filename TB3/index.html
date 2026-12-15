@@ -482,12 +482,12 @@ cena.addEventListener("pointerdown",ev=>{if(cart&&!cart.contains(ev.target)&&!ev
 /* ---------- chamada para ação no painel (WhatsApp público da Size + página de orçamento) ---------- */
 {const cc=document.createElement("style");cc.textContent=`.ctaSZ{margin:12px 0 4px;padding:11px 12px;border-radius:10px;background:linear-gradient(135deg,rgba(201,168,76,.22),rgba(201,168,76,.08));border:1px solid #c9a84c;color:#f6f1e7}
  .ctaSZ b{display:block;color:#e3c06a;font-size:14px;margin-bottom:3px}.ctaSZ p{margin:0 0 9px;font-size:12px;line-height:1.4;color:#e8dcc8}.ctaSZ .bs{display:flex;gap:8px;flex-wrap:wrap}
- .ctaSZ a{flex:1;min-width:120px;text-align:center;padding:8px 10px;border-radius:7px;font:700 12px "Segoe UI",Arial;text-decoration:none}.ctaSZ a.w{background:#25a55a;color:#fff}.ctaSZ a.o{background:transparent;color:#e3c06a;border:1px solid #c9a84c}`;document.head.appendChild(cc);
+ .ctaSZ a{flex:1;min-width:120px;text-align:center;padding:8px 10px;border-radius:7px;font:700 12px "Segoe UI",Arial;text-decoration:none}.ctaSZ a.w{background:#25a55a;color:#fff}.ctaSZ a.o{background:transparent;color:#e3c06a;border:1px solid #c9a84c}.ctaSZ a.pdf{display:block;margin-top:8px;padding:4px;color:#e3c06a;font-weight:600;font-size:11.5px;text-decoration:underline;text-align:left;min-width:0}`;document.head.appendChild(cc);
  const tit=()=>(document.getElementById("tit")||{}).textContent||document.title;
  const poe=()=>{const se=document.querySelector("#lado .selo");if(!se||se.parentElement.querySelector(".ctaSZ"))return;const d=document.createElement("div");d.className="ctaSZ";
   const msg=EN?`Hello! I saw the 3D study "${tit()}" in the Size Engenharia portfolio and I would like a study like this for my project.`:`Olá! Vi o estudo 3D "${tit()}" no portfólio da Size Engenharia e quero um estudo assim para a minha obra.`;
-  d.innerHTML=EN?`<b>Want this study for your project?</b><p>We calculate, model and deliver the report with drawings — the same engine you just saw.</p><div class="bs"><a class="w" target="_blank" rel="noopener" href="https://wa.me/5584998572712?text=${encodeURIComponent(msg)}">WhatsApp</a><a class="o" target="_blank" rel="noopener" href="https://sizengenharia.com/solicitar-orcamento/">Request a quote</a></div>`
-   :`<b>Quer este estudo para a sua obra?</b><p>A Size calcula, modela e entrega o memorial com desenhos — com o mesmo motor que você acabou de ver.</p><div class="bs"><a class="w" target="_blank" rel="noopener" href="https://wa.me/5584998572712?text=${encodeURIComponent(msg)}">WhatsApp</a><a class="o" target="_blank" rel="noopener" href="https://sizengenharia.com/solicitar-orcamento/">Solicitar orçamento</a></div>`;
+  d.innerHTML=EN?`<b>Want this study for your project?</b><p>We calculate, model and deliver the report with drawings — the same engine you just saw.</p><div class="bs"><a class="w" target="_blank" rel="noopener" href="https://wa.me/5584998572712?text=${encodeURIComponent(msg)}">WhatsApp</a><a class="o" target="_blank" rel="noopener" href="https://sizengenharia.com/solicitar-orcamento/">Request a quote</a></div><a class="pdf" target="_blank" rel="noopener" href="memorial_en.pdf">📄 Download the summary report (PDF)</a>`
+   :`<b>Quer este estudo para a sua obra?</b><p>A Size calcula, modela e entrega o memorial com desenhos — com o mesmo motor que você acabou de ver.</p><div class="bs"><a class="w" target="_blank" rel="noopener" href="https://wa.me/5584998572712?text=${encodeURIComponent(msg)}">WhatsApp</a><a class="o" target="_blank" rel="noopener" href="https://sizengenharia.com/solicitar-orcamento/">Solicitar orçamento</a></div><a class="pdf" target="_blank" rel="noopener" href="memorial_pt.pdf">📄 Baixar o memorial resumido (PDF)</a>`;
   se.after(d);};poe();setInterval(poe,1500);}
 /* ---------- unidades SI ⇄ US (converte rótulos, painel, mostrador e fase na tela; o cálculo continua em SI) ---------- */
 {const Qs=new URLSearchParams(location.search);let US=Qs.get("u")==="us"||(Qs.get("u")!=="si"&&(()=>{try{return localStorage.getItem("szUn")==="us";}catch(e){return false;}})());
@@ -545,6 +545,35 @@ if(GZ){
   if(!b){b=document.createElement("button");b.dataset.c="G";b.textContent=EN?"📈 Chart":"📈 Gráfico";const r=f.querySelector('[data-c="R"]');r?f.insertBefore(b,r.nextSibling):f.appendChild(b);}
   b.className="bt "+(gOn?"on":"");b.onclick=ev=>{ev.stopPropagation();gOn=!gOn;sujo=true;ferr();};posG();};
  addEventListener("resize",()=>setTimeout(posG,50));ferr();}
+/* modo impressão → memorial resumido em PDF (?print=1) */
+{const Qp=new URLSearchParams(location.search);if(Qp.get("print")==="1"){const id=(location.pathname.match(/\/([A-Z]+\d+)\/(?:index\.html)?$/)||[])[1]||"";
+ const st=document.createElement("style");st.textContent=`@page{size:A4;margin:12mm 12mm 14mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html,body{height:auto!important;background:#fff!important;color:#2b1d12!important;overflow:visible!important}
+ header,#cena,.grafSZ,.ctaSZ,.cartaoR,.dicaT{display:none!important}
+ main{display:block!important;height:auto!important}
+ aside#lado{background:#fff!important;border:0!important;overflow:visible!important;padding:0 2mm!important;color:#2b1d12!important;font-size:12px}
+ aside h2{color:#7a5a14!important;border-bottom:1.5px solid #c9a84c;padding-bottom:3px;margin:16px 0 8px!important;break-after:avoid}
+ .cartao{background:#faf6ee!important;border:1px solid #e2d3ad!important;color:#2b1d12!important}.cartao b,.cartao strong,.cartao em{color:#7a4a0c!important}
+ .num{grid-template-columns:1fr 1fr 1fr!important}.num div{background:#faf6ee!important;border-color:#e2d3ad!important;break-inside:avoid}
+ .num small,.num i{color:#6b5a48!important}.num b{color:#4a2f17!important;font-size:16px!important}
+ .selo{background:#eef7f0!important;color:#1d6b38!important;border-color:#3f9b5a!important;break-inside:avoid}.selo.crit{background:#fff4e5!important;color:#8a4b00!important;border-color:#e08a1f!important}
+ th{background:#4a2f17!important;color:#f3dfa8!important}td{border-bottom:1px solid #e5dccb!important;color:#2b1d12!important}.barra{background:#eee3cf!important}
+ tr,li{break-inside:avoid}.rod{color:#6b5a48!important}
+ .capaSZ{border-radius:10px;overflow:hidden;border:1px solid #c9a84c;margin:0 2mm 4mm;break-inside:avoid}
+ .capaSZ .tp{background:#3b2616;color:#f3e7cf;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+ .capaSZ .mk{font:800 18px "Segoe UI",Arial;letter-spacing:4px;color:#e3c06a}.capaSZ .mk small{display:block;font-size:9px;letter-spacing:3px;color:#c9b79f}
+ .capaSZ .dt{font-size:10.5px;text-align:right;color:#d9c9ad}
+ .capaSZ h1{font:700 17px "Segoe UI",Arial;margin:10px 14px 4px;color:#2b1d12}.capaSZ .sub{margin:0 14px 10px;font-size:11px;color:#6b5a48}
+ .capaSZ img{display:block;width:100%;max-height:300px;object-fit:cover;border-top:1px solid #e2d3ad}
+ .fimSZ{margin:14px 2mm 0;padding:9px 12px;border:1px solid #e2d3ad;border-radius:8px;background:#faf6ee;font-size:10.5px;line-height:1.5;color:#4a3a2a;break-inside:avoid}`;document.head.appendChild(st);
+ const poeP=()=>{const lado=document.getElementById("lado"),main=lado&&lado.parentElement;if(!main||!lado.innerHTML.trim())return setTimeout(poeP,200);
+  if(document.querySelector(".capaSZ"))return;const tt=(document.getElementById("tit")||{}).textContent||document.title;const hoje=new Date().toLocaleDateString(EN?"en-CA":"pt-BR");
+  const c=document.createElement("div");c.className="capaSZ";c.innerHTML=`<div class="tp"><div class="mk">SIZE<small>ENGENHARIA</small></div><div class="dt">${EN?"Summary report · 3D study":"Memorial resumido · estudo 3D"} ${id}<br>${hoje}</div></div><h1>${tt}</h1><p class="sub">${EN?"Generated by the same calculation engine as the interactive 3D page.":"Gerado pelo mesmo motor de cálculo da página 3D interativa."}</p>${id?`<img src="../thumbs/${id}.jpg" onerror="this.remove()">`:""}`;
+  main.insertBefore(c,lado);const f=document.createElement("div");f.className="fimSZ";
+  f.innerHTML=EN?`<b>Note.</b> This is a portfolio example: it shows the method, the checks and the codes used by Size Engenharia. A project for your site uses your real data (loads, geometry, materials, soil) and is delivered as a full calculation report with drawings and the engineer's responsibility record. Contact: WhatsApp +55 84 99857-2712 · sizengenharia.com`
+   :`<b>Observação.</b> Este é um exemplo do portfólio: mostra o método, as verificações e as normas que a Size Engenharia usa. O projeto da sua obra usa os dados reais (cargas, geometria, materiais, solo) e é entregue como memorial de cálculo completo, com desenhos e ART. Contato: WhatsApp (84) 99857-2712 · sizengenharia.com`;
+  lado.appendChild(f);document.body.dataset.pronto="1";};setTimeout(poeP,300);}}
 })();
 /*</UI_COMUM>*/
 </script></body></html>
