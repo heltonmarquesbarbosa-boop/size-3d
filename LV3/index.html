@@ -165,7 +165,7 @@ const UP_=new THREE.Vector3(0,1,0),_a=new THREE.Vector3(),_b=new THREE.Vector3()
 function liga(o,a,b){_a.copy(a);_b.copy(b);const l=Math.max(_a.distanceTo(_b),1e-4);o.position.copy(_a).add(_b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(UP_,_b.sub(_a).normalize());o.scale.set(1,l,1);}
 const tal=cil([0,0,0],[0,1,0],.018,TAL),absC=cil([0,0,0],[0,1,0],.055,ABS),absF=cil([0,0,0],[0,1,0],.03,ABSO);absF.visible=false;
 const argE=new THREE.Vector3(...PETE_E.argola).applyAxisAngle(UP_,Math.PI/2),argS=new THREE.Vector3(...PETE_S.argola).applyAxisAngle(UP_,Math.PI/2);
-const semTal=o=>{o.traverse(m=>{if(["talabarte_base","Cylinder","talabarte_perna","Torus.001"].includes(m.name))m.visible=false;});return o;};
+const semTal=o=>{o.traverse(m=>{if(["talabarte_base","Cylinder","talabarte_perna","Torus.001","Torus001"].includes(m.name))m.visible=false;});return o;};
 carrega("../pete/pete_em_pe.glb?v="+V).then(o=>{pE=semTal(o);pE.rotation.y=Math.PI/2;sc.add(pE);sujo=true;});
 carrega("../pete/pete_suspenso.glb?v="+V).then(o=>{pS=semTal(o);pS.rotation.y=Math.PI/2;pS.visible=false;sc.add(pS);sujo=true;});
 const yLinha=x=>{const u=Math.min(1,Math.max(0,x/vao));return h-4*f1*u*(1-u);};
